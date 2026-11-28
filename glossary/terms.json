@@ -4,8 +4,8 @@
   "subtitle": "Definitions, examples, and watch-fors for every concept taught and highlighted in Psy 215 (Introduction to Psychological Statistics) and Psy 210 (Statistics Laboratory)",
   "instructor": "Dr. Caleb Bragg, Central Connecticut State University",
   "term": "Fall 2026",
-  "built": "2026-10-09",
-  "count": 222,
+  "built": "2026-11-28",
+  "count": 231,
   "fields": {
    "id": "stable slug; use for links and the related list",
    "term": "display name",
@@ -20,20 +20,20 @@
    "related": "ids of linked entries"
   },
   "counts": {
-   "215": 171,
-   "210": 205,
-   "both": 154
+   "215": 180,
+   "210": 214,
+   "both": 163
   }
  },
  "categories": [
   "Variables and measurement",
   "Seeing your data",
   "Center and spread",
-  "z-scores and the normal curve",
+  "z scores and the normal curve",
   "Sampling",
   "Hypothesis testing",
   "Chi-square",
-  "t-tests",
+  "t tests",
   "Effect size",
   "ANOVA",
   "Factorial designs",
@@ -41,6 +41,7 @@
   "Choosing a test",
   "The AI Data Protocol",
   "APA reporting",
+  "Greek letters",
   "SPSS: the data file",
   "SPSS: data hygiene",
   "SPSS: running tests and reading output",
@@ -117,7 +118,7 @@
    },
    "reid": "Ch. 1",
    "definition": "What you measure: your ruler. The outcome you expect the IV to move. Finding the DV is step one of the five-step procedure and the top of the map.",
-   "example": "Same study: quiz score is the DV. Whether it is a score you can average or counts of people in categories decides every analysis choice downstream.",
+   "example": "Same study: quiz score is the DV. Whether it is a score you can average (continuous) or counts of people in categories (categorical) decides every analysis choice downstream.",
    "watch": "Get the DV wrong and nothing downstream works. Find it first, always.",
    "related": [
     "independent-variable",
@@ -163,7 +164,7 @@
     "210": "Lab 1"
    },
    "reid": "Ch. 1",
-   "definition": "The distinct values of an IV: the groups it sorts people into. Count them. Two levels sends you toward a t-test; three or more toward ANOVA.",
+   "definition": "The distinct values of an IV: the groups it sorts people into. Count them. Two levels sends you toward a t test; three or more toward ANOVA.",
    "example": "Study method has three levels: rereading, flashcards, practice testing. Time has two: before and after.",
    "watch": "Count levels of the IV, not of the DV. A 100-point quiz does not have 100 levels.",
    "related": [
@@ -187,7 +188,7 @@
     "210": "Lab 1"
    },
    "reid": "Ch. 1",
-   "definition": "What kind of number a variable is: nominal, ordinal, interval, or ratio. The scale of the DV is the first fork in the road, because it decides whether you have counts or scores.",
+   "definition": "What kind of number a variable is: nominal, ordinal, interval, or ratio. The scale of the DV is the first fork in the road, because it decides whether you have counts (categorical) or scores (continuous).",
    "example": "Zip code looks like a number and is nominal. Finish place is ordinal. Temperature in Fahrenheit is interval. Reaction time is ratio.",
    "watch": "Four scales, not two camps. Ordinal is not categorical.",
    "related": [
@@ -218,7 +219,7 @@
    "reid": "Ch. 2",
    "definition": "Categories with no order: pet type, major, yes/no, zip code. Numbers used as nominal codes are labels, not quantities.",
    "example": "Gender coded 1 and 2 in SPSS: the 2 is not “more” than the 1. Counts and the mode make sense; a mean does not.",
-   "watch": "Named groups such as young, middle-aged, and old are nominal categories in this course, not ordinal ranks.",
+   "watch": "Named groups such as young, middle-aged, and old, or low, medium, and high dose, are nominal categories in this course, not ordinal ranks.",
    "related": [
     "scale-of-measurement",
     "mode",
@@ -244,7 +245,7 @@
    "reid": "Ch. 2",
    "definition": "Ordered values with unequal gaps: finish place, class rank, a ranking of preferences. You can rank it, take a median, and combine rankings, which is what a Borda count does. What ordinal lacks is equal gaps.",
    "example": "First to second in a race is not the same distance as ninth to tenth. Each finish position is a rank, not a score.",
-   "watch": "Ordinal is not categorical. It has order, and order is information. Ranks as a DV or an IV are off the 215 map and belong to Psy 302.",
+   "watch": "Ordinal is not categorical. It has order, and order is information. Ranks as a DV or an IV are off the 215 map and belong to Psy 302. Ordered groups such as low, medium, and high are nominal categories in this course, not ranks.",
    "related": [
     "borda-count",
     "median",
@@ -267,7 +268,7 @@
    "reid": "Ch. 3",
    "definition": "Equal gaps, no true zero: temperature in Fahrenheit, a test score where zero does not mean none of the thing. You can average it, but you cannot say one score is twice another.",
    "example": "A 40-item quiz score is treated as interval. The gap from 30 to 31 equals the gap from 10 to 11, but a zero does not mean zero knowledge.",
-   "watch": "Interval and ratio both count as “a score I can average.” The map treats them the same.",
+   "watch": "Interval and ratio both count as “a score I can average” (continuous). The map treats them the same. A rating scale is treated as interval in this course, so it is a score (continuous). Only ranks are ordinal.",
    "related": [
     "ratio",
     "scale-of-measurement",
@@ -317,8 +318,10 @@
   },
   {
    "id": "counts-vs-scores",
-   "term": "Counts vs. scores (the first fork)",
-   "aliases": [],
+   "term": "Counts vs. scores (categorical vs. continuous)",
+   "aliases": [
+    "the first fork"
+   ],
    "category": "Variables and measurement",
    "courses": [
     "215",
@@ -329,8 +332,8 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 1",
-   "definition": "The top of the map: is your DV counts of people in categories, or a score you can average? Counts go to chi-square. Scores go to everything else.",
-   "example": "“How many students passed research methods?” gives counts in categories, so chi-square. “What was each student’s exam score?” gives a score for every person, so not chi-square.",
+   "definition": "The top of the map: is your DV counts of people in categories (categorical), or a score you can average (continuous)? Counts go to chi-square. Scores go to everything else.",
+   "example": "“How many students passed research methods?” gives counts in categories (categorical), so chi-square. “What was each student’s exam score?” gives a score for every person (continuous), so not chi-square.",
    "watch": "Same study, different DV, different test. Decide this before you name anything.",
    "related": [
     "dependent-variable",
@@ -357,7 +360,7 @@
    "reid": "Ch. 3",
    "definition": "A variable measured as a number every person has, with many possible values: age in years, hours of sleep, a scale score. A continuous IV leads to correlation and regression on the map.",
    "example": "Daily caffeine intake and hours of sleep in 140 adults: both continuous, nothing manipulated.",
-   "watch": "A continuous variable can be an IV. Hours studied predicting exam score has one continuous IV.",
+   "watch": "A continuous variable can be an IV. Hours studied predicting exam score has one continuous IV: a simple regression.",
    "related": [
     "interval",
     "ratio",
@@ -378,9 +381,9 @@
     "215": "Week 1"
    },
    "reid": "Ch. 1",
-   "definition": "An IV that sorts people into named groups: caffeine vs. no caffeine, three study methods, four onboarding formats. When every IV is categorical, you are on the t and ANOVA branch.",
+   "definition": "An IV that sorts people into named groups: caffeine vs. no caffeine, three study methods, four onboarding formats. When every IV is categorical, you are on the t test and ANOVA branch.",
    "example": "Four onboarding formats, each employee in one. One categorical IV with four levels, between-subjects.",
-   "watch": "Categorical here means nominal groups. An ordinal IV (low, medium, high dose treated as ranks) is off this map.",
+   "watch": "Categorical here means nominal groups, and that includes ordered groups such as low, medium, and high dose. An IV made of ranks (first, second, third) is off this map.",
    "related": [
     "nominal",
     "levels",
@@ -466,7 +469,6 @@
    "id": "one-row-per-participant",
    "term": "One row per participant",
    "aliases": [
-    "long format",
     "tidy data"
    ],
    "category": "Variables and measurement",
@@ -479,9 +481,9 @@
     "210": "Lab 1"
    },
    "reid": "Ch. 5",
-   "definition": "The layout every analysis expects: one row per participant, one column per variable, variable names in row 1, no blank rows, no notes inside the data. Also called long format.",
+   "definition": "The layout to start from: one row per participant, one column per variable, variable names in row 1, no blank rows, no notes inside the data. With different people in each group, that is a group column and a score column. With the same people measured twice, it is one column for each time point, which is called wide format.",
    "example": "A two-group study of 130 people is 130 rows and at least three columns: ParticipantID, Group, and the DV.",
-   "watch": "SPSS wants a group column and a score column for t-tests and ANOVA, not one column per group.",
+   "watch": "SPSS wants a group column and a score column for t tests and ANOVA, not one column per group. Excel’s ANOVA: Single Factor is the exception: it needs one column per group.",
    "related": [
     "data-view",
     "import-from-excel"
@@ -522,7 +524,7 @@
     "210": "Lab 2"
    },
    "reid": "Ch. 1",
-   "definition": "Descriptive statistics describe the data you have: M, SD, a histogram. Inferential statistics use a sample to say something about a population: every test from Week 7 on.",
+   "definition": "Descriptive statistics describe the data you have: the mean, the standard deviation, a histogram. Inferential statistics use a sample to say something about a population: every test from Week 7 on.",
    "example": "M = 29.45 minutes describes 40 commuters. Whether New Britain commutes differ from the national 27 minutes is an inferential question that needs a test.",
    "watch": "Calling a sample mean of 29.45 “significantly longer” than 27 with no test run is an inferential claim on descriptive evidence.",
    "related": [
@@ -638,7 +640,7 @@
     "210": "Lab 2"
    },
    "reid": "Ch. 3",
-   "definition": "Both tails about the same: the classic bell. Mean and median land in about the same place.",
+   "definition": "Both tails about the same: the left half mirrors the right. Mean and median land in about the same place. A bell is one symmetric shape, not the only one.",
    "example": "Member A’s Team Mastery #1 dataset: bell-shaped, no unusual values, mean and median within a point of each other.",
    "watch": "Symmetric does not mean normal. A bimodal distribution can be perfectly symmetric.",
    "related": [
@@ -807,8 +809,8 @@
     "210": "Lab 2"
    },
    "reid": "Ch. 3",
-   "definition": "The balance point: the sum of the scores divided by n. It uses every score’s value, so one outlier moves it. =AVERAGE in Excel.",
-   "example": "Ten commute times with M = 24.31. Replace one with 500 and M climbs past 70. Nothing else changed.",
+   "definition": "The balance point: the sum of the scores divided by the number of scores. It uses every score’s value, so one outlier moves it. =AVERAGE in Excel.",
+   "example": "Ten commute times with M = 24.31. Replace one with 500 and the mean climbs past 70. Nothing else changed.",
    "watch": "The mean is the only measure of center that uses every score’s actual value. That is its strength and its vulnerability.",
    "related": [
     "median",
@@ -880,7 +882,7 @@
    "reid": "Ch. 3",
    "definition": "How spread out the scores are. Two groups can share a mean of 50 and have nothing else in common.",
    "example": "Group A: everyone between 45 and 55. Group B: scores from 10 to 90. Same mean, different worlds.",
-   "watch": "A mean without a spread is half an answer. Report SD every time you report M.",
+   "watch": "A mean without a spread is half an answer. Report the standard deviation every time you report the mean.",
    "related": [
     "standard-deviation",
     "range",
@@ -903,7 +905,7 @@
    "reid": "Ch. 3",
    "definition": "Maximum minus minimum. Quick, and sensitive to a single extreme case.",
    "example": "Minimum 17, maximum 56: a range of 39 minutes.",
-   "watch": "One outlier can double the range without touching the SD much, or the other way around. Report both min and max so a reader can see.",
+   "watch": "One outlier can double the range. It moves the standard deviation too, but less. Report both min and max so a reader can see.",
    "related": [
     "minimum-maximum",
     "variability"
@@ -922,9 +924,9 @@
     "215": "Week 3"
    },
    "reid": "Ch. 3",
-   "definition": "The average squared distance from the mean: SD squared. Rarely reported on its own. It is the thing SD is the square root of, and it is what ANOVA partitions into between and within.",
+   "definition": "The average squared distance from the mean: the standard deviation squared. Rarely reported on its own. It is the thing the standard deviation is the square root of, and it is what ANOVA partitions into between and within.",
    "example": "SD = 5.02, so the variance is about 25.2, in squared units.",
-   "watch": "Variance is in squared units, which is why we report SD instead.",
+   "watch": "Variance is in squared units, which is why we report the standard deviation instead.",
    "related": [
     "standard-deviation",
     "f-ratio"
@@ -946,9 +948,9 @@
     "210": "Lab 2"
    },
    "reid": "Ch. 3",
-   "definition": "Roughly the typical distance of a score from the mean. Not literally the average distance: the deviations are squared before they are averaged, so one far-out case moves SD more than one nearby case does.",
+   "definition": "Roughly the typical distance of a score from the mean. Not literally the average distance: the deviations are squared before they are averaged, so one far-out case moves the standard deviation more than one nearby case does.",
    "example": "M = 24.31, SD = 5.02. A typical score sits about five points from 24.",
-   "watch": "Report SD with M, every time, in the same sentence.",
+   "watch": "Report the standard deviation with the mean, every time, in the same sentence.",
    "related": [
     "variance",
     "stdev-s-vs-p",
@@ -967,7 +969,7 @@
     "215": "Week 3"
    },
    "reid": "Ch. 3",
-   "definition": "Excel’s two standard deviations. STDEV.S divides by n − 1 and is for a sample. STDEV.P divides by N and is for a population. You essentially always have a sample, so you essentially always use STDEV.S. SPSS gives you the sample version without asking.",
+   "definition": "Excel’s two standard deviations. STDEV.S divides by n − 1 and is for a sample. STDEV.P divides by the number of scores and is for a population. You essentially always have a sample, so you essentially always use STDEV.S. SPSS gives you the sample version without asking.",
    "example": "=STDEV.S(B2:B41) for 40 commuters.",
    "watch": "“We used STDEV.P because it is more accurate” is wrong. It is not more accurate; it is the population formula.",
    "related": [
@@ -990,7 +992,7 @@
     "215": "Week 3"
    },
    "reid": "Ch. 3",
-   "definition": "Why the sample SD divides by n − 1: a sample’s scores huddle closer to their own mean than to the population mean, so dividing by n underestimates the spread. Dividing by n − 1 corrects an underestimate you cannot see.",
+   "definition": "Why the sample standard deviation divides by n − 1: a sample’s scores huddle closer to their own mean than to the population mean, so dividing by the sample size underestimates the spread. Dividing by n − 1 corrects an underestimate you cannot see.",
    "example": "Excel makes you say which one you have. SPSS assumes a sample.",
    "watch": null,
    "related": [
@@ -1046,9 +1048,9 @@
   },
   {
    "id": "z-score",
-   "term": "z-score",
+   "term": "z score",
    "aliases": [],
-   "category": "z-scores and the normal curve",
+   "category": "z scores and the normal curve",
    "courses": [
     "215",
     "210"
@@ -1059,8 +1061,8 @@
    },
    "reid": "Ch. 4",
    "definition": "How many standard deviations a score is from the mean, and in which direction. It answers one question: how unusual is this?",
-   "example": "A commute of 42 minutes with M = 29.45, SD = 10.08 has z = +1.25: about one and a quarter SDs longer than the average commute.",
-   "watch": "A z of −0.94 is below average by a bit less than one SD. Not unusual at all; a large share of people fall within one SD of the mean.",
+   "example": "A commute of 42 minutes with M = 29.45, SD = 10.08 has z = +1.25: about one and a quarter standard deviations longer than the average commute.",
+   "watch": "A z score of −0.94 is below average by a bit less than one standard deviation. Not unusual at all; a large share of people fall within one standard deviation of the mean.",
    "related": [
     "standardizing",
     "z-screening",
@@ -1071,7 +1073,7 @@
    "id": "standardizing",
    "term": "Standardizing",
    "aliases": [],
-   "category": "z-scores and the normal curve",
+   "category": "z scores and the normal curve",
    "courses": [
     "215",
     "210"
@@ -1081,9 +1083,9 @@
     "210": "Lab 4"
    },
    "reid": "Ch. 4",
-   "definition": "Converting raw scores to z-scores so that scores on different scales share one ruler. =STANDARDIZE(x, mean, SD) in Excel; Descriptives → Save standardized values as variables in SPSS.",
+   "definition": "Converting raw scores to z scores so that scores on different scales share one ruler. =STANDARDIZE(x, mean, SD) in Excel; Descriptives → Save standardized values as variables in SPSS.",
    "example": "You scored 78 on the stats exam (z = +1.4) and 84 on the biology exam (z = −0.3). You did much better on stats.",
-   "watch": "z does not make anything normal. Standardizing changes the labels on the axis, not the shape of the distribution.",
+   "watch": "Converting to z scores does not make anything normal. Standardizing changes the labels on the axis, not the shape of the distribution.",
    "related": [
     "z-score",
     "excel-standardize",
@@ -1096,7 +1098,7 @@
    "aliases": [
     "bell curve"
    ],
-   "category": "z-scores and the normal curve",
+   "category": "z scores and the normal curve",
    "courses": [
     "215",
     "210"
@@ -1105,9 +1107,9 @@
     "215": "Week 4"
    },
    "reid": "Ch. 4",
-   "definition": "The symmetric, bell-shaped distribution many tests assume. In a normal distribution about 68% of scores fall within one SD of the mean and about 95% within 1.96 SDs. Only in a normal distribution.",
-   "example": "A skewed commute distribution converted to z-scores is still skewed. The 95% rule does not apply to it.",
-   "watch": "“95% of scores fall between z = ±1.96” is a claim about a normal distribution, not about z-scores. Check the shape before you use it.",
+   "definition": "The symmetric, bell-shaped distribution many tests assume. In a normal distribution about 68% of scores fall within one standard deviation of the mean and about 95% within 1.96 standard deviations. Only in a normal distribution.",
+   "example": "A skewed commute distribution converted to z scores is still skewed. The 95% rule does not apply to it.",
+   "watch": "“95% of scores fall between z = ±1.96” is a claim about a normal distribution, not about z scores. Check the shape before you use it.",
    "related": [
     "symmetric",
     "area-under-curve",
@@ -1121,7 +1123,7 @@
     "proportion below",
     "percentile"
    ],
-   "category": "z-scores and the normal curve",
+   "category": "z scores and the normal curve",
    "courses": [
     "215"
    ],
@@ -1129,7 +1131,7 @@
     "215": "Week 4"
    },
    "reid": "Ch. 4",
-   "definition": "The proportion of a normal distribution below, above, or between given scores. Excel computes it: NORM.DIST(x, mean, SD, TRUE) gives the proportion below x; NORM.S.DIST(z, TRUE) does the same starting from a z. No table lookups in this course.",
+   "definition": "The proportion of a normal distribution below, above, or between given scores. Excel computes it: NORM.DIST(x, mean, SD, TRUE) gives the proportion below x; NORM.S.DIST(z, TRUE) does the same starting from a z score. No table lookups in this course.",
    "example": "NORM.DIST(42, 29.45, 10.08, TRUE) returns about .89: roughly 89% of a normal distribution with those parameters falls below 42.",
    "watch": "Draw the curve, shade the part you want, then pick the function. The function cannot decide which area you care about.",
    "related": [
@@ -1141,7 +1143,7 @@
    "id": "z-screening",
    "term": "Screening with z (|z| > 3)",
    "aliases": [],
-   "category": "z-scores and the normal curve",
+   "category": "z scores and the normal curve",
    "courses": [
     "215",
     "210"
@@ -1151,7 +1153,7 @@
     "210": "Lab 4"
    },
    "reid": "Ch. 4",
-   "definition": "Flagging cases with a z beyond ±3 as suspects before an analysis. A flag means look, not delete. It is also how you catch AI-generated data that does not match what you ordered.",
+   "definition": "Flagging cases with a z score beyond ±3 as suspects before an analysis. A flag means look, not delete. It is also how you catch AI-generated data that does not match what you ordered.",
    "example": "Select Cases, If: ABS(Zscore) > 3. Two cases flagged. One is a typo (999); the other is a legitimately extreme person. Document both decisions.",
    "watch": "“I don’t know” is a legitimate finding for a flagged case. Say what you would need to know to decide.",
    "related": [
@@ -1268,7 +1270,7 @@
    },
    "reid": "Ch. 6",
    "definition": "The gap between the statistic you got and the parameter you wanted. Not a mistake: the price of not measuring everyone. It never goes away. It only gets smaller.",
-   "example": "Four students generate n = 25 from the same specification and get means of 48.2, 51.9, 50.1, and 53.4. All four followed the procedure correctly.",
+   "example": "Four students generate N = 25 from the same specification and get means of 48.2, 51.9, 50.1, and 53.4. All four followed the procedure correctly.",
    "watch": "When your teammate’s p value differs from yours on the same spec, you are looking at sampling error, not a mistake.",
    "related": [
     "standard-error",
@@ -1293,8 +1295,8 @@
     "210": "Lab 5"
    },
    "reid": "Ch. 6",
-   "definition": "The typical distance between a sample mean and the population mean: the SD of the distribution of sample means. It shrinks as n grows, which is why sample size shows up in every test you will run.",
-   "example": "Round two of Team Mastery #2 at n = 200: the team’s means cluster far more tightly around the target than they did at n = 25.",
+   "definition": "The typical distance between a sample mean and the population mean: the standard deviation of the distribution of sample means. It shrinks as the sample grows, which is why sample size shows up in every test you will run.",
+   "example": "Round two of Team Mastery #2 at N = 200: the team’s means cluster far more tightly around the target than they did at N = 25.",
    "watch": null,
    "related": [
     "sampling-distribution",
@@ -1342,9 +1344,9 @@
     "210": "Lab 5"
    },
    "reid": "Ch. 6",
-   "definition": "n per group and total N. Larger samples mean smaller standard error, more power, and a smaller difference needed to reach significance.",
-   "example": "Delete half the rows of a paired dataset and rerun the t-test. p climbs while the mean difference barely moves. That is n, not the effect.",
-   "watch": "A result can be significant because n is huge and trivial at the same time. That is why effect size exists.",
+   "definition": "The number of people in each group and in the whole sample. Larger samples mean smaller standard error, more power, and a smaller difference needed to reach significance.",
+   "example": "Delete half the rows of a paired dataset and rerun the t test. The p value climbs while the mean difference barely moves. That is sample size, not the effect.",
+   "watch": "A result can be significant because the sample is huge and trivial at the same time. That is why effect size exists.",
    "related": [
     "standard-error",
     "power",
@@ -1418,7 +1420,7 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "Something is going on. Usually what you actually believe. You never establish it directly; you either reject H₀ or fail to reject it.",
+   "definition": "Something is going on. Usually what you actually believe. You never establish it directly; you either reject the null or fail to reject it.",
    "example": "H₁ for the seating study: the rows are not chosen equally often.",
    "watch": null,
    "related": [
@@ -1439,9 +1441,9 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "The probability of a result at least this extreme if the null were true. “At least this extreme” matters: p is not the probability of your exact result, but of yours or anything further out.",
-   "example": "p = .03: if H₀ were true, a result this extreme would occur about 3% of the time.",
-   "watch": "p is not the probability that the null is true, not the probability you are wrong, and not an effect size. Say it the right way and you are ahead of most published authors.",
+   "definition": "The probability of a result at least this extreme if the null were true. “At least this extreme” matters: the p value is not the probability of your exact result, but of yours or anything further out.",
+   "example": "p = .03: if the null were true, a result this extreme would occur about 3% of the time.",
+   "watch": "The p value is not the probability that the null is true, not the probability you are wrong, and not an effect size. Say it the right way and you are ahead of most published authors.",
    "related": [
     "alpha",
     "reject-fail-to-reject",
@@ -1464,9 +1466,9 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "The Type I error rate you accept before testing. α = .05 means that when H₀ is true, you will wrongly reject it about one time in twenty.",
+   "definition": "The Type I error rate you accept before testing. α = .05 means that when the null is true, you will wrongly reject it about one time in twenty.",
    "example": "p = .03 is below .05: reject. p = .08 is above: fail to reject.",
-   "watch": "α is a conditional rate: 5% of the time when H₀ is true, not 5% of all your conclusions.",
+   "watch": "Alpha is a conditional rate: 5% of the time when the null is true, not 5% of all your conclusions.",
    "related": [
     "type-i-error",
     "p-value"
@@ -1487,7 +1489,7 @@
    },
    "reid": "Ch. 6",
    "definition": "The two possible decisions. p ≤ α: reject H₀. p > α: fail to reject H₀. There is no third option and no “accept.”",
-   "example": "t(27) = 1.44, p = .16: fail to reject. The data provide no evidence of a change; they do not show that there was none.",
+   "example": "t(27) = 1.44, p = .161: fail to reject. The data provide no evidence of a change; they do not show that there was none.",
    "watch": "“Fail to reject” is not “the null is true.” Absence of evidence is not evidence of absence.",
    "related": [
     "null-hypothesis",
@@ -1508,7 +1510,7 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "A result with p at or below α. It says the result would be rare if nothing were going on. It does not say the effect is large, important, or real in any particular case.",
+   "definition": "A result with a p value at or below alpha. It says the result would be rare if nothing were going on. It does not say the effect is large, important, or real in any particular case.",
    "example": "χ²(3, N = 120) = 18.87, p < .001 is significant. Which rows drove it, and in which direction, is the finding.",
    "watch": "“Significant” alone is not a finding. Say which groups, which direction, and how big.",
    "related": [
@@ -1534,7 +1536,7 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "Rejecting the null when it was true: finding something that is not there. The rate is set by α.",
+   "definition": "Rejecting the null when it was true: finding something that is not there. The rate is set by alpha.",
    "example": "Everyone generates data with no effect built in and runs the test. About one in twenty gets p < .05. Nothing was there, and nobody did anything wrong.",
    "watch": "Two of forty students with significant results on null data is exactly on target, not a scandal.",
    "related": [
@@ -1560,8 +1562,8 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "Failing to reject the null when it was false: missing something real. The rate is β.",
-   "example": "You built a moderate effect into your spec, drew a small sample, and p came back .14. The effect was there; the test missed it.",
+   "definition": "Failing to reject the null when it was false: missing something real. The rate is beta.",
+   "example": "You built a moderate effect into your spec, drew a small sample, and the p value came back .14. The effect was there; the test missed it.",
    "watch": "A real effect will sometimes fail to show up in a small sample. That is not a generation failure; log it, do not regenerate it away.",
    "related": [
     "type-i-error",
@@ -1604,8 +1606,8 @@
     "215": "Week 6"
    },
    "reid": "Ch. 6",
-   "definition": "The table of truth (H₀ true or false) by decision (reject or fail to reject). Two cells are correct decisions; the other two are Type I and Type II error.",
-   "example": "Reject when H₀ is true: Type I. Fail to reject when H₀ is false: Type II. The other two cells are right.",
+   "definition": "The table of truth (the null true or false) by decision (reject or fail to reject). Two cells are correct decisions; the other two are Type I and Type II error.",
+   "example": "Reject when the null is true: Type I. Fail to reject when the null is false: Type II. The other two cells are right.",
    "watch": "The column headers are “reject” and “fail to reject,” never “accept.”",
    "related": [
     "type-i-error",
@@ -1626,9 +1628,9 @@
     "210": "Lab 11"
    },
    "reid": "Ch. 6",
-   "definition": "p > α. Report it in full, with the statistic and exact p, and conclude that the data provide no evidence of a difference. Not that there is no difference.",
-   "example": "“The main effect of sleep was not significant, F(1, 76) = 1.92, p = .17.” Then say what that does and does not allow you to claim.",
-   "watch": "“p = ns, so the program has no effect” makes two errors: no exact p, and a null result read as evidence that nothing is there.",
+   "definition": "p > α. Report it in full, with the statistic and exact p value, and conclude that the data provide no evidence of a difference. Not that there is no difference.",
+   "example": "“The main effect of sleep was not significant, F(1, 76) = 1.92, p = .170.” Then say what that does and does not allow you to claim.",
+   "watch": "“p = ns, so the program has no effect” makes two errors: no exact p value, and a null result read as evidence that nothing is there.",
    "related": [
     "reject-fail-to-reject",
     "p-reporting-rules"
@@ -1651,8 +1653,8 @@
    },
    "reid": "Ch. 7",
    "definition": "How much information you actually had: roughly the number of values free to vary. Every test reports it, and because it comes from your design, it is your check that you ran the right thing.",
-   "example": "Paired t on 28 pairs: df = 27. Independent t with 32 per group: df = 62. Chi-square with four categories: df = 3.",
-   "watch": "If df disagrees with your design, you ran the wrong test or your file is wrong.",
+   "example": "Paired t test on 28 pairs: df = 27. Independent-samples t test with 32 per group: df = 62. Chi-square with four categories: df = 3.",
+   "watch": "If the degrees of freedom disagree with your design, you ran the wrong test or your file is wrong.",
    "related": [
     "df-for-t",
     "df-for-chi-square",
@@ -1673,12 +1675,16 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "The number a test produces (χ², t, F, r) that gets converted into a p value. Bigger means further from what the null expects.",
-   "example": "χ² = 18.87, t = 3.41, F = 62.51, r = .60. Each one comes with its own df and its own p.",
-   "watch": "The statistic goes in the report, not just the p. A p without its statistic cannot be checked.",
+   "definition": "The one number a test boils your data down to (t for the t tests, χ² for chi-square, F for ANOVA) so you can ask a single question: is something weird or unusual happening here, more than chance would produce if the null hypothesis were true? The bigger it is, the more unusual. Unusual enough, and you reject the null. This is the z score idea again: how far from what the null expects, in units of chance variation. The p value is the area beyond it, just as with a z score; the chi-square and F statistics use squared distances, so only large values count.",
+   "example": "χ²(3, N = 120) = 18.87: far bigger than the null expects, so the rows are not chosen equally; reject the null. t(29) = 0.42: about what chance alone produces; fail to reject.",
+   "watch": "The test statistic is the evidence; the p value says how unusual that evidence would be if the null were true. Report both: a p value without its statistic cannot be checked.",
    "related": [
     "p-value",
-    "degrees-of-freedom"
+    "null-hypothesis",
+    "degrees-of-freedom",
+    "f-ratio",
+    "chi",
+    "z-score"
    ]
   },
   {
@@ -1695,7 +1701,7 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 7",
-   "definition": "A condition a test needs in order to be trustworthy: expected counts of at least 5 for chi-square, similar variability across groups for t and ANOVA, a straight-line relationship for r. Check it, and report that you checked.",
+   "definition": "A condition a test needs in order to be trustworthy: expected counts of at least 5 for chi-square, similar variability across groups for t tests and ANOVA, a straight-line relationship for Pearson r. Check it, and report that you checked.",
    "example": "Levene’s test p = .31: variances are similar, use the equal-variances row.",
    "watch": "Checking is not optional and it is not a formality. Report the check in the same paragraph as the result.",
    "related": [
@@ -1721,8 +1727,8 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 7",
-   "definition": "Your first inferential test. One nominal variable, counts of people in its categories. You counted what happened, worked out what should have happened if nothing were going on, and compared. No means, no SDs, no standard error.",
-   "example": "Dr. Wanda Wafflebottom records which of four rows each of 120 students sits in and asks whether the rows are chosen equally often. One variable, four categories, counts: goodness of fit.",
+   "definition": "Your first inferential test. One nominal variable, counts of people in its categories (categorical). You counted what happened, worked out what should have happened if nothing were going on, and compared. No means, no standard deviations, no standard error.",
+   "example": "Dr. Wanda Wafflebottom records which of four rows each of 120 students sits in and asks whether the rows are chosen equally often. One variable, four categories, counts (categorical): goodness of fit.",
    "watch": "One variable is goodness of fit. Two variables is independence. Count your variables before you name your test.",
    "related": [
     "observed-count",
@@ -1843,7 +1849,7 @@
    },
    "reid": "Ch. 8",
    "definition": "Same statistic, different question. Two nominal variables counted together, asking whether they are related: whether knowing someone’s value on one tells you anything about their value on the other.",
-   "example": "Dr. Priscilla Pemberton records each student’s class standing (four) and preferred study location (three) and asks whether they are related. Two variables, counts: a 4 × 3 test of independence.",
+   "example": "Dr. Priscilla Pemberton records each student’s class standing (four) and preferred study location (three) and asks whether they are related. Two variables, counts (categorical): a 4 × 3 test of independence.",
    "watch": "Both variables are categorical, so there is no true DV. The question is about association, not about which one causes which.",
    "related": [
     "contingency-table",
@@ -1938,7 +1944,7 @@
    "reid": "Ch. 8",
    "definition": "Goodness of fit: number of categories − 1. Independence: (rows − 1) × (columns − 1).",
    "example": "Four rows: df = 3. A 4 × 3 table: df = 3 × 2 = 6.",
-   "watch": "A 2 × 2 table has df = 1, no matter how many people are in it. N goes in the report separately.",
+   "watch": "A 2 × 2 table has df = 1, no matter how many people are in it. The total sample size goes in the report separately.",
    "related": [
     "degrees-of-freedom",
     "apa-chi-square"
@@ -1958,7 +1964,7 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 7",
-   "definition": "χ²(df, N = total) = statistic, p = exact p. The df and the N go in the parentheses; the statistic gets two decimals; p is exact unless it is below .001.",
+   "definition": "χ²(df, N = total) = statistic, p = exact p. The df and the N go in the parentheses; the statistic gets two decimals; the p value is exact unless it is below .001.",
    "example": "χ²(3, N = 120) = 18.87, p < .001. “Students did not choose rows at random; the front row was chosen far more often than expected.”",
    "watch": "Then say which categories drove it. “Significant” alone is not a finding.",
    "related": [
@@ -1969,9 +1975,9 @@
   },
   {
    "id": "t-test",
-   "term": "t-test",
+   "term": "t test",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -1981,9 +1987,9 @@
     "210": "Lab 8"
    },
    "reid": "Ch. 9",
-   "definition": "A difference, divided by how much it bounces. Big difference and small bounce make a big t; small difference and big bounce make a small t. Everything else is bookkeeping the software does.",
+   "definition": "A difference, divided by how much it bounces. Big difference and small bounce make a big t value; small difference and big bounce make a small t value. Everything else is bookkeeping the software does.",
    "example": "A mean anxiety drop of 4.2 points with little spread in the differences gives t = 3.41. The same drop with wildly varying differences might give t = 1.1.",
-   "watch": "Three t-tests, one shape. What separates them is where the comparison point comes from.",
+   "watch": "Three t tests, one shape. What separates them is where the comparison point comes from.",
    "related": [
     "one-sample-t",
     "paired-samples-t",
@@ -1993,11 +1999,11 @@
   },
   {
    "id": "one-sample-t",
-   "term": "One-sample t-test",
+   "term": "One-sample t test",
    "aliases": [
     "single-sample t"
    ],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2007,7 +2013,7 @@
     "210": "Lab 8"
    },
    "reid": "Ch. 9",
-   "definition": "One group of scores compared against a single known or claimed value from outside your data. The DV is a score; there is no IV.",
+   "definition": "One group of scores compared against a single known or claimed value from outside your data. The DV is a score (continuous); there is no IV.",
    "example": "A chip company advertises 50 chips per bag. Fernando Fizzlewick, deeply suspicious, counts the chips in 30 bags. One sample against a claimed value.",
    "watch": "The comparison value is not in your data. It comes from a norm, a national figure, a company claim, or your own spec.",
    "related": [
@@ -2018,13 +2024,13 @@
   },
   {
    "id": "paired-samples-t",
-   "term": "Paired-samples t-test",
+   "term": "Paired-samples t test",
    "aliases": [
     "dependent-samples t",
     "repeated-measures t",
     "within-subjects t"
    ],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2046,12 +2052,12 @@
   },
   {
    "id": "independent-samples-t",
-   "term": "Independent-samples t-test",
+   "term": "Independent-samples t test",
    "aliases": [
     "between-subjects t",
     "two-sample t"
    ],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2062,7 +2068,7 @@
    },
    "reid": "Ch. 10",
    "definition": "Two groups of different people, one score each. One IV with two levels, between-subjects. The most common test in psychology, and the easiest to run on the wrong design.",
-   "example": "Forty-five varsity athletes and forty-five non-athletes report their nightly sleep. Two separate groups: independent t.",
+   "example": "Forty-five varsity athletes and forty-five non-athletes report their nightly sleep. Two separate groups: independent-samples t test.",
    "watch": "Ask it out loud: is this the same person twice, or two different people once?",
    "related": [
     "between-subjects",
@@ -2075,7 +2081,7 @@
    "id": "before-and-after-trap",
    "term": "The before-and-after trap",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2086,7 +2092,7 @@
    },
    "reid": "Ch. 10",
    "definition": "“Before and after” does not mean paired. Same participants means paired. Different people measured at two time points is an independent-samples design.",
-   "example": "Fifty nurses before a management change and fifty different nurses after it: independent t, not paired.",
+   "example": "Fifty nurses before a management change and fifty different nurses after it: independent-samples t test, not paired.",
    "watch": "The one question that settles it: are these the same people?",
    "related": [
     "paired-samples-t",
@@ -2098,7 +2104,7 @@
    "id": "difference-scores",
    "term": "Difference scores",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2108,9 +2114,9 @@
     "210": "Lab 8"
    },
    "reid": "Ch. 10",
-   "definition": "For a paired design, each pair’s Time 2 minus Time 1. The paired t is a one-sample t on those differences, which is why SPSS reports their mean and SD separately.",
+   "definition": "For a paired design, each pair’s Time 2 minus Time 1. The paired t test is a one-sample t test on those differences, which is why SPSS reports their mean and standard deviation separately.",
    "example": "Twenty-eight before-and-after pairs become 28 difference scores. The test asks whether their mean differs from zero.",
-   "watch": "The mean and SD of the differences are the numbers the test is actually built on. Report the two condition means too, so a reader sees the direction.",
+   "watch": "The mean and standard deviation of the differences are the numbers the test is actually built on. Report the two condition means too, so a reader sees the direction.",
    "related": [
     "paired-samples-t"
    ]
@@ -2119,7 +2125,7 @@
    "id": "test-value",
    "term": "Test value",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "210"
    ],
@@ -2141,7 +2147,7 @@
    "aliases": [
     "equal variances"
    ],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2152,8 +2158,8 @@
    },
    "reid": "Ch. 10",
    "definition": "The assumption that the groups being compared have similar spread. Not similar means; that is what you are testing. Similar variability.",
-   "example": "Two groups with SDs of 8.1 and 8.9: similar. SDs of 4.0 and 15.2: not.",
-   "watch": "Excel makes you choose the equal- or unequal-variance t up front. SPSS runs Levene’s test and hands you both rows.",
+   "example": "Two groups with standard deviations of 8.1 and 8.9: similar. Standard deviations of 4.0 and 15.2: not.",
+   "watch": "Excel makes you choose the equal- or unequal-variance t test up front. SPSS runs Levene’s test and hands you both rows.",
    "related": [
     "levenes-test",
     "assumption"
@@ -2163,7 +2169,7 @@
    "id": "levenes-test",
    "term": "Levene’s test",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2173,8 +2179,8 @@
     "210": "Lab 9"
    },
    "reid": "Ch. 10",
-   "definition": "SPSS’s check of homogeneity of variance, printed as the left-hand pair of columns in the independent-t output. Read it first. If its p > .05, the variances are similar and you use the “Equal variances assumed” row. If p ≤ .05, use “Equal variances not assumed.”",
-   "example": "Levene’s F = 0.84, p = .36: variances similar; read the top row. Had it come back p = .008, you would read the bottom row and its fractional df.",
+   "definition": "SPSS’s check of homogeneity of variance, printed as the left-hand pair of columns in the independent-samples t test output. Read it first. If its p > .05, the variances are similar and you use the “Equal variances assumed” row. If p ≤ .05, use “Equal variances not assumed.”",
+   "example": "Levene’s F = 0.84, p = .36: variances similar; read the top row. Had it come back p = .008, you would read the bottom row and its fractional degrees of freedom.",
    "watch": "Reading the top row automatically is the pitfall. That row is only correct if Levene’s said so.",
    "related": [
     "homogeneity-of-variance",
@@ -2186,7 +2192,7 @@
    "id": "fractional-df",
    "term": "Fractional df",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "210"
    ],
@@ -2194,18 +2200,18 @@
     "210": "Lab 9"
    },
    "reid": "Ch. 10",
-   "definition": "On the “Equal variances not assumed” row, df is adjusted downward and is usually not a whole number. That is correct, not an error.",
+   "definition": "On the “Equal variances not assumed” row, the degrees of freedom are adjusted downward and are usually not a whole number. That is correct, not an error.",
    "example": "t(41.76) = 2.31, p = .026.",
-   "watch": "Report the df as SPSS prints it, to two decimals. Do not round it to a whole number.",
+   "watch": "Report the degrees of freedom as SPSS prints them, to two decimals. Do not round them to a whole number.",
    "related": [
     "levenes-test"
    ]
   },
   {
    "id": "df-for-t",
-   "term": "df for t-tests",
+   "term": "df for t tests",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2216,8 +2222,8 @@
    },
    "reid": "Ch. 10",
    "definition": "One-sample: n − 1. Paired: number of pairs − 1. Independent: n₁ + n₂ − 2 (equal variances assumed).",
-   "example": "Thirty-two per group, independent t: df = 62. Twenty-eight pairs: df = 27.",
-   "watch": "Check your df against your design every time. If they disagree, you ran the wrong thing or your file is wrong.",
+   "example": "Thirty-two per group, independent-samples t test: df = 62. Twenty-eight pairs: df = 27.",
+   "watch": "Check your degrees of freedom against your design every time. If they disagree, you ran the wrong thing or your file is wrong.",
    "related": [
     "degrees-of-freedom",
     "paired-samples-t",
@@ -2226,9 +2232,9 @@
   },
   {
    "id": "apa-t",
-   "term": "Reporting a t-test",
+   "term": "Reporting a t test",
    "aliases": [],
-   "category": "t-tests",
+   "category": "t tests",
    "courses": [
     "215",
     "210"
@@ -2238,9 +2244,9 @@
     "210": "Lab 8"
    },
    "reid": "Ch. 9",
-   "definition": "t(df) = statistic, p = exact p, d = effect size, with the means and SDs in the sentence. Then what it means, in words.",
+   "definition": "t(df) = statistic, p = exact p, d = effect size, with the means and standard deviations in the sentence. Then what it means, in words.",
    "example": "Anxiety was lower after the program (M = 21.40, SD = 5.88) than before it (M = 25.62, SD = 6.10), t(24) = 3.41, p = .002, d = 0.68.",
-   "watch": "Means and SDs are part of the report, not an extra. Without them a reader cannot see the direction.",
+   "watch": "Means and standard deviations are part of the report, not an extra. Without them a reader cannot see the direction.",
    "related": [
     "cohens-d",
     "three-part-results-sentence",
@@ -2263,7 +2269,7 @@
    "reid": "Ch. 10",
    "definition": "How big a difference or relationship is, independent of how many people you asked. With enough people a trivial difference becomes significant; with too few a real one does not. Effect size is part of the result, not an extra.",
    "example": "p = .04 with d = 0.12 is a significant finding about a difference too small to matter in practice.",
-   "watch": "Report it every time, next to the p.",
+   "watch": "Report it every time, next to the p value, and name its size in words. Benchmarks for small, medium and large: d 0.2, 0.5, 0.8; r .10, .30, .50; η² .01, .06, .14; R² .02, .13, .26. They are benchmarks, not laws. Source: Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates. Cohen gives the regression values as f² = .02, .15 and .35, which convert to the R² values here.",
    "related": [
     "cohens-d",
     "eta-squared",
@@ -2289,7 +2295,7 @@
    "reid": "Ch. 10",
    "definition": "The difference between two means in standard-deviation units. Benchmarks: about 0.2 small, 0.5 medium, 0.8 large. Benchmarks, not laws.",
    "example": "d = 0.68: the groups differ by about two-thirds of a standard deviation. A medium-to-large effect.",
-   "watch": "A small effect on something that matters can matter enormously. Interpret d against the question, not just the benchmark.",
+   "watch": "A small effect on something that matters can matter enormously. Interpret Cohen’s d against the question, not just the benchmark.",
    "related": [
     "effect-size",
     "apa-t"
@@ -2312,7 +2318,7 @@
    },
    "reid": "Ch. 11",
    "definition": "The proportion of variance in the DV that is predictable from the IV. Benchmarks: about .01 small, .06 medium, .14 large.",
-   "example": "η² = .169: about 17% of the variance in the outcome is predictable from which group a person was in.",
+   "example": "η² = .17: about 17% of the variance in the outcome is predictable from which group a person was in.",
    "watch": "Say “predictable from,” not “explained by.”",
    "related": [
     "effect-size",
@@ -2332,7 +2338,7 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "The effect-size SPSS prints when you check Estimates of effect size under General Linear Model. It is the proportion of variance predictable from that one effect, with the other effects set aside. For a one-way ANOVA it equals η².",
+   "definition": "The effect-size SPSS prints when you check Estimates of effect size under General Linear Model. It is the proportion of variance predictable from that one effect, with the other effects set aside. For a one-way ANOVA it equals eta squared.",
    "example": "In the Lab 11 factorial, every significant effect has a partial η² under .01: significant, and tiny.",
    "watch": "Report it as “partial η²” when it comes from a factorial design, because that is what SPSS computed.",
    "related": [
@@ -2355,7 +2361,7 @@
    },
    "reid": "Ch. 10",
    "definition": "Statistical significance says the result would be rare under the null. Practical significance asks whether the effect is big enough to matter. With a large enough sample, the first comes free; the second never does.",
-   "example": "In the Lab 11 file (N over 4,000), every significant effect has a partial η² under .01: less than 1% of the variance is predictable from any of them. Significant does not mean large.",
+   "example": "In the Lab 11 file (over 4,000 respondents), every significant effect has a partial η² under .01: less than 1% of the variance is predictable from any of them. Significant does not mean large.",
    "watch": "Do not stop at the p value. Compute and report the effect size, then say honestly what it means.",
    "related": [
     "effect-size",
@@ -2380,9 +2386,9 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "Three or more groups, one IV, one analysis. It compares variability between the groups to variability within them and produces one F. This is also where Excel stops and SPSS keeps going.",
+   "definition": "Three or more groups, one IV, one analysis. It compares variability between the groups to variability within them and produces one F ratio. This is also where Excel stops and SPSS keeps going.",
    "example": "Dr. Persimmon Quackenbush randomly assigns 96 employees to one of four onboarding formats and measures job satisfaction. One IV, four levels, different people in each: one-way between-subjects ANOVA.",
-   "watch": "A significant F says somebody differs. It does not say who. That is what post-hoc tests are for.",
+   "watch": "A significant F test says somebody differs. It does not say who. That is what post-hoc tests are for.",
    "related": [
     "f-ratio",
     "post-hoc-tests",
@@ -2406,9 +2412,9 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "Variability between groups divided by variability within groups. If the groups are really the same, those two numbers are about equal and F lands near 1. A big F means the groups differ more from each other than the people inside them do.",
+   "definition": "Variability between groups divided by variability within groups. If the groups are really the same, those two numbers are about equal and the F ratio lands near 1. A big F ratio means the groups differ more from each other than the people inside them do.",
    "example": "F(3, 116) = 62.51: the between-group variability is about 62 times the within-group variability.",
-   "watch": "F is never negative and has two df: between and error.",
+   "watch": "The F ratio is never negative and has two degrees of freedom: between and error.",
    "related": [
     "one-way-anova",
     "df-for-anova",
@@ -2431,8 +2437,8 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "Why not run three t-tests? Every test carries a 5% Type I risk, and running three means rolling the dice three times. ANOVA asks one question with one α; post-hoc tests then control the error across the follow-up comparisons.",
-   "example": "Three groups, three pairwise t-tests: the chance of at least one false positive is well above 5%.",
+   "definition": "Why not run three t tests? Every test carries a 5% Type I risk, and running three means rolling the dice three times. ANOVA asks one question with one alpha; post-hoc tests then control the error across the follow-up comparisons.",
+   "example": "Three groups, three pairwise t tests: the chance of at least one false positive is well above 5%.",
    "watch": null,
    "related": [
     "type-i-error",
@@ -2454,8 +2460,8 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "The overall F in an ANOVA. It tests whether any group differs from any other. Report it first, then the post-hocs.",
-   "example": "Omnibus F significant: somebody differs. Now read the post-hoc table to find out who.",
+   "definition": "The overall F test in an ANOVA. It tests whether any group differs from any other. Report it first, then the post-hocs.",
+   "example": "Omnibus F test significant: somebody differs. Now read the post-hoc table to find out who.",
    "watch": "You never interpret a post-hoc if the omnibus came back non-significant.",
    "related": [
     "f-ratio",
@@ -2479,9 +2485,9 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "Pairwise comparisons run after a significant F to find which specific groups differ. Read them only if the omnibus F is significant.",
+   "definition": "Pairwise comparisons run after a significant F test to find which specific groups differ. Read them only if the omnibus F test is significant.",
    "example": "Tukey: Group 1 vs. Group 3, mean difference 7.20, p = .001. Group 1 vs. Group 2, mean difference 1.05, p = .88.",
-   "watch": "Interpreting post-hoc results after a non-significant F is the pitfall. If the omnibus says nothing differs, the pairwise comparisons are not yours to read.",
+   "watch": "Interpreting post-hoc results after a non-significant F test is the pitfall. If the omnibus says nothing differs, the pairwise comparisons are not yours to read.",
    "related": [
     "tukey-hsd",
     "bonferroni",
@@ -2524,7 +2530,7 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "The conservative post-hoc: it divides α by the number of comparisons, so each comparison must clear a stricter bar.",
+   "definition": "The conservative post-hoc: it divides alpha by the number of comparisons, so each comparison must clear a stricter bar.",
    "example": "Six comparisons at α = .05: each must reach p < .0083 to count.",
    "watch": null,
    "related": [
@@ -2550,7 +2556,7 @@
    "reid": "Ch. 12",
    "definition": "One IV with three or more levels, the same people in every level. The within-subjects version of one-way ANOVA.",
    "example": "Each of 24 typists completes the same typing test under classical music, rock music, and silence, in randomized order. One IV, three levels, same people.",
-   "watch": "Three or more conditions and the same participants in each. Two conditions would be a paired t.",
+   "watch": "Three or more conditions and the same participants in each. Two conditions would be a paired t test.",
    "related": [
     "within-subjects",
     "one-way-anova",
@@ -2569,7 +2575,7 @@
     "215": "Week 11"
    },
    "reid": "Ch. 11",
-   "definition": "Excel’s Data Analysis ToolPak gives you an omnibus F, its df, its p, and the sums of squares, and stops. No post-hoc tests, no effect size printed (you compute η² from the SS yourself), no Levene’s. Everything past that line lives in SPSS, which is what Psy 210 is for.",
+   "definition": "Excel’s Data Analysis ToolPak gives you an omnibus F ratio, its degrees of freedom, its p value, and the sums of squares, and stops. No post-hoc tests, no effect size printed (you compute eta squared from the sums of squares yourself), no Levene’s. Everything past that line lives in SPSS, which is what Psy 210 is for.",
    "example": "Data → Data Analysis → ANOVA: Single Factor. Read F, df, p. Now look for the post-hoc. It is not there.",
    "watch": "The wall is taught on purpose. It is the reason the lab course exists.",
    "related": [
@@ -2592,9 +2598,9 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "Two df, reported in order: between (number of groups − 1) and error (total N − number of groups).",
+   "definition": "Two degrees of freedom, reported in order: between (number of groups − 1) and error (total N − number of groups).",
    "example": "Four groups, 120 people: F(3, 116).",
-   "watch": "The first df tells a reader how many groups you had. If it does not match your design, something is wrong.",
+   "watch": "The first degrees-of-freedom value tells a reader how many groups you had. If it does not match your design, something is wrong.",
    "related": [
     "degrees-of-freedom",
     "apa-f"
@@ -2615,8 +2621,8 @@
    },
    "reid": "Ch. 11",
    "definition": "F(df between, df error) = statistic, p = exact p, η² = effect size. Then the post-hoc sentence: which groups differed, in which direction, with the mean difference.",
-   "example": "F(3, 116) = 62.51, p < .001, η² = .62. “The practice-testing group outscored every other group; rereading and flashcards did not differ from each other.”",
-   "watch": "“The ANOVA revealed no differences, F(3, 96) = 6.52, p < .001” contradicts itself. That p is significant.",
+   "example": "F(3, 116) = 62.51, p < .001, η² = .62. “Group 1 scored higher than Group 3, a mean difference of 7.20; Group 1 and Group 2 did not differ.”",
+   "watch": "“The ANOVA revealed no differences, F(3, 96) = 6.52, p < .001” contradicts itself. That p value is significant.",
    "related": [
     "df-for-anova",
     "eta-squared",
@@ -2666,7 +2672,7 @@
     "210": "Lab 11"
    },
    "reid": "Ch. 13",
-   "definition": "The test for a factorial design in which every IV is between-subjects. It produces an F for each main effect and an F for the interaction.",
+   "definition": "The test for a factorial design in which every IV is between-subjects. It produces an F ratio for each main effect and an F ratio for the interaction.",
    "example": "Participants are randomly assigned to caffeine or no caffeine and independently to low or high sleep, then take a memory test. Each person is in one cell: two-way between-subjects ANOVA.",
    "watch": "Read the interaction row first. Then decide how you are allowed to talk about the main effects.",
    "related": [
@@ -2825,9 +2831,9 @@
     "210": "Lab 11"
    },
    "reid": "Ch. 13",
-   "definition": "Three results, each with F, df, exact p, and partial η²: main effect of A, main effect of B, and the A × B interaction. Then a description of the interaction from the plot or the cell means.",
-   "example": "Caffeine, F(1, 76) = 9.84, p = .002, partial η² = .115. Sleep, F(1, 76) = 1.92, p = .17, partial η² = .025. Caffeine × sleep, F(1, 76) = 12.40, p < .001, partial η² = .140.",
-   "watch": "One of the three may be non-significant. Report it in full anyway, with its statistic and exact p.",
+   "definition": "Three results, each with its F ratio, degrees of freedom, exact p value, and partial η²: main effect of A, main effect of B, and the A × B interaction. Then a description of the interaction from the plot or the cell means.",
+   "example": "Caffeine, F(1, 76) = 9.84, p = .002, partial η² = .11. Sleep, F(1, 76) = 1.92, p = .170, partial η² = .02. Caffeine × sleep, F(1, 76) = 12.40, p < .001, partial η² = .14.",
+   "watch": "One of the three may be non-significant. Report it in full anyway, with its statistic and exact p value.",
    "related": [
     "two-way-anova",
     "partial-eta-squared",
@@ -2851,9 +2857,9 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "Two continuous variables measured on the same people, nothing manipulated, asking whether they are related. On the map: a score DV with one continuous IV, and the question is about a relationship.",
+   "definition": "Two continuous variables measured on the same people, nothing manipulated, asking whether they are related. On the map: a score DV with one continuous IV, and the question is “do they co-occur?” (are they related). If the question is “does one predict the other?”, it is a simple regression.",
    "example": "Winnifred Wobblesocks records hours studied and exam score for 80 students and asks whether they are related.",
-   "watch": "Always plot before you correlate. r is a single number summarizing a picture, and a curve or one extreme point can make it lie.",
+   "watch": "Always plot before you correlate. Pearson r is a single number summarizing a picture, and a curve or one extreme point can make it lie.",
    "related": [
     "pearson-r",
     "scatterplot",
@@ -2879,7 +2885,7 @@
    "reid": "Ch. 14",
    "definition": "One dot per person: one variable on the x-axis, the other on the y-axis. Read three things from it: direction, strength, and form.",
    "example": "Insert → Scatter in Excel; Chart Builder → Scatter/Dot → Simple Scatter in SPSS. Look at it before you compute anything.",
-   "watch": "A curved relationship can produce r near zero. The number says “no relationship.” The plot says otherwise.",
+   "watch": "A curved relationship can produce a correlation near zero. The number says “no relationship.” The plot says otherwise.",
    "related": [
     "direction-strength-form",
     "linear-relationship",
@@ -2900,9 +2906,9 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "What a scatterplot tells you. Direction: up together, or one up and one down. Strength: a tight band or a cloud. Form: a straight line or a curve. r only measures straight.",
-   "example": "Hours studied and exam score: positive direction, moderate strength, roughly linear form.",
-   "watch": "Describe all three in words before you report r.",
+   "definition": "What a scatterplot tells you. Direction: up together, or one up and one down. Strength: a tight band or a cloud. Form: a straight line or a curve. Pearson r only measures straight.",
+   "example": "Hours studied and exam score: positive direction, strong (a large relationship), roughly linear form.",
+   "watch": "Describe all three in words before you report the correlation.",
    "related": [
     "scatterplot",
     "pearson-r",
@@ -2924,8 +2930,8 @@
    },
    "reid": "Ch. 14",
    "definition": "A relationship that a straight line describes well. Pearson r assumes one; it cannot tell you whether you have one.",
-   "example": "Anxiety and performance often follow an inverted U. r on those data comes back near zero even though the two are strongly related.",
-   "watch": "Running the correlation before looking at the scatterplot is the pitfall. r assumes a straight line and cannot check for one.",
+   "example": "Anxiety and performance often follow an inverted U. The correlation on those data comes back near zero even though the two are strongly related.",
+   "watch": "Running the correlation before looking at the scatterplot is the pitfall. Pearson r assumes a straight line and cannot check for one.",
    "related": [
     "scatterplot",
     "pearson-r",
@@ -2949,9 +2955,9 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "The correlation coefficient. It runs from −1 to +1: the sign is the direction and the distance from zero is the strength of the straight-line relationship. =CORREL in Excel; Analyze → Correlate → Bivariate in SPSS.",
-   "example": "r = .60: a moderately strong positive relationship. r = −.38: a moderate negative one.",
-   "watch": "r is sensitive to one extreme point. Change one observation out of eighty and watch it move.",
+   "definition": "The correlation coefficient. It runs from −1 to +1: the sign is the direction and the distance from zero is the strength of the straight-line relationship. Benchmarks: about .10 small, .30 medium, .50 large (Cohen, 1988). =CORREL in Excel; Analyze → Correlate → Bivariate in SPSS.",
+   "example": "r = .60: a large positive relationship. r = −.38: a medium negative one.",
+   "watch": "Pearson r is sensitive to one extreme point. Change one observation out of eighty and watch it move.",
    "related": [
     "correlation",
     "r-squared",
@@ -2976,7 +2982,7 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "The proportion of variance in one variable that is predictable from the other. Square r yourself. It is a more honest number than r, because it does not sound as impressive as r does.",
+   "definition": "The proportion of variance in one variable that is predictable from the other. Square the correlation yourself. It is a more honest number than the correlation, because it does not sound as impressive.",
    "example": "r = .60, so r² = .36. Thirty-six percent of the variance in exam score is predictable from hours studied. Sixty-four percent is not.",
    "watch": "Say “predictable from” every time. “Shared variance” is vague; “predictable from” is what the number means.",
    "related": [
@@ -3021,8 +3027,8 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "A single extreme case can change r, the slope, and your conclusion. This is why you plot first.",
-   "example": "Change the highest value on one variable to an extreme number and rerun. r moves from .60 to .31. Delete the point and it comes back.",
+   "definition": "A single extreme case can change the correlation, the slope, and your conclusion. This is why you plot first.",
+   "example": "Change the highest value on one variable to an extreme number and rerun. The correlation moves from .60 to .31. Delete the point and it comes back.",
    "watch": "One observation out of eighty just changed your conclusion. Investigate it; do not silently delete it.",
    "related": [
     "outlier",
@@ -3042,8 +3048,8 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "When your sample covers only a narrow slice of a variable, r shrinks even if the relationship is strong across the full range.",
-   "example": "Correlating SAT and college GPA among students at one selective school: everyone has a high SAT, so r looks weak.",
+   "definition": "When your sample covers only a narrow slice of a variable, the correlation shrinks even if the relationship is strong across the full range.",
+   "example": "Correlating SAT and college GPA among students at one selective school: everyone has a high SAT, so the correlation looks weak.",
    "watch": null,
    "related": [
     "pearson-r",
@@ -3052,8 +3058,11 @@
   },
   {
    "id": "regression",
-   "term": "Simple linear regression",
+   "term": "Regression",
    "aliases": [
+    "simple regression",
+    "simple linear regression",
+    "multiple regression",
     "linear regression",
     "bivariate regression"
    ],
@@ -3067,9 +3076,9 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "Same two continuous variables as correlation, different question: use one to predict the other and get an equation you can put a number into. On the map: one continuous IV and the question asks for a predicted value.",
-   "example": "An admissions office wants to estimate first-semester GPA from high school GPA and state a predicted value for any applicant. The word predict is the signal.",
-   "watch": "If the question wants a value, it is regression. If it wants to know whether two things are related, it is correlation.",
+   "definition": "Use continuous IVs to predict a score DV and get an equation you can put numbers into. With one continuous IV it is a simple regression: the same two variables as a correlation, different question. With more than one it is a multiple regression, and each predictor gets a slope that holds the others constant. On the map: one continuous IV and the question is “does one predict the other?” is simple regression; more than one IV, all continuous, is multiple regression.",
+   "example": "An admissions office wants to estimate first-semester GPA from high school GPA and state a predicted value for any applicant: simple regression. Add SAT score as a second predictor and it is a multiple regression. The word predict is the signal.",
+   "watch": "With one continuous IV, the question decides. “Do they co-occur?” (are they related) is a correlation. “Does one predict the other?” is a simple regression. A mix of continuous and categorical IVs is off this map, Psy 302.",
    "related": [
     "regression-equation",
     "predicted-value",
@@ -3091,7 +3100,7 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "In regression, the predictor is the X you plug in (the IV) and the criterion is the Y you predict (the DV).",
+   "definition": "In regression, the predictor is the value you plug in (the IV) and the criterion is the value you predict (the DV). A simple regression has one predictor; a multiple regression has more than one.",
    "example": "Predictor: screening-assessment score. Criterion: first-year sales revenue.",
    "watch": "In SPSS the criterion goes in Dependent and the predictor goes in Independent(s).",
    "related": [
@@ -3113,9 +3122,9 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "What regression hands you. b is the slope, a is the intercept, X is the predictor value you plug in, and Ŷ is the predicted criterion value.",
-   "example": "Ŷ = 4.20X + 51.8. A student who studies 8 hours is predicted to score 4.20 × 8 + 51.8 = 85.4.",
-   "watch": "Write it out with your actual numbers, then use it for one specific X. Show the math.",
+   "definition": "What regression hands you. b is the slope, a is the intercept, X is the predictor value you plug in, and Ŷ is the predicted criterion value. A multiple regression has one slope for each predictor: Ŷ = b₁X₁ + b₂X₂ + a.",
+   "example": "Simple regression: Ŷ = 4.20X + 51.8. A student who studies 8 hours is predicted to score 4.20 × 8 + 51.8 = 85.4. Multiple regression, with hours of sleep as a second predictor: Ŷ = 3.78X₁ + 1.87X₂ + 41.7. Eight hours of study and 7 hours of sleep predict 3.78 × 8 + 1.87 × 7 + 41.7 = 85.0.",
+   "watch": "Write it out with your actual numbers, then use it for one specific predictor value. Show the math.",
    "related": [
     "slope",
     "intercept",
@@ -3140,8 +3149,8 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "How much the predicted Y moves for each one-unit change in X.",
-   "example": "b = 4.20: each additional hour of study predicts 4.2 more points on the exam.",
+   "definition": "How much the predicted criterion value moves for each one-unit change in the predictor. In a multiple regression, each slope holds the other predictors constant.",
+   "example": "b = 4.20: each additional hour of study predicts 4.2 more points on the exam. With hours of sleep also in the model, b₁ = 3.78: each additional hour of study predicts about 3.8 more points for students who sleep the same amount.",
    "watch": "In SPSS the slope is the B in your predictor’s row of the Coefficients table. Not the Constant row.",
    "related": [
     "regression-equation",
@@ -3165,7 +3174,7 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "The predicted Y when X is zero. Often not meaningful on its own, but the equation needs it.",
+   "definition": "The predicted criterion value when the predictor is zero. Often not meaningful on its own, but the equation needs it.",
    "example": "a = 51.8: a student who studied zero hours is predicted to score about 52.",
    "watch": "In SPSS the intercept is the B in the Constant row.",
    "related": [
@@ -3189,7 +3198,7 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "The Y the equation gives you for a specific X. The entire product of regression.",
+   "definition": "The criterion value the equation gives you for a specific predictor value. The entire product of regression.",
    "example": "Plug in X = 63 on the screening assessment and the equation returns a predicted first-year revenue.",
    "watch": "Your prediction will not match any real person exactly. The gap is prediction error, and it is the honest part of the answer.",
    "related": [
@@ -3214,7 +3223,7 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "The difference between what the equation predicted and what a real person scored. Find someone in the data near your X and compare.",
+   "definition": "The difference between what the equation predicted and what a real person scored. Find someone in the data near your predictor value and compare.",
    "example": "The equation predicts 85.4 for 8 hours. A student who studied 8 hours scored 79. The error is 6.4 points.",
    "watch": null,
    "related": [
@@ -3236,7 +3245,7 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "The equation knows nothing about X values your data never covered. The line keeps going forever; the relationship does not.",
+   "definition": "The equation knows nothing about predictor values your data never covered. The line keeps going forever; the relationship does not.",
    "example": "If nobody in your data studied more than ten hours, a student who studied forty is outside the range. Do not answer.",
    "watch": "Name one value of the predictor for which you should not use the equation, and say why. That is a Lab 13 question.",
    "related": [
@@ -3258,8 +3267,8 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "Two things SPSS prints about the model as a whole: R², the proportion of variance in the criterion predictable from the predictor, and an ANOVA-table F that asks whether the model predicts better than chance.",
-   "example": "F(1, 83) = 60.72, p < .001, R² = .42: about 42% of the variance in exam score is predictable from hours studied, and the model beats chance.",
+   "definition": "Two things SPSS prints about the model as a whole: R², the proportion of variance in the criterion predictable from the predictor (or from the predictors together), and an ANOVA-table F test that asks whether the model predicts better than chance. Benchmarks for R²: about .02 small, .13 medium, .26 large (Cohen, 1988).",
+   "example": "F(1, 83) = 60.72, p < .001, R² = .42: about 42% of the variance in exam score is predictable from hours studied, and the model beats chance. With hours of sleep added as a second predictor, F(2, 82) = 41.58, p < .001, R² = .50: about 50% is predictable from the two together.",
    "watch": "Interpret R² in plain language and say how much it leaves unpredictable.",
    "related": [
     "r-squared",
@@ -3302,9 +3311,9 @@
     "210": "Lab 12"
    },
    "reid": "Ch. 14",
-   "definition": "r(df) = value, p = exact p, where df = n − 2. Then the direction and strength in words, and a sentence about your variables that avoids claiming causation.",
+   "definition": "r(df) = value, p = exact p, where df = N − 2. Then the direction and strength in words, and a sentence about your variables that avoids claiming causation.",
    "example": "r(78) = .60, p < .001. “Students who studied more tended to score higher; this design cannot say whether studying caused the higher scores.”",
-   "watch": "df for r is n − 2. Eighty students gives r(78), not r(80).",
+   "watch": "For a correlation, df = N − 2. Eighty students gives r(78), not r(80).",
    "related": [
     "pearson-r",
     "correlation-not-causation",
@@ -3325,8 +3334,8 @@
     "210": "Lab 13"
    },
    "reid": "Ch. 14",
-   "definition": "The model first: F(df1, df2) = value, p, R². Then the predictor: B, SE, β, t, p. Then the equation with your numbers, and one worked prediction.",
-   "example": "The model was significant, F(1, 83) = 60.72, p < .001, R² = .42. Hours studied predicted exam score, B = 4.20, SE = 0.54, β = .65, t = 7.79, p < .001. Ŷ = 4.20X + 51.8.",
+   "definition": "The model first: F(df1, df2) = value, p, R². Then each predictor: B, SE, β, t, p. Then the equation with your numbers, and one worked prediction.",
+   "example": "Simple regression: The model was significant, F(1, 83) = 60.72, p < .001, R² = .42. Hours studied predicted exam score, B = 4.20, SE = 0.54, β = .65, t = 7.79, p < .001. Ŷ = 4.20X + 51.8. Multiple regression: The model was significant, F(2, 82) = 41.58, p < .001, R² = .50. Hours studied predicted exam score, B = 3.78, SE = 0.52, β = .58, t = 7.33, p < .001, as did hours of sleep, B = 1.87, SE = 0.51, β = .29, t = 3.66, p < .001. Ŷ = 3.78X₁ + 1.87X₂ + 41.7.",
    "watch": "Both the model and the coefficient get reported. One without the other is half an answer.",
    "related": [
     "model-fit",
@@ -3350,7 +3359,7 @@
    "reid": "Ch. 14",
    "definition": "Excel’s fit line on a scatterplot. Right-click the dots → Add Trendline → Linear, then check Display Equation on chart and Display R-squared value.",
    "example": "The chart prints y = 4.2x + 51.8 and R² = 0.42. The 4.2 is the slope and the 51.8 is the intercept.",
-   "watch": "The trendline is the regression line. Reading its equation is how 215 does regression without SPSS.",
+   "watch": "The trendline is the simple regression line: one predictor. Reading its equation is how 215 does a simple regression without SPSS. A multiple regression runs through Data → Data Analysis → Regression.",
    "related": [
     "regression-equation",
     "scatterplot",
@@ -3375,8 +3384,8 @@
     "210": "Lab 6"
    },
    "reid": null,
-   "definition": "The “Which test do I run?” tree. Top node: is the DV counts of people in categories, or a score you can average? Counts split into one variable (goodness of fit) or two (independence). Scores fork on the kind of IV. Blank in Week 1; one branch fills in with every new test; complete by Week 13.",
-   "example": "Ten boxes on the 215 handout tree: two chi-squares, three t-tests, three ANOVAs, correlation, and simple regression.",
+   "definition": "The “Which test do I run?” tree. Top node: is the DV counts of people in categories (categorical), or a score you can average (continuous)? Counts split into one variable (goodness of fit) or two (independence). Scores fork on the kind of IV. Blank in Week 1; one branch fills in with every new test; complete by Week 13.",
+   "example": "Eleven boxes on the tree: two chi-squares, three t tests, three ANOVAs, correlation, simple regression, and multiple regression.",
    "watch": "You will draw this again and again, one new branch at a time. On the Capstone you draw it from memory and then use it.",
    "related": [
     "counts-vs-scores",
@@ -3401,8 +3410,8 @@
     "210": "Lab 8"
    },
    "reid": null,
-   "definition": "Every scenario, every time. (1) Find the DV: a score, or counts of people in categories? (2) Find the IVs: how many, and is each continuous or categorical? (3) For each categorical IV: name it, count its levels, mark it between or within. (4) Name the test. (5) Say why, in a sentence, using steps 1 through 3.",
-   "example": "DV: job satisfaction, a score. IV: onboarding format, categorical, four levels, between-subjects. Test: one-way between-subjects ANOVA. Why: one categorical IV with more than two levels and different people in each.",
+   "definition": "Every scenario, every time. (1) Find the DV: a score (continuous), or counts of people in categories (categorical)? (2) Find the IVs: how many, and is each continuous or categorical? (3) For each categorical IV: name it, count its levels, mark it between or within. (4) Name the test. (5) Say why, in a sentence, using steps 1 through 3.",
+   "example": "DV: job satisfaction, a score (continuous). IV: onboarding format, categorical, four levels, between-subjects. Test: one-way between-subjects ANOVA. Why: one categorical IV with more than two levels and different people in each.",
    "watch": "If you cannot do step 5, you guessed at step 4.",
    "related": [
     "decision-tree",
@@ -3424,8 +3433,8 @@
     "210": "Lab 8"
    },
    "reid": null,
-   "definition": "Once the DV is a score, the next question is what kind of IVs you have. None (comparing one group to a known value): one-sample t. All continuous: correlation or regression. All categorical: the t and ANOVA branch, by levels and by between or within. A mix of continuous and categorical: off this map, Psy 302.",
-   "example": "Hours studied predicting exam score: one continuous IV. Four onboarding formats: one categorical IV. Caffeine group plus age in years: a mix, Psy 302.",
+   "definition": "Once the DV is a score (continuous), the next question is what kind of IVs you have. None (comparing one group to a known value): one-sample t test. One continuous IV: correlation if the question is “do they co-occur?”, simple regression if it is “does one predict the other?”. More than one IV, all continuous: multiple regression. All categorical: the t test and ANOVA branch, by levels and by between or within. A mix of continuous and categorical: off this map, Psy 302.",
+   "example": "Hours studied predicting exam score: one continuous IV, simple regression. Hours studied and hours of sleep predicting exam score: two continuous IVs, multiple regression. Four onboarding formats: one categorical IV. Caffeine group plus age in years: a mix, Psy 302.",
    "watch": "Age in years counts as continuous. Named groups like young, middle-aged, and old count as categorical.",
    "related": [
     "decision-tree",
@@ -3451,7 +3460,7 @@
     "210": "Lab 13"
    },
    "reid": null,
-   "definition": "Designs this course names but does not run: two or more continuous IVs (multiple regression), a mix of continuous and categorical IVs, ranks as the DV or an IV (ordinal), more than one DV (MANOVA), a within-subjects IV in a factorial (mixed ANOVA), and three or more IVs.",
+   "definition": "Designs this course names but does not run: a mix of continuous and categorical IVs, ranks as the DV or an IV (ordinal), more than one DV (MANOVA), a within-subjects IV in a factorial (mixed ANOVA), and three or more categorical IVs.",
    "example": "Thirty people measured at baseline, four weeks, and eight weeks, split by two therapy types: a within-subjects IV inside a factorial. Mixed ANOVA, Psy 302.",
    "watch": "Recognizing that a design is off the map is a correct answer. Say which rule puts it there.",
    "related": [
@@ -3477,7 +3486,7 @@
    },
    "reid": null,
    "definition": "Scenario items that give you a study in a few sentences and ask you to name the DV and its scale, the IV(s) and levels, between or within, the test, and why. They start on Exam 2 and appear on everything after it.",
-   "example": "Barnaby Bloop surveys 300 people on which of four streaming services they subscribe to and asks whether the four are chosen equally often. Nominal DV, one variable, counts: chi-square goodness of fit.",
+   "example": "Barnaby Bloop surveys 300 people on which of four streaming services they subscribe to and asks whether the four are chosen equally often. Nominal DV, one variable, counts (categorical): chi-square goodness of fit.",
    "watch": "The scoring rewards the design more than the name. Correct DV, IVs, and design with the wrong test still earns most of the points.",
    "related": [
     "five-step-procedure",
@@ -3498,7 +3507,7 @@
     "215": "Week 15"
    },
    "reid": null,
-   "definition": "Scenarios commonly answered with the wrong test: before-and-after with different people (independent, not paired), a predict question with two continuous variables (regression, not correlation), two categorical variables (independence, not goodness of fit), three conditions on the same people (repeated-measures ANOVA, not three paired t-tests).",
+   "definition": "Scenarios commonly answered with the wrong test: before-and-after with different people (independent, not paired), two scores on the same people (correlation if the question is “do they co-occur?”, simple regression if it is “does one predict the other?”), two categorical variables (independence, not goodness of fit), three conditions on the same people (repeated-measures ANOVA, not three paired t tests).",
    "example": "Sixty patients before a therapy launches and sixty different patients a year later: looks paired, is independent.",
    "watch": "Name the test people wrongly choose and say what rules it out. That is Part III of the Capstone.",
    "related": [
@@ -3521,7 +3530,7 @@
    },
    "reid": null,
    "definition": "One sentence that names the test using the design: the DV’s scale, the number and kind of IVs, the levels, and between or within.",
-   "example": "“I ran a paired-samples t-test because the DV is a score, there is one categorical IV with two levels, and the same participants were measured in both.”",
+   "example": "“I ran a paired-samples t test because the DV is a score (continuous), there is one categorical IV with two levels, and the same participants were measured in both.”",
    "watch": "The sentence is the evidence that you chose rather than guessed.",
    "related": [
     "five-step-procedure",
@@ -3636,8 +3645,8 @@
     "210": "Lab 1"
    },
    "reid": null,
-   "definition": "The written order for a dataset: variables, scales, legal ranges, design, n, the built-in truth, and the format. The spec is what grading checks your conclusions against.",
-   "example": "One continuous variable, target mean 50, target SD 10, n = 25. Every member of the team uses this identical spec.",
+   "definition": "The written order for a dataset: variables, scales, legal ranges, design, sample size, the built-in truth, and the format. The spec is what grading checks your conclusions against.",
+   "example": "One continuous variable, target mean 50, target standard deviation 10, N = 25. Every member of the team uses this identical spec.",
    "watch": "Name variables the way a human would read them, and put the coding in the prompt so it comes back in the data.",
    "related": [
     "specify",
@@ -3661,7 +3670,7 @@
    "reid": null,
    "definition": "Step 2. Ask the AI for two things: the data as CSV in a single code block, values only, one row per participant, and a short Truth Statement in plain English.",
    "example": "The Lab 1 prompt: between-subjects, two groups, 65 per group, DV is hours reading per week (0–40), build in Group 1 moderately higher, make it realistically noisy, output CSV plus a Truth Statement.",
-   "watch": "Keep total N at 150 or below. Larger requests get cut off mid-table.",
+   "watch": "Keep the total sample size at 150 or below. Larger requests get cut off mid-table.",
    "related": [
     "truth-statement",
     "realistically-noisy",
@@ -3682,7 +3691,7 @@
     "210": "Lab 2"
    },
    "reid": null,
-   "definition": "Step 3. Never skip it. Count: is N what you ordered? Range: any values outside the legal range? Structure: one row per participant, header intact, group codes matching the spec? Descriptives: means and SDs in the neighborhood of your spec? The truth: is the effect you ordered actually there?",
+   "definition": "Step 3. Never skip it. Count: is the sample size what you ordered? Range: any values outside the legal range? Structure: one row per participant, header intact, group codes matching the spec? Descriptives: means and standard deviations in the neighborhood of your spec? The truth: is the effect you ordered actually there?",
    "example": "You ordered 50 rows and got 47. You ordered scores from 0 to 100 and found a 110. Both go in the log, and both get fixed.",
    "watch": "A real effect will sometimes fail to show up in a small sample, and a null spec will sometimes look like an effect. That is statistics working, not a generation failure. Log it; do not regenerate it away.",
    "related": [
@@ -3797,8 +3806,8 @@
     "210": "Lab 1"
    },
    "reid": null,
-   "definition": "What you ask the AI for so the data look like data: individual variation, no two groups with identical SDs, no suspiciously tidy means.",
-   "example": "Identical SDs across groups and means that land exactly on the target are the “too clean” failure mode. Re-ask.",
+   "definition": "What you ask the AI for so the data look like data: individual variation, no two groups with identical standard deviations, no suspiciously tidy means.",
+   "example": "Identical standard deviations across groups and means that land exactly on the target are the “too clean” failure mode. Re-ask.",
    "watch": null,
    "related": [
     "generate",
@@ -3841,7 +3850,7 @@
    },
    "reid": null,
    "definition": "The Team Mastery design: the team writes one specification, each member generates their own data from it, and everyone analyzes the same underlying truth with the same procedure. The answers differ, and nobody made a mistake.",
-   "example": "Team Mastery #2: one spec, n = 25, five members, five different means. Round two at n = 200: five means much closer together.",
+   "example": "Team Mastery #2: one spec, N = 25, five members, five different means. Round two at N = 200: five means much closer together.",
    "watch": "Do not share data files. The point is that the same truth produced different numbers.",
    "related": [
     "sampling-error",
@@ -3884,8 +3893,8 @@
     "210": "Lab 6"
    },
    "reid": null,
-   "definition": "Write the sentence before you click anything: “To determine whether ___, I ran a ___ and found ___.” Finish it after. If you write it first, you cannot panic-click, because you have already committed to what you are running and why.",
-   "example": "“To determine whether students choose seats randomly, I ran a chi-square goodness of fit test and found that the four rows were not chosen equally often, χ²(3, N = 120) = 18.87, p < .001.”",
+   "definition": "Write the sentence before you click anything: “In order to determine if ___, I ran a ___ and found ___.” Finish it after. If you write it first, you cannot panic-click, because you have already committed to what you are running and why.",
+   "example": "“In order to determine if students choose seats randomly, I ran a chi-square goodness of fit test and found a significant difference from the expected counts, χ²(3, N = 120) = 18.87, p < .001.”",
    "watch": "In a factorial, write three openers: one per main effect and one for the interaction.",
    "related": [
     "three-part-results-sentence",
@@ -3906,9 +3915,9 @@
     "210": "Lab 8"
    },
    "reid": null,
-   "definition": "Every results statement has three parts: the test you ran, the finding in plain words with the direction, and the statistics that are the evidence.",
-   "example": "“Participants reported less anxiety after the program than before it, t(24) = 3.41, p = .002, d = 0.68.”",
-   "watch": "All three, every time. A p with no finding is not a result; a finding with no p is a claim.",
+   "definition": "Every results statement has three parts. What you did: the question and the test you ran. What you found: how big the effect is, whether it is significant, and what kind of effect it is. Your evidence: the statistics. The kind of effect is a difference for the t tests, a main effect or an interaction for ANOVA, a relationship for correlation and the chi-square test of independence, and a model for regression.",
+   "example": "“In order to determine if anxiety changed after the program, I ran a paired-samples t test and found a medium significant difference, t(24) = 3.41, p = .002, d = 0.68.”",
+   "watch": "All three, every time. A p value with no finding is not a result; a finding with no p value is a claim. A result that is not significant gets no size word: “no significant difference.”",
    "related": [
     "apa-opener",
     "plain-language-conclusion"
@@ -3928,7 +3937,7 @@
     "210": "Lab 6"
    },
    "reid": null,
-   "definition": "Report the exact p to two or three decimals: p = .002, p = .16. Below .001, write p < .001. p is never exactly zero: if software prints .000, you write p < .001. Never “p = ns” and never “p < .05” when you have the exact value.",
+   "definition": "Report the exact p value to three decimals: p = .002, p = .161. Below .001, write p < .001. The p value is never exactly zero: if software prints .000, you write p < .001. Never “p = ns” and never “p < .05” when you have the exact value.",
    "example": "t(64) = 2.26, p = .000 is a Find-the-Error item. The correction is p = .027, or whatever the exact value was.",
    "watch": "No leading zero on p, r, or η², because they cannot exceed 1.",
    "related": [
@@ -3950,7 +3959,7 @@
     "210": "Lab 2"
    },
    "reid": null,
-   "definition": "Statistical symbols are italic: M, SD, N, n, t, F, p, r, d. Greek letters (χ², η², α) are not. Statistics get two decimals; p gets two or three; no leading zero on values that cannot exceed 1.",
+   "definition": "Statistical symbols are italic: M, SD, N, n, t, F, p, r, d. Greek letters (χ², η², α) are not. Statistics get two decimals; p gets three; no leading zero on values that cannot exceed 1.",
    "example": "M = 24.31, SD = 5.02. r(78) = .60. χ²(3, N = 120) = 18.87.",
    "watch": "df goes in parentheses right after the statistic’s symbol. N goes inside the chi-square parentheses, after the df.",
    "related": [
@@ -4017,12 +4026,250 @@
    },
    "reid": null,
    "definition": "An exam item that gives you a reported result containing one clear mistake and asks you to identify and correct it. The mistakes are the ones real authors make: p = .000, a null result read as no effect, causation from a correlation, the 95% rule on skewed data, STDEV.P on a sample.",
-   "example": "“The ANOVA revealed no differences between the groups, F(3, 96) = 6.52, p < .001.” The p is significant; the sentence contradicts its own numbers.",
+   "example": "“The ANOVA revealed no differences between the groups, F(3, 96) = 6.52, p < .001.” The p value is significant; the sentence contradicts its own numbers.",
    "watch": "The correction is part of the answer. Naming the error is half credit.",
    "related": [
     "p-reporting-rules",
     "non-significant-result",
     "correlation-not-causation"
+   ]
+  },
+  {
+   "id": "greek-and-latin-letters",
+   "term": "Greek and Latin letters",
+   "aliases": [
+    "population and sample symbols"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 5",
+    "210": "Lab 5"
+   },
+   "reid": "Ch. 6",
+   "definition": "Greek letters usually name the population; Latin letters name the sample that estimates it. μ and M, σ and SD, σ² and s², ρ and r: the Greek one is the value you want, the Latin one is the value you have.",
+   "example": "μ = 100 is the mean IQ of the population. M = 104.20 is what your sample of 40 produced. The test asks whether 104.20 is far enough from 100 to matter.",
+   "watch": "Four Greek letters in these courses are not population values: α (an error rate or a reliability), β (an error rate or a standardized slope), χ² (a test statistic), and η² (an effect size). They are names, not parameters.",
+   "related": [
+    "parameter",
+    "statistic",
+    "mu",
+    "sigma-lowercase",
+    "rho"
+   ]
+  },
+  {
+   "id": "mu",
+   "term": "Mu (μ)",
+   "aliases": [
+    "mew",
+    "population mean"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 5",
+    "210": "Lab 5"
+   },
+   "reid": "Ch. 6",
+   "definition": "The population mean. Pronounced \"mew.\" You almost never know it, which is why you test hypotheses about it. In the one-sample t test it is the known comparison value: t = (M − μ) ÷ SE.",
+   "example": "H₀: μ = 96. Professor Penelope Pumpernickel’s 30 students averaged M = 101.40, and the one-sample t test asks whether that is far enough from 96.",
+   "watch": "You never calculate μ from your data. If you computed it, it is M.",
+   "related": [
+    "population",
+    "one-sample-t",
+    "greek-and-latin-letters",
+    "null-hypothesis"
+   ]
+  },
+  {
+   "id": "sigma-lowercase",
+   "term": "Sigma, lowercase (σ)",
+   "aliases": [
+    "sigma",
+    "population standard deviation"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 3",
+    "210": "Lab 2"
+   },
+   "reid": "Ch. 3",
+   "definition": "The population standard deviation; σ² is the population variance. Your sample’s SD estimates it.",
+   "example": "IQ tests are built so that σ = 15. A class of 30 might give SD = 12.80.",
+   "watch": "In Excel, STDEV.P treats your rows as the whole population (σ); STDEV.S treats them as a sample (SD). Course data are samples: use STDEV.S.",
+   "related": [
+    "standard-deviation",
+    "variance",
+    "stdev-s-vs-p",
+    "sigma-capital"
+   ]
+  },
+  {
+   "id": "sigma-capital",
+   "term": "Sigma, capital (Σ)",
+   "aliases": [
+    "summation sign",
+    "sum of"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 3"
+   },
+   "reid": "Ch. 3",
+   "definition": "Add them all up. ΣX is the sum of every score; Σ(X − M)² means take each score’s distance from the mean, square it, then add.",
+   "example": "Scores of 2, 4, and 9: ΣX = 15, and M = ΣX ÷ N = 5.",
+   "watch": "Σ and σ are the same letter in two sizes and mean different things. Capital Σ is an instruction (add); lowercase σ is a value (a standard deviation).",
+   "related": [
+    "mean",
+    "variance",
+    "sigma-lowercase"
+   ]
+  },
+  {
+   "id": "alpha-three-meanings",
+   "term": "Alpha, three meanings (α)",
+   "aliases": [
+    "alpha"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 6",
+    "210": "Lab 3"
+   },
+   "reid": "Ch. 6",
+   "definition": "In these courses α means three things: the significance level you set before testing (.05), the Type I error rate that level controls, and Cronbach’s α, the internal consistency of a scale. Same letter, different numbers.",
+   "example": "A Psy 210 write-up can hold both: the scale’s reliability, α = .84, in the Method, and the significance level, α = .05, in the Results.",
+   "watch": "A significance α is set low (.05); a reliability α should be high (.70 or above). An α near .90 called “the significance level” is the wrong α.",
+   "related": [
+    "alpha",
+    "type-i-error",
+    "reliability-analysis",
+    "greek-and-latin-letters"
+   ]
+  },
+  {
+   "id": "beta-two-meanings",
+   "term": "Beta, two meanings (β)",
+   "aliases": [
+    "beta"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 6",
+    "210": "Lab 6"
+   },
+   "reid": "Ch. 6",
+   "definition": "β is the Type II error rate: the chance of missing an effect that is really there. Power is 1 − β. In the SPSS Coefficients table, the Beta column is something else: the standardized regression coefficient, the slope in standard deviation units.",
+   "example": "Power of .80 means β = .20. In a Coefficients table, β = −.42 means one standard deviation more of the predictor goes with .42 standard deviations less of the outcome.",
+   "watch": "Report B (unstandardized) in the regression equation; use β to compare predictors measured on different scales. Neither one is “the beta error.”",
+   "related": [
+    "type-ii-error",
+    "power",
+    "coefficients-table",
+    "greek-and-latin-letters"
+   ]
+  },
+  {
+   "id": "chi",
+   "term": "Chi (χ²)",
+   "aliases": [
+    "chi-square",
+    "kai"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 7",
+    "210": "Lab 6"
+   },
+   "reid": "Ch. 7",
+   "definition": "χ² is the chi-square statistic: the summed gap between the counts you observed and the counts you expected if nothing were going on. Pronounced “kai.” The ² is part of the name.",
+   "example": "χ²(3, N = 120) = 18.87, p < .001.",
+   "watch": "Write χ², not X² or x². In Word, Insert → Symbol keeps the letter upright, as APA wants; the equation tool sets it in italics.",
+   "related": [
+    "chi-square-gof",
+    "chi-square-independence",
+    "apa-chi-square",
+    "apa-symbols-and-decimals"
+   ]
+  },
+  {
+   "id": "eta",
+   "term": "Eta (η²)",
+   "aliases": [
+    "ay-ta",
+    "eta squared",
+    "partial eta squared"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 11",
+    "210": "Lab 10"
+   },
+   "reid": "Ch. 11",
+   "definition": "Pronounced “ay-ta.” η² is the share of variance in the DV that is predictable from the IV. Partial η² is the same idea with the design’s other effects set aside; SPSS Univariate reports partial η² only.",
+   "example": "η² = .17 in a one-way ANOVA: about 17% of the variance in the outcome is predictable from group.",
+   "watch": "In a one-way ANOVA, η² and partial η² are equal. In a factorial design they differ, so name the one you report.",
+   "related": [
+    "eta-squared",
+    "partial-eta-squared",
+    "effect-size"
+   ]
+  },
+  {
+   "id": "rho",
+   "term": "Rho (ρ)",
+   "aliases": [
+    "row",
+    "population correlation"
+   ],
+   "category": "Greek letters",
+   "courses": [
+    "215",
+    "210"
+   ],
+   "where": {
+    "215": "Week 13",
+    "210": "Lab 12"
+   },
+   "reid": "Ch. 14",
+   "definition": "The population correlation, which r estimates. Pronounced “row.” It shows up in hypotheses: H₀: ρ = 0, no relationship in the population.",
+   "example": "Your sample gives r(78) = .31. The test asks whether ρ, the correlation in the population, could plausibly be 0.",
+   "watch": "Some texts also use ρ for Spearman’s rank correlation. That one is for ranks and belongs to Psy 302; in these courses ρ is the population r.",
+   "related": [
+    "pearson-r",
+    "correlation",
+    "greek-and-latin-letters"
    ]
   },
   {
@@ -4161,7 +4408,7 @@
    },
    "reid": "Ch. 5",
    "definition": "SPSS’s scale-of-measurement setting: Nominal for categories, Ordinal for ranks, Scale for interval and ratio. SPSS guesses on import, and it guesses wrong. Fix it yourself, every variable, every time.",
-   "example": "ParticipantID: Nominal (the numbers are labels). Group: Nominal. Score: Scale. Likert items: Ordinal or Scale, and be able to defend the choice.",
+   "example": "ParticipantID: Nominal (the numbers are labels). Group: Nominal. Score: Scale. Likert items: Scale, because a rating scale is treated as interval in this course.",
    "watch": "Leaving Measure on the default is the Lab 1 pitfall. SPSS assigns Scale to almost everything, including ID numbers.",
    "related": [
     "scale-of-measurement",
@@ -4244,8 +4491,8 @@
     "210": "Lab 2"
    },
    "reid": "Ch. 5",
-   "definition": "Analyze → Descriptive Statistics → Descriptives. Mean, SD, minimum, and maximum for score variables. Options lets you choose which; “Save standardized values as variables” adds z-score columns.",
-   "example": "Report N, M, and SD from this table in APA format.",
+   "definition": "Analyze → Descriptive Statistics → Descriptives. Mean, standard deviation, minimum, and maximum for score variables. Options lets you choose which; “Save standardized values as variables” adds z score columns.",
+   "example": "Report the sample size, mean, and standard deviation from this table in APA format.",
    "watch": null,
    "related": [
     "frequencies-procedure",
@@ -4350,7 +4597,7 @@
     "210": "Lab 3"
    },
    "reid": "Ch. 5",
-   "definition": "Finding the dirt before you analyze: missing cells, out-of-range values, reverse-keyed items, wrong N, impossible codes, suspicious columns. Real data arrive dirty, and a scale average computed on dirty data looks completely normal and is wrong.",
+   "definition": "Finding the dirt before you analyze: missing cells, out-of-range values, reverse-keyed items, wrong sample size, impossible codes, suspicious columns. Real data arrive dirty, and a scale average computed on dirty data looks completely normal and is wrong.",
    "example": "Lab 3: five missing cells, a 0 and a 9 on 1–7 items, two reverse-keyed items. Find all of it, fix all of it, document all of it.",
    "watch": "This is the most important lab in the course and the one nobody teaches. In Psy 302 your SONA data will arrive exactly like this.",
    "related": [
@@ -4394,7 +4641,7 @@
    "reid": "Ch. 5",
    "definition": "A value outside the variable’s legal range: a 9 on a 1–7 item, a 999 placeholder, a negative age. Treat it as missing or fix it from the source, and document the decision.",
    "example": "Set it as a Missing value in Variable View, or Transform → Recode into Same Variables to make it system-missing.",
-   "watch": "A 999 left in a score variable will quietly wreck the mean, the SD, and every test after.",
+   "watch": "A 999 left in a score variable will quietly wreck the mean, the standard deviation, and every test after.",
    "related": [
     "legal-range",
     "missing-values",
@@ -4498,7 +4745,7 @@
    },
    "reid": null,
    "definition": "Item-level data has exactly two uses in this course: reverse-scoring and computing the scale mean, and running a reliability analysis. Every test after that runs on the scale mean.",
-   "example": "Reliability goes in the 11 items. The t-test goes in scale_mean.",
+   "example": "Reliability goes in the 11 items. The t test goes in scale_mean.",
    "watch": "You cannot run a reliability analysis on scale means. Reliability is about agreement among items; a mean has no items left in it.",
    "related": [
     "scale-mean",
@@ -4605,7 +4852,7 @@
     "210": "Lab 4"
    },
    "reid": "Ch. 4",
-   "definition": "The checkbox in Descriptives that adds a z-score column for each variable, named with a Z prefix. Run Descriptives on the new Z columns and look at their minimum and maximum.",
+   "definition": "The checkbox in Descriptives that adds a z score column for each variable, named with a Z prefix. Run Descriptives on the new Z columns and look at their minimum and maximum.",
    "example": "ZScore1 with a maximum of 4.2: at least one suspect to investigate.",
    "watch": "The Z column’s name is built from the original variable’s name. Check what SPSS called it before you write a Select Cases rule.",
    "related": [
@@ -4670,9 +4917,9 @@
     "210": "Lab 6"
    },
    "reid": "Ch. 6",
-   "definition": "SPSS labels the p value “Sig.” or “Sig. (2-tailed)” or “Asymptotic Significance.” It is the p. Read it to three decimals, and write p < .001 if it prints .000.",
+   "definition": "SPSS labels the p value “Sig.” or “Sig. (2-tailed)” or “Asymptotic Significance.” It is the p value. Read it to three decimals, and write p < .001 if it prints .000.",
    "example": "Sig. (2-tailed) = .002 becomes p = .002 in your sentence.",
-   "watch": "Newer SPSS prints one-sided and two-sided p side by side. Report the two-sided value.",
+   "watch": "Newer SPSS prints one-sided and two-sided p values side by side. Report the two-sided value.",
    "related": [
     "p-value",
     "p-reporting-rules"
@@ -4722,7 +4969,7 @@
   },
   {
    "id": "compare-means-dialogs",
-   "term": "Compare Means (the three t-tests)",
+   "term": "Compare Means (the three t tests)",
    "aliases": [],
    "category": "SPSS: running tests and reading output",
    "courses": [
@@ -4774,7 +5021,7 @@
     "210": "Lab 9"
    },
    "reid": "Ch. 10",
-   "definition": "The two rows of the independent-t output. Levene’s p > .05 sends you to the top row; p ≤ .05 sends you to the bottom row with its adjusted, fractional df. Report which row you used and why, in one sentence.",
+   "definition": "The two rows of the independent-samples t test output. Levene’s p > .05 sends you to the top row; p ≤ .05 sends you to the bottom row with its adjusted, fractional degrees of freedom. Report which row you used and why, in one sentence.",
    "example": "“Levene’s test was not significant, F = 0.84, p = .36, so equal variances were assumed.”",
    "watch": "Would your conclusion change if you read the other row? Check. Usually it does not; occasionally it does, and that is worth knowing.",
    "related": [
@@ -4816,7 +5063,7 @@
     "210": "Lab 10"
    },
    "reid": "Ch. 11",
-   "definition": "The ANOVA table GLM prints. Find your factor’s row: not Corrected Model, not Intercept. Read its F, df, Sig., and partial eta squared. The Error row supplies the second df.",
+   "definition": "The ANOVA table GLM prints. Find your factor’s row: not Corrected Model, not Intercept. Read its F, df, Sig., and partial eta squared. The Error row supplies the second degrees-of-freedom value.",
    "example": "Row “Group”: F = 62.51, df = 3; row “Error”: df = 116. Report F(3, 116) = 62.51.",
    "watch": "Reading the Corrected Model or Intercept row by mistake is the common error. Your factor has its own named row.",
    "related": [
@@ -4839,7 +5086,7 @@
    "reid": "Ch. 11",
    "definition": "In the post-hoc table, each row is Mean(I) − Mean(J). A positive value with a star means group I is significantly higher than group J.",
    "example": "Group 1 vs. Group 3: Mean Difference +7.20*, p = .001. Group 1 is higher. The same pair appears again as Group 3 vs. Group 1 with −7.20.",
-   "watch": "Only if F is significant. Otherwise this table is not yours to read.",
+   "watch": "Only if the F test is significant. Otherwise this table is not yours to read.",
    "related": [
     "post-hoc-tests",
     "tukey-hsd",
@@ -4901,7 +5148,7 @@
    "reid": "Ch. 14",
    "definition": "Analyze → Correlate → Bivariate. Move the variables in; check Pearson, Two-tailed, and Flag significant correlations. The output is a correlation matrix with r, Sig., and N in each cell.",
    "example": "Three variables give a 3 × 3 matrix. Each pair appears twice; report each once.",
-   "watch": "df for each r is N − 2, which you take from the N in the cell.",
+   "watch": "For each correlation, df = N − 2, using the N printed in that cell.",
    "related": [
     "pearson-r",
     "apa-r",
@@ -4942,8 +5189,8 @@
    },
    "reid": "Ch. 14",
    "definition": "Analyze → Regression → Linear. Criterion into Dependent; predictor into Independent(s). Statistics → check Estimates, Model fit, Descriptives, and Confidence intervals. Three tables come back: Model Summary, ANOVA, and Coefficients.",
-   "example": "Model Summary gives R². ANOVA gives the model’s F and p. Coefficients gives B for the Constant and for your predictor.",
-   "watch": "Two or more predictors in Independent(s) is multiple regression, which is off this course’s map.",
+   "example": "Model Summary gives R². ANOVA gives the model’s F ratio and p value. Coefficients gives B for the Constant and for your predictor.",
+   "watch": "One predictor in Independent(s) is a simple regression. More than one is a multiple regression, and each predictor gets its own row in the Coefficients table.",
    "related": [
     "model-fit",
     "coefficients-table",
@@ -4984,7 +5231,7 @@
     "215": "Week 1"
    },
    "reid": null,
-   "definition": "The Excel functions for center, extremes, and n. =AVERAGE(range), =MEDIAN(range), =MODE.SNGL(range), =MIN(range), =MAX(range), =COUNT(range).",
+   "definition": "The Excel functions for center, extremes, and sample size. =AVERAGE(range), =MEDIAN(range), =MODE.SNGL(range), =MIN(range), =MAX(range), =COUNT(range).",
    "example": "=AVERAGE(B2:B41) for the mean of 40 commute times.",
    "watch": "Guess first, then compute. Then compare.",
    "related": [
@@ -5026,7 +5273,7 @@
     "215": "Week 4"
    },
    "reid": "Ch. 4",
-   "definition": "=STANDARDIZE(x, mean, SD) turns any score into a z.",
+   "definition": "=STANDARDIZE(x, mean, SD) turns any score into a z score.",
    "example": "=STANDARDIZE(42, 29.45, 10.08) returns 1.25.",
    "watch": null,
    "related": [
@@ -5046,7 +5293,7 @@
     "215": "Week 4"
    },
    "reid": "Ch. 4",
-   "definition": "=NORM.DIST(x, mean, SD, TRUE) returns the proportion of a normal distribution below x. =NORM.S.DIST(z, TRUE) does the same starting from a z. Proportion above is 1 minus that; between two values is the difference of two calls.",
+   "definition": "=NORM.DIST(x, mean, SD, TRUE) returns the proportion of a normal distribution below x. =NORM.S.DIST(z, TRUE) does the same starting from a z score. Proportion above is 1 minus that; between two values is the difference of two calls.",
    "example": "=1−NORM.S.DIST(1.25, TRUE) gives the proportion above z = 1.25, about .11.",
    "watch": "Draw the curve and shade the part you want before you pick the function.",
    "related": [
@@ -5066,9 +5313,9 @@
     "215": "Week 7"
    },
    "reid": "Ch. 7",
-   "definition": "=CHISQ.TEST(observed_range, expected_range) returns the p value for a chi-square, and only the p. Observed counts in one column, expected in the next.",
+   "definition": "=CHISQ.TEST(observed_range, expected_range) returns the p value for a chi-square, and only the p value. Observed counts in one column, expected in the next.",
    "example": "Observed 48, 33, 22, 17 against expected 30, 30, 30, 30 returns p < .001.",
-   "watch": "It does not give you the χ² statistic. Compute it in a cell as the sum of (observed − expected)² ÷ expected so you can report it. This is the first place Excel starts running out of room.",
+   "watch": "It does not give you the chi-square statistic. Compute it in a cell as the sum of (observed − expected)² ÷ expected so you can report it. This is the first place Excel starts running out of room.",
    "related": [
     "chi-square-gof",
     "apa-chi-square",
@@ -5087,7 +5334,7 @@
     "215": "Week 9"
    },
    "reid": "Ch. 10",
-   "definition": "=T.TEST(array1, array2, tails, type) returns the p value for a paired or independent t. tails is 2. type 1 is paired, type 2 is independent with equal variances, type 3 is independent with unequal variances. Excel has no one-sample t function: build it from the mean, STDEV.S, and n (standard error = SD ÷ SQRT(n); t = (mean − test value) ÷ standard error), then get p with =T.DIST.2T(ABS(t), n − 1).",
+   "definition": "=T.TEST(array1, array2, tails, type) returns the p value for a paired or independent-samples t test. tails is 2. type 1 is paired, type 2 is independent with equal variances, type 3 is independent with unequal variances. Excel has no one-sample t test function: build it from the mean, STDEV.S, and the sample size, n (standard error = SD ÷ SQRT(n); t = (mean − test value) ÷ standard error), then get the p value with =T.DIST.2T(ABS(t), n − 1).",
    "example": "=T.TEST(B2:B26, C2:C26, 2, 1) for 25 before-and-after pairs.",
    "watch": "Excel makes you choose equal or unequal variances up front. SPSS runs Levene’s and hands you both rows.",
    "related": [
@@ -5109,8 +5356,8 @@
     "215": "Week 11"
    },
    "reid": "Ch. 11",
-   "definition": "Data → Data Analysis → ANOVA: Single Factor, with the groups in adjacent columns (one column per group, labels in the first row). It returns SS, df, MS, F, p, and F crit, and nothing else. Compute η² yourself as SS between ÷ SS total.",
-   "example": "Four columns of 30 scores. Read F(3, 116), the p, and stop, because that is where Excel stops.",
+   "definition": "Data → Data Analysis → ANOVA: Single Factor, with the groups in adjacent columns (one column per group, labels in the first row). It returns SS, df, MS, F, p, and F crit, and nothing else. Compute eta squared yourself as SS between ÷ SS total.",
+   "example": "Four columns of 30 scores. Read F(3, 116), the p value, and stop, because that is where Excel stops.",
    "watch": "No post-hoc test, no effect size printed, no Levene’s. That is the wall.",
    "related": [
     "one-way-anova",
@@ -5131,7 +5378,7 @@
    "reid": "Ch. 14",
    "definition": "=CORREL(range1, range2) returns Pearson r. Square it yourself for r², and read the slope and intercept from the trendline equation.",
    "example": "=CORREL(B2:B81, C2:C81) returns .60.",
-   "watch": "Plot first. Then change one point to an extreme value and watch r move.",
+   "watch": "Plot first. Then change one point to an extreme value and watch the correlation move.",
    "related": [
     "pearson-r",
     "trendline",

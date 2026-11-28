@@ -1,107 +1,14 @@
 # Concept Bench · content for review
 
-What the Concept Bench checks against, in plain text. Terms, definitions, examples and watch-fors come straight from glossary/terms.json (the course glossary) and are not repeated here, except for the interim overrides in section 0. Live page: https://opal-ccsu.github.io/labbench/concepts/ · Glossary: https://opal-ccsu.github.io/labbench/glossary/
+What the Concept Bench checks against, in plain text. Terms, definitions, examples and watch-fors come straight from glossary/terms.json (the course glossary) and are not repeated here. Live page: https://opal-ccsu.github.io/labbench/concepts/ · Glossary: https://opal-ccsu.github.io/labbench/glossary/
 
-## 0 · Interim overrides of glossary entries
+## 0 · Overrides of glossary entries
 
-The rule on the map is: one continuous IV is correlation, two or more continuous IVs is regression, a mix of continuous and categorical is off the map. The glossary still describes a one-predictor "simple regression" branch in these entries, so the bench overrides them with the text below until the glossary is corrected. These are the suggested replacements.
-
-### Simple linear regression (id: regression)
-
-- **term** (was: Simple linear regression)  
-  now: Regression
-- **aliases** (was: linear regression, bivariate regression)  
-  now: multiple regression, linear regression
-- **definition** (was: Same two continuous variables as correlation, different question: use one to predict the other and get an equation you can put a number into. On the map: one continuous IV and the question asks for a predicted value.)  
-  now: A score DV with two or more continuous IVs. Each predictor gets a slope that holds the others constant, and R² says how much of the outcome the set predicts together. That is the point of regression, and it takes more than one predictor. On the map: all IVs continuous, two or more of them.
-- **example** (was: An admissions office wants to estimate first-semester GPA from high school GPA and state a predicted value for any applicant. The word predict is the signal.)  
-  now: High school GPA and SAT score together predict first-semester GPA. Two continuous IVs, one score DV: regression. The equation returns a predicted GPA for any applicant.
-- **watch** (was: If the question wants a value, it is regression. If it wants to know whether two things are related, it is correlation.)  
-  now: One continuous IV is a correlation, whatever verb the question uses. Regression begins at two. A mix of continuous and categorical IVs is off this map, Psy 302.
-
-### Correlation (id: correlation)
-
-- **definition** (was: Two continuous variables measured on the same people, nothing manipulated, asking whether they are related. On the map: a score DV with one continuous IV, and the question is about a relationship.)  
-  now: Two continuous variables measured on the same people, nothing manipulated, asking whether they are related. On the map: a score DV with one continuous IV, a second score on the same people. One continuous IV is correlation; two or more is regression.
-
-### Continuous variable (id: continuous-variable)
-
-- **watch** (was: A continuous variable can be an IV. Hours studied predicting exam score has one continuous IV.)  
-  now: A continuous variable can be an IV. Hours studied with exam score is one continuous IV: correlation. Hours studied and sleep together predicting exam score is two: regression.
-
-### The IV-kind fork (id: iv-kind-fork)
-
-- **definition** (was: Once the DV is a score, the next question is what kind of IVs you have. None (comparing one group to a known value): one-sample t. All continuous: correlation or regression. All categorical: the t and ANOVA branch, by levels and by between or within. A mix of continuous and categorical: off this map, Psy 302.)  
-  now: Once the DV is a score, the next question is what kind of IVs you have. None (comparing one group to a known value): one-sample t. One continuous IV: correlation. Two or more continuous IVs: regression. All categorical: the t and ANOVA branch, by levels and by between or within. A mix of continuous and categorical: off this map, Psy 302.
-- **example** (was: Hours studied predicting exam score: one continuous IV. Four onboarding formats: one categorical IV. Caffeine group plus age in years: a mix, Psy 302.)  
-  now: Hours studied with exam score: one continuous IV, correlation. Hours studied and sleep predicting exam score: two continuous IVs, regression. Four onboarding formats: one categorical IV. Caffeine group plus age in years: a mix, Psy 302.
-
-### Off this map (Psy 302) (id: off-the-map)
-
-- **definition** (was: Designs this course names but does not run: two or more continuous IVs (multiple regression), a mix of continuous and categorical IVs, ranks as the DV or an IV (ordinal), more than one DV (MANOVA), a within-subjects IV in a factorial (mixed ANOVA), and three or more IVs.)  
-  now: Designs this course names but does not run: a mix of continuous and categorical IVs, ranks as the DV or an IV (ordinal), more than one DV (MANOVA), a within-subjects IV in a factorial (mixed ANOVA), and three or more IVs.
-
-### The map (decision tree) (id: decision-tree)
-
-- **example** (was: Ten boxes on the 215 handout tree: two chi-squares, three t-tests, three ANOVAs, correlation, and simple regression.)  
-  now: Ten boxes on the 215 handout tree: two chi-squares, three t-tests, three ANOVAs, correlation (one continuous IV), and regression (two or more).
-
-### The ones that look like something else (id: the-tricky-ones)
-
-- **definition** (was: Scenarios commonly answered with the wrong test: before-and-after with different people (independent, not paired), a predict question with two continuous variables (regression, not correlation), two categorical variables (independence, not goodness of fit), three conditions on the same people (repeated-measures ANOVA, not three paired t-tests).)  
-  now: Scenarios commonly answered with the wrong test: before-and-after with different people (independent, not paired), a predict question with one continuous IV (correlation, not regression), two categorical variables (independence, not goodness of fit), three conditions on the same people (repeated-measures ANOVA, not three paired t-tests).
-
-### Regression equation (Ŷ = bX + a) (id: regression-equation)
-
-- **term** (was: Regression equation (Ŷ = bX + a))  
-  now: Regression equation (Ŷ = b₁X₁ + b₂X₂ + a)
-- **definition** (was: What regression hands you. b is the slope, a is the intercept, X is the predictor value you plug in, and Ŷ is the predicted criterion value.)  
-  now: What regression hands you. Each b is the slope for one predictor, holding the others constant; a is the intercept; the Xs are the predictor values you plug in; Ŷ is the predicted criterion value.
-- **example** (was: Ŷ = 4.20X + 51.8. A student who studies 8 hours is predicted to score 4.20 × 8 + 51.8 = 85.4.)  
-  now: Ŷ = 3.10X₁ + 0.02X₂ + 40.5, with X₁ hours studied and X₂ SAT score. A student with 8 hours and an SAT of 1200 is predicted to score 3.10 × 8 + 0.02 × 1200 + 40.5 = 89.3.
-
-### Slope (b) (id: slope)
-
-- **definition** (was: How much the predicted Y moves for each one-unit change in X.)  
-  now: How much the predicted Y moves for each one-unit change in that predictor, holding the other predictors constant.
-- **example** (was: b = 4.20: each additional hour of study predicts 4.2 more points on the exam.)  
-  now: b₁ = 3.10: each additional hour of study predicts 3.1 more points, for students with the same SAT score.
-
-### Predictor and criterion (id: predictor-criterion)
-
-- **definition** (was: In regression, the predictor is the X you plug in (the IV) and the criterion is the Y you predict (the DV).)  
-  now: In regression, the predictors are the Xs you plug in (the IVs, two or more of them) and the criterion is the Y you predict (the DV).
-
-### Model fit (R² and the regression F) (id: model-fit)
-
-- **example** (was: F(1, 83) = 60.72, p < .001, R² = .42: about 42% of the variance in exam score is predictable from hours studied, and the model beats chance.)  
-  now: F(2, 82) = 31.40, p < .001, R² = .43: about 43% of the variance in exam score is predictable from hours studied and SAT together, and the model beats chance.
-
-### Reporting a regression (id: apa-regression)
-
-- **definition** (was: The model first: F(df1, df2) = value, p, R². Then the predictor: B, SE, β, t, p. Then the equation with your numbers, and one worked prediction.)  
-  now: The model first: F(df1, df2) = value, p, R². Then each predictor: B, SE, β, t, p. Then the equation with your numbers, and one worked prediction.
-- **example** (was: The model was significant, F(1, 83) = 60.72, p < .001, R² = .42. Hours studied predicted exam score, B = 4.20, SE = 0.54, β = .65, t = 7.79, p < .001. Ŷ = 4.20X + 51.8.)  
-  now: The model was significant, F(2, 82) = 31.40, p < .001, R² = .43. Hours studied predicted exam score, B = 3.10, SE = 0.52, β = .48, t = 5.96, p < .001, as did SAT score, B = 0.02, SE = 0.01, β = .29, t = 3.61, p = .001. Ŷ = 3.10X₁ + 0.02X₂ + 40.5.
-
-### Regression → Linear (id: regression-linear-dialog)
-
-- **watch** (was: Two or more predictors in Independent(s) is multiple regression, which is off this course’s map.)  
-  now: Every predictor goes into Independent(s). One predictor there is not regression on this map; it is the correlation you already ran.
-
-### Trendline (Excel) (id: trendline)
-
-- **watch** (was: The trendline is the regression line. Reading its equation is how 215 does regression without SPSS.)  
-  now: A trendline fits one X, so it shows the slope-and-intercept idea on a scatterplot. Regression with two or more predictors runs through Data → Data Analysis → Regression.
-
-### CORREL (id: excel-correl)
-
-- **definition** (was: =CORREL(range1, range2) returns Pearson r. Square it yourself for r², and read the slope and intercept from the trendline equation.)  
-  now: =CORREL(range1, range2) returns Pearson r. Square it yourself for r². With two or more predictors, run Data → Data Analysis → Regression instead.
+None. The rule on the map is: one continuous IV and the question “do they co-occur?” (are they related) is correlation; one continuous IV and the question “does one predict the other?” is simple regression; more than one IV, all continuous, is multiple regression; a mix of continuous and categorical is off the map. The glossary (glossary/terms.json) carries this rule itself, so the bench no longer overrides any entry.
 
 ## 1 · Key ideas per term (Define it)
 
-Each key idea is matched loosely in the student's text; a missing one is listed back to them. Then the glossary definition, example and watch-for open and the student marks themselves.
+Each key idea is matched loosely in the student's text; a missing one is listed back to them. A wrong version is flagged only where the student asserts it, not where they deny it ("it is not the probability that the null is true"). Then the glossary definition, example and watch-for open and the student marks themselves.
 
 ### 1 · Seeing
 
@@ -130,7 +37,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - **Histogram**: scores grouped into bins · bar height is frequency; for score variables
 - **Bin width** [Psy 215 only]: the size of each grouping in a histogram · you choose it and the choice changes the picture
 - **Shape of a distribution**: symmetric, skewed, or bimodal · read it before choosing a measure of center
-- **Symmetric**: both tails about the same, a bell · mean and median land in the same place
+- **Symmetric**: both tails about the same: one half mirrors the other · mean and median land in the same place
 - **Positive skew**: the tail stretches to the right, a few very high scores · the mean is pulled above the median
 - **Negative skew**: the tail stretches to the left, a few very low scores · the mean is pulled below the median
 - **Bimodal**: two separate humps or peaks · usually two groups mixed in one file; the mean describes nobody
@@ -210,7 +117,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - **The before-and-after trap**: same participants means paired · before and after by itself does not decide it; different people means independent
 - **Difference scores**: each pair's Time 2 minus Time 1 · the paired t is a one-sample t on those differences, tested against zero
 - **Test value** [Psy 210 only]: the known population figure you compare the sample against · it comes from outside the data; the default 0 is almost never right
-- **Homogeneity of variance**: similar spread or variance in the groups · not similar means; that is what you test · Levene's checks it in SPSS; Excel asks up front
+- **Homogeneity of variance**: similar spread or variance in the groups · not similar means; that is what you test
 - **Levene’s test**: checks whether the groups have similar variances · p > .05 means read "equal variances assumed"; p ≤ .05 means the other row
 - **Fractional df** [Psy 210 only]: df on the "not assumed" row is adjusted and not a whole number · that is correct; report it as printed
 - **df for t-tests**: one-sample: n − 1 · paired: pairs − 1 · independent: n₁ + n₂ − 2
@@ -246,7 +153,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 
 ### 6 · Association
 
-- **Correlation**: two scores on the same people: one continuous IV, nothing manipulated · the question is whether they are related
+- **Correlation**: two scores on the same people: one continuous IV, nothing manipulated · the question is whether they are related (do they co-occur?)
 - **Scatterplot**: one dot per person, one variable on each axis · read direction, strength and form
 - **Direction, strength, form**: direction: up together, or one up one down · strength: tight band or a cloud · form: straight or curved; r only measures straight
 - **Linear relationship**: a relationship a straight line describes well · r assumes one and cannot check for it; look at the plot
@@ -256,9 +163,9 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
   Wrong version flagged: Check that sentence: a correlation cannot say which variable moves the other, or whether a third variable moves both.
 - **One bad point**: a single extreme case can change r, the slope and the conclusion · which is why you plot first; investigate it, do not delete silently
 - **Restricted range** [Psy 210 only]: the sample covers only a narrow slice of a variable · r shrinks even when the relationship is strong across the full range
-- **Regression**: two or more continuous IVs · each slope holds the others constant; R² for the set; a predicted value
+- **Regression**: continuous IVs predict a score DV, and you get an equation · one continuous IV is a simple regression; more than one is a multiple regression
 - **Predictor and criterion**: the predictor is the X you plug in, the IV · the criterion is the Y you predict, the DV
-- **Regression equation (Ŷ = b₁X₁ + b₂X₂ + a)**: each b is a slope, holding the other predictors constant · a is the intercept · Ŷ is the predicted value for a given X
+- **Regression equation (Ŷ = bX + a)**: b is the slope; a multiple regression has one slope for each predictor · a is the intercept · Ŷ is the predicted value for a given X
 - **Slope (b)**: change in predicted Y for each one-unit change in X
 - **Intercept (a)**: the predicted Y when X is zero · often not meaningful on its own, but the equation needs it
 - **Predicted value (Ŷ)**: the Y the equation gives for a specific X · the product of regression; it carries prediction error
@@ -267,17 +174,17 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - **Model fit (R² and the regression F)**: R², the proportion of variance in the criterion predictable from the predictor · the ANOVA-table F asks whether the model beats chance
 - **Coefficients table** [Psy 210 only]: one row per predictor plus a Constant row · report B, SE, β, t, p; Constant is the intercept, the predictor row is the slope
 - **Reporting a correlation**: r(df) = value, p, with df = n − 2 · direction and strength in words, without claiming causation
-- **Reporting a regression**: the model first: F, p, R² · then the predictor: B, SE, β, t, p · then the equation with your numbers and one worked prediction
+- **Reporting a regression**: the model first: F, p, R² · then each predictor: B, SE, β, t, p · then the equation with your numbers and one worked prediction
 - **Trendline (Excel)** [Psy 215 only]: Excel's fit line on a scatterplot · display the equation and R²; it is the regression line
 
 ### 7 · Proof
 
 - **The map (decision tree)**: starts with the DV: counts or a score · counts split into one or two variables; scores fork on the kind of IV · built one branch at a time; drawn from memory on the Capstone
 - **The five-step procedure**: find the DV · find the IVs, continuous or categorical · for each: name it, levels, between or within · name the test · say why
-- **The IV-kind fork**: none: one group against a known value, one-sample t · one continuous IV is correlation; two or more is regression · all categorical: t and ANOVA by levels and between/within · a mix is off the map, Psy 302
-- **Off this map (Psy 302)**: designs the course names but does not run · examples: a mix of IV kinds, ordinal, MANOVA, mixed ANOVA, three or more IVs
+- **The IV-kind fork**: none: one group against a known value, one-sample t · one continuous IV: correlation (co-occur?) or simple regression (predict?); more than one: multiple regression · all categorical: t and ANOVA by levels and between/within · a mix is off the map, Psy 302
+- **Off this map (Psy 302)**: designs the course names but does not run · examples: a mix of IV kinds, ordinal, MANOVA, mixed ANOVA, three or more categorical IVs
 - **“Which test?” items**: a scenario in a few sentences · name the DV, IVs, levels, between or within, the test and why · design earns more than the name
-- **The ones that look like something else**: before-and-after with different people is independent · predict means regression; two categorical means independence; three conditions on the same people is RM ANOVA · say what rules the wrong test out
+- **The ones that look like something else**: before-and-after with different people is independent · two scores: co-occur means correlation, predict means simple regression; two categorical means independence; three conditions on the same people is RM ANOVA · say what rules the wrong test out
 - **Say why**: one sentence that names the test using the design · DV scale, number and kind of IVs, levels, between or within
 - **The Test-Selection Capstone** [Psy 215 only]: draw the map from memory · name the test for scenarios, including tricky ones, and diagnose an error
 - **The Comprehensive Practical** [Psy 210 only]: your own dataset, nobody tells you which tests to run · submit data, syntax, output and write-up, and they must agree
@@ -294,16 +201,16 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - **Truth Statement**: the AI's plain-English statement of what it built into the data · your answer key and the grading key; ask for it every time
 - **Legal range**: the values a variable is allowed to take · state it in the spec, check it in Verify
 - **Realistically noisy**: individual variation so the data look like data · no identical SDs, no suspiciously tidy means
-- **Generation failure modes**: wrong row count, out-of-range values, too clean, cut off, commentary mixed in, formatted table · caught by Verify and recorded in the Log
+- **Generation failure modes**: wrong row count, out-of-range values, too clean, cut off, commentary mixed in, formatted table
 - **Shared spec, individual data** [Psy 215 only]: one specification for the team · each member generates their own data; the answers differ and nobody made a mistake
 - **Simulation vs. fabrication**: simulation is transparent: specified, logged, verified, labeled as simulated · presenting generated data as genuinely collected is fabrication
 
 ### 9 · APA reporting
 
-- **The APA opener**: write the sentence before you click: to determine whether, I ran, and found · it commits you to what you are running and why
-- **What did you do, what did you find, what is your evidence**: what test you ran · what you found, in plain words with direction · the statistics as evidence
-- **Reporting p**: exact p to two or three decimals · below .001 write p < .001; never .000, never ns · no leading zero on p
-- **Symbols, italics, and decimals**: statistical symbols in italics; Greek letters not · two decimals for statistics, two or three for p, no leading zero on values that cannot exceed 1
+- **The APA opener**: write the sentence before you click: in order to determine if, I ran, and found · it commits you to what you are running and why
+- **What did you do, what did you find, what is your evidence**: what you did: the question and the test you ran · what you found: how big, significant or not, and the kind of effect · your evidence: the statistics
+- **Reporting p**: exact p to three decimals · below .001 write p < .001; never .000, never ns · no leading zero on p
+- **Symbols, italics, and decimals**: statistical symbols in italics; Greek letters not · two decimals for statistics, three for p, no leading zero on values that cannot exceed 1
 - **Plain-language conclusion**: one sentence a non-statistician would understand · names your actual variables and the direction; follows the statistics
 - **Say which groups and which direction**: say which groups, categories or conditions drove the result · and in what direction, with numbers
 - **Find the Error**: a reported result with one clear mistake · identify it and correct it; the correction is part of the answer
@@ -384,7 +291,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - APA: M = 24.31, SD = 5.02, both reported to ____ decimals.  
   Answers: blank 1 = two / 2
 - z = (X − ____) ÷ ____  
-  Answers: blank 1 = m / mean / the mean; blank 2 = sd / standard deviation / the sd
+  Answers: blank 1 = m / mean / the mean / mu (μ); blank 2 = sd / standard deviation / the sd / sigma (σ)
 - A z column must have a mean of ____ and an SD of ____.  
   Answers: blank 1 = 0 / zero; blank 2 = 1 / one
 - About ____% of a normal distribution falls within 1.96 SDs of the mean.  
@@ -413,7 +320,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 
 ### 3 · A categorical DV
 
-- Expected counts under ____ break a chi-square, and software will not warn you.  
+- Expected counts under ____ break a chi-square. Excel will not warn you; SPSS says so only in a footnote under the table.  
   Answers: blank 1 = 5 / five
 - CHISQ.TEST returns ____ and nothing else.  
   Answers: blank 1 = p / the p value / p value / a p value
@@ -435,7 +342,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - Before and after does not mean paired. ____ participants means paired.  
   Answers: blank 1 = same / the same / identical
 - Paired-samples t: df = ____ − 1.  
-  Answers: blank 1 = pairs / number of pairs / n pairs / the number of pairs
+  Answers: blank 1 = pairs / number of pairs / n pairs / the number of pairs / n
 - Independent-samples t: df = n₁ + n₂ − ____.  
   Answers: blank 1 = 2 / two
 - One-sample t: df = n − ____.  
@@ -443,7 +350,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - T.TEST type 1 is ____, type 2 is equal variances, type 3 is ____ variances. [Psy 215 only]  
   Answers: blank 1 = paired; blank 2 = unequal / different
 - Cohen's d benchmarks: .2 small, ____ medium, .8 large.  
-  Answers: blank 1 = .5 / 0.5 / 5
+  Answers: blank 1 = .5 / 0.5 / .50 / 0.50
 - The independent t assumes similar ____, not similar means.  
   Answers: blank 1 = spread / variance / variances / variability / standard deviations / sds / sd
 - In SPSS, ____ test tells you which row of the independent t to read. [Psy 210 only]  
@@ -488,8 +395,8 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
   Answers: blank 1 = extrapolation / extrapolating / extrapolate
 - Correlation does not imply ____.  
   Answers: blank 1 = causation / cause / causality / cause and effect
-- Correlation has ____ continuous IV; regression has ____ or more.  
-  Answers: blank 1 = one / 1; blank 2 = two / 2
+- One continuous IV: "do they co-occur?" is a ____; "does one predict the other?" is a simple ____.  
+  Answers: blank 1 = correlation / pearson correlation; blank 2 = regression / linear regression
 - A regression that fits perfectly in real data is a red ____, not a triumph.  
   Answers: blank 1 = flag
 
@@ -519,7 +426,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 
 ### 9 · APA reporting
 
-- The APA opener: "To determine whether ___, I ran a ___ and ____ ___."  
+- The APA opener: "In order to determine if ___, I ran a ___ and ____ ___."  
   Answers: blank 1 = found
 - No leading ____ on p, r, or η², because they cannot exceed 1.  
   Answers: blank 1 = zero / 0
@@ -560,7 +467,7 @@ Each key idea is matched loosely in the student's text; a missing one is listed 
 - =NORM.S.DIST(z, ____) gives the proportion of the curve below z. [Psy 215 only]  
   Answers: blank 1 = true / 1
 - Excel has no one-sample t function; after building t by hand, get p with =____(ABS(t), n − 1). [Psy 215 only]  
-  Answers: blank 1 = t.dist.2t / tdist2t / t dist 2t
+  Answers: blank 1 = t.dist.2t / tdist2t / t dist 2t (matched exactly, so T.DIST.RT is not accepted)
 - In Excel, split a pasted CSV with Data → Text to ____. [Psy 215 only]  
   Answers: blank 1 = columns
 - Excel's regression line on a scatterplot is called a ____. [Psy 215 only]  
@@ -597,7 +504,7 @@ Numbers are regenerated every time. One example of each, with the worked solutio
   Worked: Equal across 5 categories: 130 ÷ 5 = 26 each. "Equal" was a decision; a known population split or a control group would give different expected counts.
 - **expind** (A categorical DV): In a crosstab the row total is 76, the column total is 83, and N = 225. What is the expected count for that cell?  
   Answer: Expected count = 28.04  
-  Worked: row × column ÷ N = 76 × 83 ÷ 225 = 28.04. Above 5, so this cell is fine for the test.
+  Worked: row × column ÷ N = 76 × 83 ÷ 225 = 28.04. At least 5, so this cell is fine for the test.
 - **dfpair** (A score, two levels): A paired-samples t on 37 participants measured twice (so 74 scores in the file). What is df?  
   Answer: df = 36  
   Worked: df = pairs − 1 = 37 − 1 = 36. Not 72: the two columns are the same people. Check df against the design every time.
@@ -609,19 +516,19 @@ Numbers are regenerated every time. One example of each, with the worked solutio
   Worked: df = n − 1 = 41.
 - **d** (A score, two levels): Two groups differ by 8 points and the (pooled) standard deviation is 15. What is Cohen's d?  
   Answer: d = 0.53  
-  Worked: d = difference ÷ SD = 8 ÷ 15 = 0.53: medium by the benchmarks, which are benchmarks, not laws.
+  Worked: d = difference ÷ SD = 8 ÷ 15 = 0.53: medium by the benchmarks (0.2, 0.5, 0.8), which are benchmarks, not laws.
 - **eta** (More levels, more IVs): From a ToolPak ANOVA table: SS between = 106, SS within = 384. Excel will not give you η². Build it: what is η²?  
-  Answer: η² = 0.22  
-  Worked: SS total = 106 + 384 = 490. η² = SS between ÷ SS total = 106 ÷ 490 = 0.22: 22% of the variance in the DV goes with group. Large by the benchmarks.
-- **bonf** (More levels, more IVs): A one-way ANOVA with 4 groups came out significant. How many pairwise comparisons are there, and what alpha does Bonferroni give each one (overall .05)?  
-  Answer: Comparisons = 6; Alpha per comparison = 0.01  
-  Worked: Pairs: k(k − 1) ÷ 2 = 4(3) ÷ 2 = 6. Bonferroni: .05 ÷ 6 = 0.00833 for each. Rolling the dice 6 times is why you do not just run 6 t tests.
+  Answer: η² = .22  
+  Worked: SS total = 106 + 384 = 490. η² = SS between ÷ SS total = 106 ÷ 490 = .22: 22% of the variance in the DV goes with group. Large by the benchmarks (.01, .06, .14).
+- **bonf** (More levels, more IVs): A one-way ANOVA with 4 groups came out significant. How many pairwise comparisons are there, and what alpha does Bonferroni give each one (overall .05)? Give the alpha to three decimals.  
+  Answer: Comparisons = 6; Alpha per comparison (three decimals) = .008  
+  Worked: Pairs: k(k − 1) ÷ 2 = 4(3) ÷ 2 = 6. Bonferroni: .05 ÷ 6 = .008 for each. Rolling the dice 6 times is why you do not just run 6 t tests.
 - **cells** (More levels, more IVs): A 2 × 3 between-subjects design. How many IVs, and how many cells?  
   Answer: IVs = 2; Cells = 6  
   Worked: Two numbers, so 2 IVs: one with 2 levels, one with 3. Cells = 2 × 3 = 6. Each cell gets its own mean on the interaction plot.
-- **r2** (Association): r = 0.3. What proportion of the variance in one variable is predictable from the other?  
-  Answer: r² = 0.09  
-  Worked: r² = (0.3)² = 0.09: about 9% of the variability is shared. 
+- **r2** (Association): r = .30. What proportion of the variance in one variable is predictable from the other?  
+  Answer: r² = .09  
+  Worked: r² = (.30)² = .09: about 9% of the variability is shared. 
 - **yhat** (Association): Sleep is predicted from screen time (hours) and caffeine (mg) by Ŷ = -0.4X₁ + -0.02X₂ + 10, built on data where screen time ran from 1 to 10 hours. Predict sleep for X₁ = 9 hours and X₂ = 93 mg. (Then ask whether you could report a prediction for X₁ = 30.)  
   Answer: Ŷ = 4.54  
   Worked: Ŷ = -0.4(9) + -0.02(93) + 10 = 4.54 hours. Each slope holds the other predictor constant. For X₁ = 30 you can compute -3.86, but it is outside the data's range: extrapolation. "I can compute it" and "I can report it" are different sentences.
@@ -788,7 +695,7 @@ The student types the test and a sentence saying why. The why is checked against
   Test: **Off the map: Psy 302**  
   Why: a mix of continuous and categorical IVs  
   Note shown: Age in years is continuous; caffeine group is categorical. A mix: Psy 302.
-- Dose is coded low, medium, high and treated as ranks. The DV is reaction time.  
+- Finishing place in a race (1st, 2nd, 3rd and so on) is the DV, compared across two training plans.  
   Test: **Off the map: Psy 302**  
   Why: the DV or IV is ordinal (ranks)  
   Note shown: An ordinal IV. Off the map, Psy 302.
@@ -797,39 +704,41 @@ The student types the test and a sentence saying why. The why is checked against
 
 - Hours of screen time and hours of sleep are recorded for the same 60 students. Are they related?  
   Test: **Pearson correlation**  
-  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether two scores go together
+  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether they co-occur (are they related?)
 - Screen time in hours and caffeine in milligrams are both recorded for the same students and used together to predict hours of sleep.  
-  Test: **Regression**  
-  Why: the DV is a score you can average; two or more continuous IVs; the question is a predicted value
+  Test: **Multiple regression**  
+  Why: the DV is a score you can average; more than one IV, all continuous; the question is prediction (does one predict the other?)
 - Is GPA related to the number of hours students work per week?  
   Test: **Pearson correlation**  
-  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether two scores go together
+  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether they co-occur (are they related?)
 - Study hours and sleep hours are both used together to predict exam score.  
-  Test: **Regression**  
-  Why: the DV is a score you can average; two or more continuous IVs; the question is a predicted value  
-  Note shown: Two continuous IVs: regression. With only one of them it would be a correlation.
+  Test: **Multiple regression**  
+  Why: the DV is a score you can average; more than one IV, all continuous; the question is prediction (does one predict the other?)  
+  Note shown: More than one IV, all continuous: multiple regression. With only one of them, predicting exam score would be a simple regression.
 - Is a person's age related to how many seconds they take to solve the puzzle?  
   Test: **Pearson correlation**  
-  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether two scores go together  
-  Note shown: One continuous IV. Even if the question says "predict", one predictor is a correlation on this map; regression begins at two.
+  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether they co-occur (are they related?)  
+  Note shown: One continuous IV, and the question is whether they are related (do they co-occur?): correlation. If it asked whether age predicts the time, it would be a simple regression.
 - Winnifred Wobblesocks records hours studied and exam score for 80 students and asks whether they are related.  
   Test: **Pearson correlation**  
-  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether two scores go together
+  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether they co-occur (are they related?)
 - Daily caffeine intake and hours of sleep are recorded for 140 adults, nothing manipulated. Are they related?  
   Test: **Pearson correlation**  
-  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether two scores go together
+  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether they co-occur (are they related?)
 - An admissions office wants to estimate first-semester GPA from high school GPA and SAT score together, and state a predicted value for any applicant.  
-  Test: **Regression**  
-  Why: the DV is a score you can average; two or more continuous IVs; the question is a predicted value
+  Test: **Multiple regression**  
+  Why: the DV is a score you can average; more than one IV, all continuous; the question is prediction (does one predict the other?)
 - A screening-assessment score and years of prior experience are used together to predict first-year sales revenue.  
-  Test: **Regression**  
-  Why: the DV is a score you can average; two or more continuous IVs; the question is a predicted value
+  Test: **Multiple regression**  
+  Why: the DV is a score you can average; more than one IV, all continuous; the question is prediction (does one predict the other?)
 - Hours studied is used to predict exam score for 80 students. One predictor, one outcome.  
-  Test: **Pearson correlation**  
-  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is whether two scores go together  
-  Note shown: One continuous IV is a correlation on this map, whatever verb the scenario uses. Regression needs two or more.
+  Test: **Simple regression**  
+  Why: the DV is a score you can average; one continuous IV: a second score on the same people; the question is prediction (does one predict the other?)  
+  Note shown: One continuous IV, and the question is whether it predicts the other: simple regression. If the question were whether the two are related, it would be a correlation.
 
-Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi square goodness of fit, chi-square goodness of fit, gof, chi square gof, one way chi square, chi square, chi-square); Chi-square test of independence (test of independence, chi square test of independence, chi-square test of independence, chi square independence, independence, two way chi square, chi square of independence, crosstabs); One-sample t (one sample t, one-sample t, one sample t test, single sample t); Paired-samples t (paired t, paired samples t, paired-samples t, paired t test, dependent t, dependent samples t, repeated measures t, matched pairs t, within subjects t); Independent-samples t (independent t, independent samples t, independent-samples t, independent t test, two sample t, two-sample t, between subjects t, independent groups t); One-way between-subjects ANOVA (one way anova, one-way anova, anova, single factor anova, one way between subjects anova, between subjects anova, one way between anova); One-way repeated-measures ANOVA (repeated measures anova, repeated-measures anova, within subjects anova, rm anova, one way repeated measures anova, one way within subjects anova, within anova); Two-way between-subjects ANOVA (two way anova, two-way anova, factorial anova, two way between subjects anova, 2x2 anova, 2 x 2 anova, two factor anova, 2x3 anova, 2 x 3 anova, factorial); Pearson correlation (correlation, pearson correlation, pearson r, pearson, r, bivariate correlation, pearsons r); Regression (regression, multiple regression, linear regression, multiple linear regression, regression with several predictors, regression with two or more predictors); Descriptives, not a test (descriptives, descriptive statistics, descriptive, no test, just describe, describe it, not a test, descriptives not a test); Off the map: Psy 302 (302, psy 302, off the map, off this map, off map, research methods ii, research methods 2, mixed design, mixed anova, manova, ancova, ordinal test, mann whitney, kruskal wallis, spearman, wilcoxon)
+Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi square goodness of fit, chi-square goodness of fit, gof, chi square gof, one way chi square); Chi-square test of independence (test of independence, chi square test of independence, chi-square test of independence, chi square independence, independence, two way chi square, chi square of independence, crosstabs); One-sample t (one sample t, one-sample t, one sample t test, single sample t); Paired-samples t (paired t, paired samples t, paired-samples t, paired t test, dependent t, dependent samples t, repeated measures t, matched pairs t, within subjects t); Independent-samples t (independent t, independent samples t, independent-samples t, independent t test, two sample t, two-sample t, between subjects t, independent groups t); One-way between-subjects ANOVA (one way anova, one-way anova, anova, single factor anova, one way between subjects anova, between subjects anova, one way between anova); One-way repeated-measures ANOVA (repeated measures anova, repeated-measures anova, within subjects anova, rm anova, one way repeated measures anova, one way within subjects anova, within anova); Two-way between-subjects ANOVA (two way anova, two-way anova, factorial anova, two way between subjects anova, 2x2 anova, 2 x 2 anova, two factor anova, 2x3 anova, 2 x 3 anova, factorial); Pearson correlation (correlation, pearson correlation, pearson r, pearson, r, bivariate correlation, pearsons r); Simple regression (simple regression, simple linear regression, bivariate regression, regression with one predictor, one predictor regression, single predictor regression); Multiple regression (multiple regression, multiple linear regression, regression with several predictors, regression with two predictors, regression with two or more predictors, regression with more than one predictor); Descriptives, not a test (descriptives, descriptive statistics, descriptive, no test, just describe, describe it, not a test, descriptives not a test); Off the map: Psy 302 (302, psy 302, off the map, off this map, off map, research methods ii, research methods 2, mixed design, mixed anova, manova, ancova, ordinal test, mann whitney, kruskal wallis, spearman, wilcoxon)
+
+A name counts only if it is not another test's name and is closer to the keyed test than to any other, so a typo of the right name passes and the name of a different test does not. A bare "chi-square" or a bare "regression" is accepted for neither test of its family: the student is told that which one is part of the answer.
 
 ## 5 · Find the error
 
@@ -859,10 +768,10 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 
 ### 2 · The hinge
 
-- Shown: p = .03, "so there is a 3% chance that the null hypothesis is true."  
+- Shown: p = .030, "so there is a 3% chance that the null hypothesis is true."  
   Looks for: that is the wrong definition of p  
   Model fix: p is the probability of a result at least this extreme IF the null were true. It is not the probability that the null is true.
-- Shown: p = .20, "which proves there is no effect."  
+- Shown: p = .200, "which proves there is no effect."  
   Looks for: failing to reject is not proving the null  
   Model fix: Failing to reject the null does not prove it. The study may have lacked power. "No significant effect was found" is the honest sentence.
 - Shown: "p = ns, so the program has no effect."  
@@ -876,7 +785,7 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
   Model fix: p is never .000. Software printed .000 because p was smaller than it shows. Write χ²(3, N = 120) = 18.53, p < .001.
 - Shown: A chi-square was run on a 2 × 3 table where two cells had expected counts of 2 and 3.  
   Looks for: expected counts under 5 break the test  
-  Model fix: Expected counts under 5 break a chi-square, and software will not warn you. Combine categories or collect more data.
+  Model fix: Expected counts under 5 break a chi-square. Excel will not warn you, and SPSS says so only in a footnote under the table. Combine categories or collect more data.
 - Shown: χ²(3, N = 120) = 18.53, p The report stops there.  
   Looks for: say which cells drove it  
   Model fix: A bare significant chi-square is an announcement, not a finding. Compare observed with expected and say which categories were off, and in which direction.
@@ -889,9 +798,9 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 - Shown: The same 30 students rated their mood before and after a walk. The researcher ran an independent-samples t.  
   Looks for: same participants means paired  
   Model fix: Same participants measured twice: that is a paired-samples t, df = 29. "Independent" would need different people in each condition.
-- Shown: t(38) = 2.30, p = .03. "The effect was large." No effect size was reported.  
+- Shown: t(38) = 2.30, p = .027. "The effect was large." No effect size was reported.  
   Looks for: significant is not large; report d  
-  Model fix: Significant does not mean large. Report d and read it against the benchmarks; a p of .03 says nothing about size.
+  Model fix: Significant does not mean large. Report d and read it against the benchmarks; a p of .027 says nothing about size.
 - Shown: Excel: T.TEST(A2:A26, B2:B26, 2, 2) for 25 students measured twice. [Psy 215 only]  
   Looks for: type should be 1 (paired)  
   Model fix: Same students twice is paired, so the type argument must be 1, not 2 (equal-variance independent).
@@ -904,7 +813,7 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 - Shown: Three study-method groups. The researcher ran three independent t tests, one for each pair of groups.  
   Looks for: three tests inflate Type I error; run a one-way ANOVA  
   Model fix: Three tests means rolling the Type I dice three times. Run a one-way ANOVA, then post hocs if F is significant.
-- Shown: F(2, 57) = 4.10, p = .02. "Therefore the laptop group scored higher than the longhand group."  
+- Shown: F(2, 57) = 4.10, p = .022. "Therefore the laptop group scored higher than the longhand group."  
   Looks for: the omnibus F does not say which groups differ; post hocs do  
   Model fix: A significant F says somebody differs, not who. The pairwise claim needs a post-hoc test.
 - Shown: The caffeine × sleep interaction was significant. The report concludes: "Caffeine improves memory."  
@@ -913,7 +822,7 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 - Shown: A 2 × 3 design was described as "two IVs, each with five levels."  
   Looks for: one IV has 2 levels, the other 3; six cells  
   Model fix: Each number names one IV's levels: one IV with 2 levels, one with 3. Six cells, not five levels each.
-- Shown: The omnibus F was not significant, F(2, 57) = 1.20, p = .31, but the report says Tukey shows Group 1 differs from Group 3.  
+- Shown: The omnibus F was not significant, F(2, 57) = 1.20, p = .309, but the report says Tukey shows Group 1 differs from Group 3.  
   Looks for: post hocs are not read after a non-significant F  
   Model fix: If the omnibus F says nothing differs, the post-hoc table is not yours to read. Report the F, fail to reject, and stop.
 
@@ -931,9 +840,9 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 - Shown: A survey regression reported R² = 1.00 and the author called it an excellent fit.  
   Looks for: a perfect fit in real data is a red flag  
   Model fix: Real behavioral data never fit perfectly. R² = 1.00 means a variable predicting itself, a data error, or fabricated data. A red flag, not a triumph.
-- Shown: Hours studied was used to predict exam score for 80 students. The report calls it "a regression with one predictor."  
-  Looks for: one continuous IV is a correlation on this map; regression needs two or more  
-  Model fix: On this map one continuous IV is a correlation: r(78), direction, strength and form. Regression begins at two or more predictors, because its point is each predictor's slope holding the others constant.
+- Shown: Hours studied and hours of sleep were both used to predict exam score for 85 students. The report calls it "a simple regression."  
+  Looks for: more than one predictor makes it a multiple regression  
+  Model fix: Two predictors, so it is a multiple regression: each predictor gets its own slope, holding the other constant, and the model is reported as F(2, 82). A simple regression has one predictor.
 - Shown: Eighty students. Reported r(80) = .60, p < .001.  
   Looks for: df for r is n − 2 = 78  
   Model fix: df for a correlation is n − 2. Eighty students gives r(78), not r(80).
@@ -949,7 +858,7 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 - Shown: t(38) = 2.30, p  The output showed Sig. = .027.  
   Looks for: report the exact p when you have it  
   Model fix: You have the exact value, so report it: p = .027. "p < .05" throws away information you had.
-- Shown: "There was a significant effect, p = .02." That was the whole results sentence.  
+- Shown: "There was a significant effect, p = .020." That was the whole results sentence.  
   Looks for: name the test, the variables, the direction and the statistic  
   Model fix: Three parts, every time: the test you ran, the finding in plain words with the direction and your variables, and the statistic with df, exact p and effect size.
 
@@ -984,7 +893,8 @@ Accepted names for each test: Chi-square goodness of fit (goodness of fit, chi s
 - Score · one IV · three or more levels · different people → **One-way between-subjects ANOVA**
 - Score · one IV · three or more levels · the same people → **One-way repeated-measures ANOVA**
 - Score · two IVs · both between-subjects → **Two-way between-subjects ANOVA**
-- Score · one continuous IV (a second score on the same people) → **Pearson correlation**
-- Score · two or more continuous IVs → **Regression**
+- Score · one continuous IV (a second score on the same people) · the question: do they co-occur? → **Pearson correlation**
+- Score · one continuous IV · the question: does one predict the other? → **Simple regression**
+- Score · more than one IV, all continuous → **Multiple regression**
 
-Off the map, Psy 302: a mix of continuous and categorical IVs · an ordinal DV or IV · more than one DV (MANOVA) · a within-subjects IV in a factorial (mixed ANOVA) · three or more IVs.
+Off the map, Psy 302: a mix of continuous and categorical IVs · an ordinal DV or IV · more than one DV (MANOVA) · a within-subjects IV in a factorial (mixed ANOVA) · three or more categorical IVs.

@@ -1,8 +1,8 @@
 /* Concept Bench offline support. The page itself is fetched fresh whenever there is a connection, so a push
    reaches every installed copy on its next open; the saved copy is used only when the phone is offline.
    The Testing time switch (status.json) is never cached: every open still asks the live switch. */
-const VERSION = 'concept-bench-v1';
-const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+const VERSION = 'concept-bench-v2';
+const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', '../symbols/symbols.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
