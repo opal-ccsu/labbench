@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Open SPSS output (.spv), data (.sav) and syntax (.sps) files in your browser when you cannot get to SPSS. Read, copy and print your output. Nothing is uploaded.">
+<title>SPSS file reader · OPAL Lab Bench</title>
+<style>
+:root{--navy:#0d3868;--mid:#1b5091;--sky:#5a8ab5;--paper:#fff;--bg:#e9edf2;--ink:#1a2430;--mute:#5d6b7a;--rule:#d7e1ea;--bluewash:rgba(27,80,145,.07);--warn:#8a4b00;--warnbg:#fff4e0;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+a{color:var(--mid)}
+.top{background:var(--navy);color:#fff;padding:.7rem 1rem .8rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.top h1{font-size:1.15rem;font-weight:800;letter-spacing:-.2px}
+.homelink{display:inline-flex;align-items:center;gap:6px;color:#c7d5e2;font-size:.78rem;font-weight:700;text-decoration:none;margin:0 0 .15rem -4px;padding:2px 9px 2px 5px;border-radius:999px;line-height:1.4}
+.homelink svg{width:14px;height:14px;flex:none}
+@media (hover:hover){.homelink:hover{color:#fff;background:rgba(255,255,255,.12)}}
+.homelink:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.top .sub{font-size:.8rem;color:#c7d5e2;margin-top:.1rem}
+.wrap{max-width:66rem;margin:0 auto;padding:1rem 1rem 3rem}
+.intro{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:.8rem .95rem;font-size:.93rem;margin-bottom:1rem}
+.intro b{color:var(--navy)}
+.intro p+p{margin-top:.4rem}
+.drop{background:var(--paper);border:2px dashed #a9bccf;border-radius:10px;padding:1.4rem 1rem;text-align:center;margin-bottom:1rem}
+.drop.over{border-color:var(--mid);background:#f3f7fc}
+.drop p{color:var(--mute);font-size:.9rem;margin-top:.5rem}
+.btn{border:1.5px solid var(--mid);background:var(--paper);color:var(--mid);border-radius:6px;padding:.4rem .85rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--mid);color:#fff}
+.btn.primary{background:var(--mid);color:#fff;font-size:1rem;padding:.6rem 1.2rem}
+.btn.primary:hover{background:var(--navy)}
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.6rem}
+.tab{border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.tab .x{margin-left:.45rem;opacity:.7}
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:1rem;overflow:hidden}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem}
+.ph h2{font-size:1.02rem;color:var(--navy);word-break:break-all}
+.ph .meta{font-size:.82rem;color:var(--mute)}
+.bar{display:flex;gap:.4rem;flex-wrap:wrap}
+.note{font-size:.88rem;color:var(--mute);margin:.4rem 0}
+.warnbox{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:.55rem .75rem;font-size:.86rem;margin:.5rem 0}
+.err{color:#9a2a17;font-weight:700}
+.sub2{display:flex;gap:.35rem;margin:.2rem 0 .7rem}
+.sub2 button{border:1px solid var(--rule);background:#f5f8fb;border-radius:5px;padding:.25rem .7rem;font:inherit;font-size:.82rem;cursor:pointer}
+.sub2 button[aria-pressed="true"]{background:var(--mid);color:#fff;border-color:var(--mid)}
+label.chk{font-size:.85rem;color:var(--mute);display:inline-flex;gap:.35rem;align-items:center;margin-left:.4rem}
+/* SPSS-style tables (same look as the output viewer) */
+.spv-wrap{overflow-x:auto;margin:0 0 14px}
+table.spv{border-collapse:collapse;font-size:12px;background:#fff}
+table.spv caption{font-weight:700;text-align:center;padding:4px 0 6px;color:#2D2D2D;caption-side:top}
+table.spv th,table.spv td{border:1px solid #AEB4C2;padding:3px 8px;white-space:nowrap}
+table.spv thead th{font-weight:400;text-align:center;vertical-align:bottom;background:#F7F8FA}
+table.spv th.rh{text-align:left;font-weight:400;background:#F7F8FA}
+table.spv td{text-align:right}
+.spv-foot{font-size:11px;color:#2D2D2D;margin:4px 0 0}
+.spv-title{font-size:14px;margin:12px 0 6px;color:#0F3D3E}
+.spv-log{font-family:Consolas,Menlo,monospace;font-size:11.5px;white-space:pre-wrap;margin:4px 0 10px;color:#5A6178}
+.spv-chart{font-size:12px;border:1px dashed #CBD3E3;border-radius:8px;padding:10px;margin:0 0 14px;color:#5A6178}
+img.shot{max-width:100%;border:1px solid var(--rule);margin:0 0 14px}
+.grid{overflow:auto;max-height:70vh;border:1px solid #AEB4C2}
+table.dv{border-collapse:collapse;font-size:12px}
+table.dv th,table.dv td{border:1px solid #d3d8e0;padding:2px 8px;white-space:nowrap}
+table.dv thead th{position:sticky;top:0;background:#eef1f5;font-weight:700;text-align:left}
+table.dv td{text-align:right}
+table.dv td.s{text-align:left}
+table.dv td.rn{background:#eef1f5;color:var(--mute);text-align:center}
+table.dv td.miss{color:#b0b6c0}
+pre.syn{font-family:Consolas,Menlo,monospace;font-size:13px;background:#f7f9fb;border:1px solid var(--rule);border-radius:6px;padding:.7rem .8rem;overflow:auto;white-space:pre;counter-reset:ln}
+pre.syn span.l{display:block;counter-increment:ln}
+pre.syn span.l::before{content:counter(ln);display:inline-block;width:2.4em;margin-right:.8em;color:#9aa6b2;text-align:right}
+footer{font-size:.8rem;color:var(--mute);margin-top:1rem}
+[hidden]{display:none!important}
+@media print{
+  @page{margin:.45in}
+  body{background:#fff;font-size:10pt}
+  .top{box-shadow:none;background:#fff;color:#000;padding:0 0 .3rem;border-bottom:2px solid #000}
+  .top .homelink,.noprint,.drop,.tabs,.intro,.bar,.sub2,footer{display:none!important}
+  .top .sub{color:#333}
+  .wrap{padding:.4rem 0 0;max-width:none}
+  .panel{border:0;padding:0}
+  .grid{max-height:none;overflow:visible;border:0}
+  .spv-wrap{overflow:visible;break-inside:avoid}
+}
+</style>
+<!-- testing-time lock: begin -->
+<style id="zzz-style">
+html.zzz,html.zzz body{overflow:hidden!important;height:100%}
+html.zzz body>*:not(#zzz){display:none!important}
+#zzz{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));color:#fff;text-align:center;font-family:"Poppins","Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  background:radial-gradient(2px 2px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 82% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 66% 78%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 24% 72%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 58%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 8%,#fff7 50%,transparent 51%),radial-gradient(1200px 760px at 50% -10%,#5A47B8 0%,#33287A 42%,#1C1546 100%);color-scheme:dark}
+#zzz *{box-sizing:border-box}
+#zzz .zz-in{display:grid;justify-items:center;gap:12px;max-width:820px;width:100%}
+#zzz .zz-sky{position:relative;width:min(220px,46vw);aspect-ratio:1;background:radial-gradient(circle at 50% 58%,rgba(214,200,255,.55) 0%,rgba(185,166,255,.22) 38%,transparent 66%);border-radius:50%}
+#zzz .zz-mascot{width:100%;height:100%;display:block;animation:zzbreathe 3.6s ease-in-out infinite;transform-origin:50% 70%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.22))}
+#zzz .zz-float{position:absolute;right:-6%;top:6%;font-weight:800;color:#C9B8FF;pointer-events:none}
+#zzz .zz-float i{position:absolute;font-style:normal;opacity:0;animation:zzrise 4.2s ease-in infinite}
+#zzz .zz-float i:nth-child(1){font-size:1.3rem;animation-delay:0s}
+#zzz .zz-float i:nth-child(2){font-size:1.9rem;animation-delay:1.4s}
+#zzz .zz-float i:nth-child(3){font-size:2.6rem;animation-delay:2.8s}
+#zzz .zz-snore{font-weight:800;font-size:clamp(1.6rem,5.5vw,2.6rem);letter-spacing:.12em;color:#C9B8FF;margin:4px 0 0;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+#zzz .zz-snore span{display:inline-block;animation:zzbob 2.2s ease-in-out infinite}
+#zzz h1{margin:0;font-weight:800;font-size:clamp(2.5rem,9.5vw,6.4rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;outline:none}
+#zzz h1 span{display:inline-block;animation:zzbob 2.6s ease-in-out infinite;text-shadow:0 5px 0 rgba(0,0,0,.30),0 0 22px rgba(255,255,255,.12)}
+#zzz h1 .sp{width:.28em}
+#zzz .zz-lede{margin:6px 0 0;font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:600;color:#F1ECFF;max-width:34ch;line-height:1.4}
+#zzz .zz-sub{margin:0;font-size:clamp(.98rem,2.2vw,1.1rem);color:#D9D0FF;max-width:44ch;line-height:1.5}
+#zzz .zz-pill{margin:6px 0 0;display:inline-block;background:#FFC94D;color:#2B215A;font-weight:700;border-radius:999px;padding:9px 18px;font-size:1rem;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+#zzz .zz-pill[hidden]{display:none}
+#zzz .zz-swim{margin:10px 0 0;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:#7BE9F2;color:#12305E;font-weight:800;font-size:1.05rem;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.22)}
+#zzz .zz-swim:hover{background:#A9F4F9}
+#zzz .zz-swim:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#zzz .zz-foot{margin-top:14px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#A99BEF}
+@keyframes zzbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes zzbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes zzrise{0%{opacity:0;transform:translate(0,30px)}15%{opacity:1}80%{opacity:.85}100%{opacity:0;transform:translate(28px,-46px)}}
+@media (prefers-reduced-motion:reduce){#zzz *{animation:none!important}#zzz .zz-float i{opacity:1;position:static;margin-left:4px}}
+</style>
+<script>
+/* Testing time: when status.json says so (or a scheduled window is open), every page shows the napping screen instead of the bench.
+   The switch lives at the address below; the GitHub Actions workflow "Testing time" flips it. */
+(function(){
+  var STATUS_URL='https://opal-ccsu.github.io/labbench/status.json', KEY='opal-zzz', root=document.documentElement;
+  var SWIM=(/\/(psy210|psy215|concepts|glossary|symbols|wall|reader)\/(index\.html)?$/.test(location.pathname)?'../':'')+'swim/';   // the swim break stays open while the benches nap
+  var COLORS=['#FF6B5B','#FFB347','#FFE066','#6EE7B7','#6EC1FF','#B9A6FF','#FF8AD1'];
+  var MASCOT='<svg class="zz-mascot" viewBox="0 0 200 200" aria-hidden="true"><path d="M74.7,57.0 C 80.7,23.0 155.3,-1.0 168,22 C 143.3,31.0 129.3,47.0 125.3,57.0 Z" fill="#F26B5B"/><circle cx="168" cy="22" r="10" fill="#fff"/><polygon points="161.0,143.3 125.3,179.0 112.2,147.6 129.6,130.2" fill="#372B6A"/><polygon points="125.3,179.0 74.7,179.0 87.8,147.6 112.2,147.6" fill="#372B6A"/><polygon points="74.7,179.0 39.0,143.3 70.4,130.2 87.8,147.6" fill="#372B6A"/><polygon points="39.0,143.3 39.0,92.7 70.4,105.8 70.4,130.2" fill="#372B6A"/><polygon points="39.0,92.7 74.7,57.0 87.8,88.4 70.4,105.8" fill="#372B6A"/><polygon points="74.7,57.0 125.3,57.0 112.2,88.4 87.8,88.4" fill="#E8483A"/><polygon points="125.3,57.0 161.0,92.7 129.6,105.8 112.2,88.4" fill="#372B6A"/><polygon points="161.0,92.7 161.0,143.3 129.6,130.2 129.6,105.8" fill="#372B6A"/><g stroke="#ffffff" stroke-opacity=".5" stroke-width="1.4"><line x1="161.0" y1="143.3" x2="129.6" y2="130.2"/><line x1="125.3" y1="179.0" x2="112.2" y2="147.6"/><line x1="74.7" y1="179.0" x2="87.8" y2="147.6"/><line x1="39.0" y1="143.3" x2="70.4" y2="130.2"/><line x1="39.0" y1="92.7" x2="70.4" y2="105.8"/><line x1="74.7" y1="57.0" x2="87.8" y2="88.4"/><line x1="125.3" y1="57.0" x2="112.2" y2="88.4"/><line x1="161.0" y1="92.7" x2="129.6" y2="105.8"/></g><polygon points="129.6,130.2 112.2,147.6 87.8,147.6 70.4,130.2 70.4,105.8 87.8,88.4 112.2,88.4 129.6,105.8" fill="#F6F1FF"/><ellipse cx="81" cy="127" rx="5" ry="3" fill="#FF9EC7"/><ellipse cx="119" cy="127" rx="5" ry="3" fill="#FF9EC7"/><g fill="none" stroke="#2B215A" stroke-width="3" stroke-linecap="round"><path d="M83,115 q7,7 14,0" /><path d="M103,115 q7,7 14,0" /><path d="M96,130 q4,4 8,0" /></g></svg>';
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null') }catch(e){ return null } }
+  function save(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)) }catch(e){} }
+  function judge(st){ if(!st) return {on:false}; var now=Date.now(), win=null, ws=st.windows||[];
+    for(var k=0;k<ws.length;k++){ var s=Date.parse(ws[k].start), e=Date.parse(ws[k].end); if(!isNaN(s)&&!isNaN(e)&&now>=s&&now<e){ win=ws[k]; break } }
+    return {on:!!st.testing||!!win, msg:(st.message||'').toString().slice(0,200), until:win?win.end:null} }
+  function isPreview(){ return location.hash==='#testing-preview' }
+  if(isPreview()||judge(read()).on) root.classList.add('zzz');
+  function letters(text, cls){ var out='', c=0; for(var k=0;k<text.length;k++){ var ch=text[k];
+      if(ch===' '){ out+='<span class="sp"> </span>'; continue }
+      out+='<span style="color:'+COLORS[c%COLORS.length]+';animation-delay:'+(c*0.09).toFixed(2)+'s">'+ch.replace('&','&amp;').replace('<','&lt;')+'</span>'; c++ }
+    return out }
+  function build(info){
+    var o=document.getElementById('zzz');
+    if(!o){ o=document.createElement('div'); o.id='zzz'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-labelledby','zzz-title');
+      o.innerHTML='<div class="zz-in"><div class="zz-sky">'+MASCOT+'<div class="zz-float" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div></div>'+
+        '<p class="zz-snore" aria-hidden="true">'+letters('zzzzz…').replace(/color:[^;]+;/g,'')+'</p>'+
+        '<h1 id="zzz-title" tabindex="-1" aria-label="It’s Testing time!">'+letters('It’s Testing time!')+'</h1>'+
+        '<p class="zz-lede">The benches are taking a nap while exams are open.</p>'+
+        '<p class="zz-sub">They’ll wake up the moment testing ends. You practised for this. Go show what you know!</p>'+
+        '<p class="zz-pill" hidden></p><p class="zz-pill zz-until" hidden></p>'+
+        '<a class="zz-swim" href="'+SWIM+'">Take a swim break! <span aria-hidden="true">→</span></a>'+
+        '<div class="zz-foot">OPAL · Lab Bench</div></div>';
+      document.body.appendChild(o);
+      if(!document.getElementById('zzz-font')){ var l=document.createElement('link'); l.id='zzz-font'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap'; document.head.appendChild(l) }
+      try{ o.querySelector('h1').focus({preventScroll:true}) }catch(e){} }
+    var pills=o.querySelectorAll('.zz-pill');
+    pills[0].hidden=!info.msg; pills[0].textContent=info.msg||'';
+    if(info.until){ var d=new Date(info.until); pills[1].hidden=isNaN(d); pills[1].textContent='Back after '+d.toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}) } else pills[1].hidden=true }
+  function apply(info){
+    if(info.on){ root.classList.add('zzz'); if(document.body) build(info); else document.addEventListener('DOMContentLoaded',function(){ build(info) }) }
+    else { root.classList.remove('zzz'); var o=document.getElementById('zzz'); if(o) o.parentNode.removeChild(o) } }
+  function check(){
+    if(isPreview()){ apply({on:true,msg:'Preview only: this is what students see while Testing time is on.'}); return }
+    if(!window.fetch){ apply(judge(read())); return }
+    fetch(STATUS_URL+'?t='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json() })
+      .then(function(st){ save(st); apply(judge(st)) })
+      .catch(function(){ apply(judge(read())) }) }
+  check(); setInterval(check,60000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) check() });
+  window.addEventListener('hashchange',check);
+})();
+</script>
+<!-- testing-time lock: end -->
+</head>
+<body>
+<header class="top">
+ <a class="homelink" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11a1 1 0 0 0 1 1H10v-6h4v6h3.5a1 1 0 0 0 1-1V9"/></svg>Lab Bench home</a>
+ <h1>SPSS file reader</h1>
+ <div class="sub">Psy 210 · open your SPSS files when you cannot get to SPSS</div>
+</header>
+<main class="wrap">
+ <div class="intro">
+  <p><b>Virtual desktop down?</b> Open your SPSS files here to read them: output (<b>.spv</b>), data (<b>.sav</b>) and syntax (<b>.sps</b>). You can read your tables, copy them into your write-up, check your Variable View and data, and print or save as PDF.</p>
+  <p><b>This reads files; it does not run SPSS.</b> It cannot run an analysis, change your data or save an SPSS file. Your files stay on your computer: nothing is uploaded or sent anywhere.</p>
+ </div>
+ <div class="drop" id="drop">
+  <button class="btn primary" type="button" id="pick">Open SPSS files</button>
+  <input type="file" id="file" accept=".spv,.sav,.zsav,.sps" multiple hidden>
+  <p>Or drop files here. You can open several at once.</p>
+ </div>
+ <div id="tabs" class="tabs" role="tablist" aria-label="Open files"></div>
+ <div id="view"></div>
+ <footer>
+  <p>Some things only SPSS can show: charts are not drawn here, and tables saved in the old SPSS table format (from very old versions of SPSS) cannot be read. If a table is missing, open the file in SPSS when you can.</p>
+  <p>Built for Psy 210 at CCSU by OPAL. The file formats are read with code based on the published description of SPSS files by the GNU PSPP project.</p>
+ </footer>
+</main>
+<script>
+/* ---- a small zip reader (an .spv file is a zip folder) ---- */
+const ZIP={async loadAsync(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf instanceof ArrayBuffer?buf:u8.buffer);
+  let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('This is not an SPSS output file (it is not a zip archive).');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+  for(let i=0;i<n&&dv.getUint32(p,true)===0x02014b50;i++){
+    const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u8.subarray(p+46,p+46+nl));files[name]={method,csize,off};p+=46+nl+xl+cl;}
+  async function bytes(f){const s=f.off+30+dv.getUint16(f.off+26,true)+dv.getUint16(f.off+28,true);const d=u8.subarray(s,s+f.csize);
+    if(f.method===0)return d.slice();if(f.method!==8)throw new Error('Unsupported compression in this file.');
+    return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());}
+  return {files,file(name){const f=files[name];if(!f)return null;return {async async(type){const b=await bytes(f);return type==='string'?new TextDecoder().decode(b):b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);}};}};
+}};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+/* ---- SPSS file readers, shared with the Psy 210 grading tool ---- */
+const SAV=(function(){
+  const SYSMIS=-Number.MAX_VALUE;
+  async function inflate(bytes){
+    const ds=new DecompressionStream('deflate');const w=ds.writable.getWriter();w.write(bytes);w.close();
+    return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+  }
+  async function read(buf){
+    const u8=new Uint8Array(buf),dv=new DataView(buf);
+    const magic=String.fromCharCode(u8[0],u8[1],u8[2],u8[3]);
+    if(magic!=='$FL2'&&magic!=='$FL3')throw new Error('Not an SPSS .sav file.');
+    let le=true;const lc=dv.getInt32(64,true);if(lc!==2&&lc!==3)le=false;
+    const i32=o=>dv.getInt32(o,le),f64=o=>dv.getFloat64(o,le);
+    let enc='windows-1252';
+    const raw=(o,n)=>u8.subarray(o,o+n);
+    const compression=i32(72),ncases=i32(80),bias=f64(84);
+    let p=176;
+    const slots=[];           // one per 8-byte column: {v:varIndex|-1 (continuation)}
+    const vars=[];const vlRecs=[];let longNames=null,display=null;
+    let pendingLabels=null;
+    for(;;){
+      const rt=i32(p);p+=4;
+      if(rt===2){
+        const type=i32(p),hasLabel=i32(p+4),nMiss=i32(p+8),print=i32(p+12);const nameB=raw(p+20,8);p+=28;
+        let labelB=null;
+        if(hasLabel){const len=i32(p);p+=4;labelB=raw(p,len);p+=Math.ceil(len/4)*4;}
+        const miss=[];for(let k=0;k<Math.abs(nMiss);k++){miss.push(type===0?f64(p):raw(p,8));p+=8;}
+        if(type===-1){slots.push(-1);continue;}
+        const v={nameB,labelB,type:type===0?'num':'str',width:type===0?(print>>8)&255:type,decimals:print&255,fmt:(print>>16)&255,
+          nMiss,miss,valueLabels:[],measure:'',slot:slots.length};
+        slots.push(vars.length);vars.push(v);
+      }else if(rt===3){
+        const n=i32(p);p+=4;const labs=[];
+        for(let k=0;k<n;k++){const vb=raw(p,8),vn=f64(p);const len=u8[p+8];labs.push({vb,vn,lb:raw(p+9,len)});p+=Math.ceil((9+len)/8)*8;}
+        pendingLabels=labs;
+      }else if(rt===4){
+        const n=i32(p);p+=4;for(let k=0;k<n;k++){const si=i32(p)-1;p+=4;const vi=slots[si];if(vi>=0&&pendingLabels)vars[vi].valueLabels=pendingLabels;}
+        pendingLabels=null;
+      }else if(rt===6){const n=i32(p);p+=4+80*n;
+      }else if(rt===7){
+        const sub=i32(p),size=i32(p+4),count=i32(p+8);p+=12;const len=size*count;
+        if(sub===11){display=[];for(let k=0;k<count;k++)display.push(i32(p+4*k));}
+        else if(sub===13)longNames=raw(p,len);
+        else if(sub===20)enc=String.fromCharCode.apply(null,raw(p,len)).trim()||enc;
+        p+=len;
+      }else if(rt===999){p+=4;break;}
+      else throw new Error('Unreadable .sav file (unexpected record '+rt+').');
+    }
+    let td;try{td=new TextDecoder(enc);}catch(e){td=new TextDecoder('windows-1252');}
+    const S=b=>td.decode(b).replace(/\0+$/,'').replace(/\s+$/,'');
+    const names={};
+    if(longNames)S(longNames).split('\t').forEach(pair=>{const k=pair.indexOf('=');if(k>0)names[pair.slice(0,k).toUpperCase()]=pair.slice(k+1);});
+    const per=display&&vars.length?(display.length===3*vars.length?3:display.length===2*vars.length?2:0):0;
+    const MEAS={1:'Nominal',2:'Ordinal',3:'Scale'};
+    vars.forEach((v,i)=>{
+      const short=S(v.nameB);v.name=names[short.toUpperCase()]||short;v.label=v.labelB?S(v.labelB):'';
+      if(per)v.measure=MEAS[display[i*per]]||'';
+      const vl={};v.valueLabels.forEach(l=>{vl[v.type==='num'?String(l.vn):S(l.vb)]=S(l.lb);});v.valueLabels=vl;
+      v.missing={values:[],range:null};
+      if(v.type==='num'){
+        if(v.nMiss>0)v.missing.values=v.miss.slice();
+        else if(v.nMiss<0){v.missing.range=[v.miss[0],v.miss[1]];if(v.nMiss===-3)v.missing.values=[v.miss[2]];}
+      }else v.missing.values=v.miss.map(S);
+      v.slots=v.type==='num'?1:Math.ceil(v.width/8);
+      delete v.nameB;delete v.labelB;delete v.miss;
+    });
+    // ---- data ----
+    const nslots=slots.length;const rows=[];
+    const emit=(cells)=>{ // cells: array of nslots entries, each number|null|Uint8Array(8)
+      const row=[];
+      for(const v of vars){
+        if(v.type==='num'){const c=cells[v.slot];row.push(c===null||c===SYSMIS||typeof c!=='number'?null:c);}
+        else{const bytes=new Uint8Array(v.slots*8);for(let k=0;k<v.slots;k++){const c=cells[v.slot+k];if(c instanceof Uint8Array)bytes.set(c,k*8);else bytes.fill(32,k*8,k*8+8);}
+          row.push(S(bytes.subarray(0,v.width)));}
+      }
+      rows.push(row);
+    };
+    const isStrSlot=new Array(nslots).fill(false);vars.forEach(v=>{if(v.type==='str')for(let k=0;k<v.slots;k++)isStrSlot[v.slot+k]=true;});
+    if(compression===0){
+      const n=ncases>=0?ncases:Math.floor((u8.length-p)/(8*nslots));
+      for(let r=0;r<n;r++){const cells=[];for(let s=0;s<nslots;s++){cells.push(isStrSlot[s]?raw(p,8):f64(p));p+=8;}emit(cells);}
+    }else{
+      let d=u8,q=p,dvv=dv,b=bias;
+      if(compression===2){
+        const zh=Number(dv.getBigInt64(p,le)),zt=Number(dv.getBigInt64(p+8,le));
+        b=-Number(dv.getBigInt64(zt,le));const nb=dv.getInt32(zt+20,le);const parts=[];let tot=0;
+        for(let k=0;k<nb;k++){const o=zt+24+k*24;const co=Number(dv.getBigInt64(o+8,le)),cs=dv.getInt32(o+20,le);const part=await inflate(u8.slice(co,co+cs));parts.push(part);tot+=part.length;}
+        d=new Uint8Array(tot);let off=0;parts.forEach(x=>{d.set(x,off);off+=x.length;});q=0;dvv=new DataView(d.buffer);b=bias;
+      }
+      let cells=[];let done=false;
+      while(!done&&q+8<=d.length){
+        const codes=d.subarray(q,q+8);q+=8;
+        for(let k=0;k<8&&!done;k++){
+          const c=codes[k];let val;
+          if(c===0)continue;
+          if(c===252){done=true;break;}
+          if(c===253){if(q+8>d.length){done=true;break;}val=isStrSlot[cells.length]?d.slice(q,q+8):dvv.getFloat64(q,le);q+=8;}
+          else if(c===254)val=new Uint8Array([32,32,32,32,32,32,32,32]);
+          else if(c===255)val=null;
+          else val=isStrSlot[cells.length]?new Uint8Array([32,32,32,32,32,32,32,32]):c-b;
+          cells.push(val);
+          if(cells.length===nslots){emit(cells);cells=[];}
+        }
+      }
+    }
+    return {vars,rows,source:'sav'};
+  }
+  return {read};
+})();
+
+// ---- SPSS .spv "light" pivot-table reader (format per the PSPP developer documentation) ----
+
+const SPV=(function(){
+  function R(buf){this.u=new Uint8Array(buf);this.d=new DataView(this.u.buffer,this.u.byteOffset,this.u.byteLength);this.p=0;this.td=new TextDecoder('utf-8');}
+  R.prototype={
+    b(){if(this.p>=this.u.length)throw new Error('eof');return this.u[this.p++];},
+    peek(){return this.u[this.p];},
+    i16(){const v=this.d.getInt16(this.p,true);this.p+=2;return v;},
+    i32(){const v=this.d.getInt32(this.p,true);this.p+=4;return v;},
+    be32(){const v=this.d.getInt32(this.p,false);this.p+=4;return v;},
+    i64(){const v=this.d.getBigInt64(this.p,true);this.p+=8;return v;},
+    f32(){const v=this.d.getFloat32(this.p,true);this.p+=4;return v;},
+    f64(){const v=this.d.getFloat64(this.p,true);this.p+=8;return v;},
+    str(){const n=this.i32();if(n<0||this.p+n>this.u.length)throw new Error('bad string');const s=this.td.decode(this.u.subarray(this.p,this.p+n));this.p+=n;return s;},
+    skipCount(){const n=this.i32();if(n<0||this.p+n>this.u.length)throw new Error('bad count');this.p+=n;},
+    opt(byte){if(this.peek()===byte){this.p++;return true;}return false;},
+    need(byte){const x=this.b();if(x!==byte)throw new Error('expected '+byte.toString(16)+' got '+x.toString(16)+' at '+(this.p-1));}
+  };
+  function valueMod(r,ver){
+    const t=r.b();const m={refs:[],subs:[]};
+    if(t===0x58)return m;
+    if(t!==0x31)throw new Error('bad ValueMod at '+(r.p-1));
+    let n=r.i32();for(let i=0;i<n;i++)m.refs.push(r.i16());
+    n=r.i32();for(let i=0;i<n;i++)m.subs.push(r.str());
+    if(ver===1){r.need(0);r.i32();r.opt(0);r.opt(0);r.i32();r.opt(0);r.opt(0);}
+    else r.skipCount();
+    return m;
+  }
+  function value(r,ver){
+    for(let i=0;i<4;i++)if(!r.opt(0))break;
+    const t=r.peek();let v;
+    if(t===1){r.p++;const mod=valueMod(r,ver);v={k:'num',mod,fmt:r.i32(),x:r.f64()};}
+    else if(t===2){r.p++;const mod=valueMod(r,ver);v={k:'num',mod,fmt:r.i32(),x:r.f64()};v.varName=r.str();v.label=r.str();v.show=r.b();}
+    else if(t===3){r.p++;const local=r.str();const mod=valueMod(r,ver);r.str();r.str();r.b();v={k:'text',mod,s:local};}
+    else if(t===4){r.p++;const mod=valueMod(r,ver);const fmt=r.i32();const label=r.str();const varName=r.str();const show=r.b();const s=r.str();v={k:'str',mod,fmt,label,varName,show,s};}
+    else if(t===5){r.p++;const mod=valueMod(r,ver);const varName=r.str();const label=r.str();const show=r.b();v={k:'var',mod,varName,label,show};}
+    else if(t===6){r.p++;const local=r.str();const mod=valueMod(r,ver);r.str();r.str();v={k:'text',mod,s:local};}
+    else{const mod=valueMod(r,ver);const template=r.str();const n=r.i32();const args=[];
+      for(let i=0;i<n;i++){const c=r.i32();if(c===0)args.push([value(r,ver)]);else{r.i32();const a=[];for(let j=0;j<c;j++)a.push(value(r,ver));args.push(a);}}
+      v={k:'tmpl',mod,template,args};}
+    return v;
+  }
+  function fmtNum(x,fmt){
+    if(x===-Number.MAX_VALUE||!isFinite(x))return '.';
+    const type=fmt>>16,d=fmt&255;
+    if([20,22,23,24,28,29,30,38,39,41].includes(type)){const dt=new Date(Date.UTC(1582,9,14)+x*1000);return dt.toISOString().slice(0,19).replace('T',' ');}
+    if(type===21||type===25){const t=Math.abs(x),hh=Math.floor(t/3600),mm=Math.floor(t%3600/60),ss=(t%60).toFixed(2);return (x<0?'-':'')+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+ss.padStart(5,'0');}
+    let s=x.toFixed(Math.min(d,16));
+    if(type===3||type===4||type===31||type===32){} // comma/dollar/pct/dot: keep plain
+    s=s.replace(/^(-?)0\./,'$1.');
+    if(type===31)s+='%';
+    return s;
+  }
+  function inner(t,i,esc,vals){ // port of PSPP pivot_format_inner_template; returns [text, used]
+    let out='',used=0;
+    while(i<t.length&&t[i]!==':'){
+      if(t[i]==='\\'&&i+1<t.length){out+=t[i+1]==='n'?'\n':t[i+1];i+=2;}
+      else if(t[i]===esc){let j=i+1,num='';while(j<t.length&&/\d/.test(t[j]))num+=t[j++];i=j;const k=parseInt(num)||0;if(k>=1&&k<=vals.length){out+=text(vals[k-1]);used=Math.max(used,k);}}
+      else out+=t[i++];
+    }
+    return [out,used];
+  }
+  function extract(t,i){const start=i;for(;;){if(t[i]==='\\'&&i+1<t.length)i+=2;else if(t[i]===':')return [start,i+1];else if(i>=t.length)return [start,i];else i++;}}
+  function template(t,args){
+    let out='',i=0;
+    while(i<t.length){
+      if(t[i]==='\\'&&i+1<t.length){out+=t[i+1]==='n'?'\n':t[i+1];i+=2;}
+      else if(t[i]==='^'){let j=i+1,num='';while(j<t.length&&/\d/.test(t[j]))num+=t[j++];i=j;const k=parseInt(num)||0;if(k>=1&&k<=args.length&&args[k-1].length)out+=text(args[k-1][0]);}
+      else if(t[i]==='['){
+        const a=extract(t,i+1),b=extract(t,a[1]);i=b[1];if(t[i]===']')i++;
+        let num='';while(i<t.length&&/\d/.test(t[i]))num+=t[i++];const k=parseInt(num)||0;if(k<1||k>args.length)continue;
+        const arg=args[k-1];let left=arg.length;
+        while(left){const first=left===arg.length&&t[a[0]]!==':';const r=inner(t,first?a[0]:b[0],first?'%':'^',arg.slice(arg.length-left));out+=r[0];if(!r[1]||r[1]>left)break;left-=r[1];}
+      }else out+=t[i++];
+    }
+    return out;
+  }
+  function text(v){
+    if(!v)return '';
+    if(v.k==='num'){const n=fmtNum(v.x,v.fmt);if(v.label!==undefined&&v.label!==''){if(v.show===1)return n;if(v.show===3)return n+' '+v.label;return v.label;}return n;}
+    if(v.k==='text')return v.s;
+    if(v.k==='str'){if(v.label&&v.show!==1)return v.show===3?v.s.trim()+' '+v.label:v.label;return v.s.trim();}
+    if(v.k==='var'){if(v.label&&v.show!==1)return v.show===3?v.varName+' '+v.label:v.label;return v.varName;}
+    if(v.k==='tmpl')return template(v.template,v.args);
+    return '';
+  }
+  function parseTable(buf){
+    const r=new R(buf);
+    r.need(1);r.need(0);const ver=r.i32();if(ver!==1&&ver!==3)throw new Error('unknown light table version '+ver);
+    r.p+=5;r.i32();r.p+=16;r.i64();
+    const T={ver,footnotes:[],dims:[]};
+    T.title=value(r,ver);r.opt(1);T.subtype=value(r,ver);r.opt(1);r.need(0x31);T.userTitle=value(r,ver);r.opt(1);
+    if(r.b()===0x31)T.corner=value(r,ver);
+    if(r.b()===0x31)T.caption=value(r,ver);
+    let n=r.i32();
+    for(let i=0;i<n;i++){const f={text:value(r,ver)};if(r.b()===0x31)f.marker=value(r,ver);f.show=r.i32();T.footnotes.push(f);}
+    r.opt(0);
+    for(let i=0;i<8;i++){r.b();r.need(0x31);r.str();r.f32();r.i32();r.b();r.i32();r.i32();r.str();r.str();r.b();r.str();r.str();if(ver===3)r.p+=16;}
+    r.skipCount();r.skipCount();r.skipCount();           // borders, print settings, table settings
+    n=r.i32();r.p+=4*n;r.str();r.i32();r.p+=3;r.i32();r.p+=2;n=r.i32();for(let i=0;i<n;i++)r.str();r.skipCount();   // formats
+    const nd=r.i32();
+    function cat(){
+      const c={name:value(r,ver)};const b0=r.b(),b1=r.b(),b2=r.b();
+      if(b2===0){r.i32();c.leaf=r.i32();r.i32();}
+      else{c.merge=!!b0;r.i32();r.i32();const k=r.i32();c.kids=[];for(let i=0;i<k;i++)c.kids.push(cat());}
+      return c;
+    }
+    for(let i=0;i<nd;i++){
+      const D={name:value(r,ver)};r.b();r.b();r.i32();D.hideLabel=!!r.b();D.hideAll=!!r.b();r.need(1);r.i32();
+      const k=r.i32();D.cats=[];for(let j=0;j<k;j++)D.cats.push(cat());
+      D.leaves=[];(function walk(cs,path){cs.forEach(c=>{if(c.kids)walk(c.kids,c.merge?path:path.concat([text(c.name)]));else D.leaves.push({idx:c.leaf,path:path.concat([text(c.name)])});});})(D.cats,[]);
+      T.dims.push(D);
+    }
+    const nl=r.i32(),nr=r.i32(),nc=r.i32();
+    T.layers=[];T.rowDims=[];T.colDims=[];
+    for(let i=0;i<nl;i++)T.layers.push(r.i32());for(let i=0;i<nr;i++)T.rowDims.push(r.i32());for(let i=0;i<nc;i++)T.colDims.push(r.i32());
+    T.cells=new Map();n=r.i32();
+    for(let i=0;i<n;i++){const idx=r.i64();if(ver===1)r.opt(0);T.cells.set(String(idx),value(r,ver));}
+    return T;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  function marker(T,i){const f=T.footnotes[i];if(f&&f.marker)return text(f.marker).replace(/\.$/,'');return String.fromCharCode(97+i);}
+  function cellHtml(T,v){let s=esc(text(v)).replace(/\n/g,'<br>');if(v&&v.mod&&v.mod.refs.length)s+='<sup>'+v.mod.refs.map(i=>esc(marker(T,i))).join(',')+'</sup>';return s;}
+  // lay the table out as a grid: returns {title, head:[[{t,span}]], rows:[{heads:[..], cells:[..]}], footnotes:[..], flat:[[..]]}
+  function layout(T){
+    const combos=dims=>{let out=[[]];dims.forEach(di=>{const D=T.dims[di];const nx=[];out.forEach(c=>D.leaves.forEach(l=>nx.push(c.concat([{di,l}]))));out=nx;});return out;};
+    const rows=combos(T.rowDims),cols=combos(T.colDims);
+    const sizes=T.dims.map(D=>D.leaves.length);
+    const at=(rc,cc)=>{const pick={};T.layers.forEach(di=>{pick[di]=0;});rc.concat(cc).forEach(x=>{pick[x.di]=x.l.idx;});
+      let idx=0n;for(let i=0;i<T.dims.length;i++)idx=idx*BigInt(sizes[i])+BigInt(pick[i]||0);return T.cells.get(String(idx));};
+    const depth=dims=>dims.map(di=>Math.max(...T.dims[di].leaves.map(l=>l.path.length),1));
+    const cd=depth(T.colDims),rd=depth(T.rowDims);
+    const pathOf=(combo,depths)=>{const p=[];combo.forEach((x,k)=>{const path=x.l.path;for(let j=0;j<depths[k];j++)p.push(j<path.length-1?path[j]:(j===depths[k]-1?path[path.length-1]:(j<path.length?'':'')));
+      });return p;};
+    // column header rows
+    const cpaths=cols.map(c=>{const p=[];c.forEach((x,k)=>{const path=x.l.path,dp=cd[k];for(let j=0;j<dp;j++){if(j<path.length-1)p.push(path[j]);else if(j===dp-1)p.push(path[path.length-1]);else p.push('');}});return p;});
+    const rpaths=rows.map(c=>{const p=[];c.forEach((x,k)=>{const path=x.l.path,dp=rd[k];for(let j=0;j<dp;j++){if(j<path.length-1)p.push(path[j]);else if(j===dp-1)p.push(path[path.length-1]);else p.push('');}});return p;});
+    const nHeadRows=cpaths.length&&cpaths[0].length||0,nHeadCols=rpaths.length&&rpaths[0].length||0;
+    return {T,rows,cols,cpaths,rpaths,nHeadRows,nHeadCols,at};
+  }
+  function tableHtml(T){
+    const L=layout(T);let h='<table class="spv"><caption>'+cellHtml(T,T.title)+'</caption>';
+    if(L.cols.length&&L.nHeadRows){h+='<thead>';
+      for(let hr=0;hr<L.nHeadRows;hr++){h+='<tr>';if(hr===0&&L.nHeadCols)h+='<th class="corner" colspan="'+L.nHeadCols+'" rowspan="'+L.nHeadRows+'">'+(T.corner?cellHtml(T,T.corner):'')+'</th>';
+        for(let c=0;c<L.cols.length;){let span=1;const key=L.cpaths[c].slice(0,hr+1).join('\u0001');
+          while(c+span<L.cols.length&&L.cpaths[c+span].slice(0,hr+1).join('\u0001')===key)span++;
+          h+='<th colspan="'+span+'">'+esc(L.cpaths[c][hr])+'</th>';c+=span;}
+        h+='</tr>';}
+      h+='</thead>';}
+    h+='<tbody>';
+    const nR=Math.max(L.rows.length,1),nC=Math.max(L.cols.length,1);
+    for(let r=0;r<nR;r++){h+='<tr>';
+      for(let k=0;k<L.nHeadCols;k++){const cur=L.rpaths[r].slice(0,k+1).join('\u0001');const prev=r>0?L.rpaths[r-1].slice(0,k+1).join('\u0001'):null;
+        h+='<th class="rh">'+(cur===prev&&k<L.nHeadCols-1?'':esc(L.rpaths[r][k]))+'</th>';}
+      for(let c=0;c<nC;c++){const v=L.at(L.rows[r]||[],L.cols[c]||[]);h+='<td>'+(v?cellHtml(T,v):'')+'</td>';}
+      h+='</tr>';}
+    h+='</tbody></table>';
+    if(T.footnotes.length)h+='<div class="spv-foot">'+T.footnotes.map((f,i)=>esc(marker(T,i))+'. '+esc(text(f.text))).join('<br>')+'</div>';
+    return h;
+  }
+  // plain facts for matching: [{row:'label / label', col:'label / label', text, x}]
+  function tableCells(T){
+    const L=layout(T),out=[];
+    for(let r=0;r<Math.max(L.rows.length,1);r++)for(let c=0;c<Math.max(L.cols.length,1);c++){const v=L.at(L.rows[r]||[],L.cols[c]||[]);if(!v)continue;
+      out.push({row:(L.rpaths[r]||[]).filter(Boolean).join(' / '),col:(L.cpaths[c]||[]).filter(Boolean).join(' / '),text:text(v),x:v.k==='num'?v.x:null});}
+    return out;
+  }
+  return {parseTable,tableHtml,tableCells,text};
+})();
+
+function htmlToText(s){try{return (new DOMParser().parseFromString(String(s).replace(/<head>[\s\S]*?<\/head>/i,'').replace(/<br\s*\/?>/gi,'\n'),'text/html').body.textContent||'').replace(/\u00a0/g,' ').trim();}catch(e){return String(s).replace(/<[^>]+>/g,' ');}}
+async function readSpv(buf){
+  const zip=await ZIP.loadAsync(buf);
+  const heads=Object.keys(zip.files).filter(n=>/^outputViewer\d+(_heading)?\.xml$/i.test(n)).sort();
+  if(!heads.length)throw new Error('This .spv file has no output structure this page can read.');
+  const S={html:'',cmds:[],tables:[],syntax:[],warnings:[],charts:0,unread:0};
+  async function table(path,label,hidden,cmdName,subType){
+    const zf=zip.file(path);if(!zf){S.unread++;return '<p class="note">Table “'+esc(label)+'” is missing from the file.</p>';}
+    try{const T=SPV.parseTable(await zf.async('arraybuffer'));
+      const cells=SPV.tableCells(T);
+      if(/Notes/i.test(subType||'')||/lightNotesData/i.test(path)){cells.forEach(c=>{if(/^Syntax$/i.test(c.row)&&c.text.trim())S.syntax.push(c.text.trim());});return '';}
+      if(/lightWarningData/i.test(path)||/^Warnings$/i.test(subType||''))cells.forEach(c=>S.warnings.push(c.text));
+      S.tables.push({label,cmdName,subType,cells});
+      return hidden?'':'<div class="spv-wrap">'+SPV.tableHtml(T)+'</div>';
+    }catch(e){S.unread++;return '<p class="note">Table “'+esc(label)+'” is in a format this page could not read. Open the file in SPSS when you can.</p>';}
+  }
+  async function walk(node){
+    for(const el of Array.from(node.children)){
+      const ln=el.localName;
+      if(ln==='heading'){await walk(el);}
+      else if(ln==='container'){
+        const hidden=el.getAttribute('visibility')==='hidden';const lab=Array.from(el.children).find(c=>c.localName==='label');const label=lab?lab.textContent:'';
+        for(const c of Array.from(el.children)){
+          if(c.localName==='text'){if(hidden)continue;const type=c.getAttribute('type')||'text';const t=htmlToText(c.textContent||'');if(!t)continue;
+            S.html+=type==='title'||type==='page-title'?'<h4 class="spv-title">'+esc(t)+'</h4>':'<pre class="spv-log">'+esc(t)+'</pre>';}
+          else if(c.localName==='table'){const dp=c.getElementsByTagNameNS('*','dataPath')[0];const legacy=c.getElementsByTagNameNS('*','path')[0];
+            if(dp&&!legacy)S.html+=await table(dp.textContent.trim(),label,hidden,c.getAttribute('commandName'),c.getAttribute('subType'));
+            else if(!hidden){S.unread++;S.html+='<p class="note">Table “'+esc(label)+'” was saved in the older SPSS table format, which this page cannot read. Open the file in SPSS when you can.</p>';}}
+          else if(c.localName==='graph'||c.localName==='object'||c.localName==='image'||c.localName==='model'||c.localName==='tree'){if(hidden)continue;S.charts++;
+            const uri=c.getAttribute('uri')||((c.getElementsByTagNameNS('*','dataPath')[0]||{}).textContent||'').trim();const zf=uri&&/\.(png|jpe?g|gif)$/i.test(uri)?zip.file(uri):null;
+            if(zf){const blob=new Blob([await zf.async('arraybuffer')],{type:'image/'+(/png$/i.test(uri)?'png':/gif$/i.test(uri)?'gif':'jpeg')});S.html+='<img class="shot" alt="'+esc(label)+'" src="'+URL.createObjectURL(blob)+'">';}
+            else S.html+='<p class="spv-chart">Chart: '+esc(label||'(untitled)')+'. Charts are not drawn here. Charts can only be seen in SPSS itself.</p>';}
+        }
+      }
+    }
+  }
+  for(const h of heads){const doc=new DOMParser().parseFromString(await zip.file(h).async('string'),'application/xml');const root=doc.documentElement;
+    const cn=Array.from(root.children).filter(c=>c.localName==='heading').map(c=>c.getAttribute('commandName')).filter(Boolean);cn.forEach(x=>S.cmds.push(x));
+    await walk(root);}
+  return S;
+}
+
+/* ---- the page ---- */
+const $=s=>document.querySelector(s);
+const files=[];let cur=-1;
+const MAXROWS=1000;
+
+async function open(f){
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  const item={name:f.name,ext,size:f.size,state:'reading'};files.push(item);cur=files.length-1;render();
+  try{
+    const buf=await f.arrayBuffer();
+    if(ext==='spv'){item.kind='output';item.spv=await readSpv(buf);}
+    else if(ext==='sav'||ext==='zsav'){item.kind='data';item.sav=await SAV.read(buf);item.view='vars';item.labels=false;}
+    else if(ext==='sps'){item.kind='syntax';item.text=new TextDecoder(guessEnc(new Uint8Array(buf))).decode(buf);}
+    else throw new Error('This page opens .spv (output), .sav (data) and .sps (syntax) files. For a Word or PDF file, open it normally.');
+    item.state='ok';
+  }catch(e){item.state='error';item.error=String(e&&e.message||e);}
+  render();
+}
+function guessEnc(u8){try{new TextDecoder('utf-8',{fatal:true}).decode(u8);return 'utf-8';}catch(e){return 'windows-1252';}}
+function kb(n){return n<1e6?Math.max(1,Math.round(n/1024))+' KB':(n/1e6).toFixed(1)+' MB';}
+const KIND={output:'Output',data:'Data',syntax:'Syntax'};
+
+function render(){
+  $('#tabs').innerHTML=files.map((f,i)=>`<button class="tab" role="tab" type="button" data-i="${i}" aria-selected="${i===cur}">${esc(f.name)}<span class="x" data-close="${i}" title="Close" aria-label="Close ${esc(f.name)}">✕</span></button>`).join('');
+  const f=files[cur];const v=$('#view');
+  if(!f){v.innerHTML='';return;}
+  let h=`<section class="panel" role="tabpanel"><div class="ph"><div><h2>${esc(f.name)}</h2><div class="meta">${KIND[f.kind]||'File'} · ${kb(f.size)}</div></div><div class="bar noprint">${f.state==='ok'?'<button class="btn" type="button" data-act="print">Print or save as PDF</button>':''}</div></div>`;
+  if(f.state==='reading')h+='<p class="note">Reading the file…</p>';
+  else if(f.state==='error')h+=`<p class="err">This file could not be opened.</p><p class="note">${esc(f.error)}</p>`;
+  else if(f.kind==='output')h+=outputHtml(f);
+  else if(f.kind==='data')h+=dataHtml(f);
+  else if(f.kind==='syntax')h+=syntaxHtml(f);
+  v.innerHTML=h+'</section>';
+}
+function outputHtml(f){
+  const S=f.spv;let h='';
+  if(S.unread)h+=`<div class="warnbox">${S.unread} table${S.unread===1?'':'s'} in this file could not be read here. Everything else is shown below.</div>`;
+  h+=S.html||'<p class="note">This output file has nothing visible in it.</p>';
+  if(S.syntax.length)h+=`<details style="margin-top:.8rem"><summary class="note" style="cursor:pointer">The syntax SPSS recorded in this output (${S.syntax.length} command${S.syntax.length===1?'':'s'})</summary><pre class="syn">${S.syntax.map(s=>s.split('\n').map(l=>'<span class="l">'+esc(l)+'</span>').join('')).join('<span class="l"></span>')}</pre></details>`;
+  return h;
+}
+function fmtNum(v,dec){if(v===null||v===undefined)return '';if(typeof v!=='number')return esc(v);return dec>=0&&dec<=16?v.toFixed(dec):String(v);}
+function dataHtml(f){
+  const D=f.sav,vars=D.vars,rows=D.rows;
+  let h=`<p class="note">${vars.length} variable${vars.length===1?'':'s'}, ${rows.length.toLocaleString()} case${rows.length===1?'':'s'}.</p>`;
+  h+=`<div class="sub2 noprint"><button type="button" data-view="vars" aria-pressed="${f.view==='vars'}">Variable View</button><button type="button" data-view="data" aria-pressed="${f.view==='data'}">Data View</button>${f.view==='data'?`<label class="chk"><input type="checkbox" data-act="labels" ${f.labels?'checked':''}> Show value labels</label>`:''}</div>`;
+  if(f.view==='vars'){
+    h+='<div class="grid"><table class="dv"><thead><tr><th></th><th>Name</th><th>Type</th><th>Width</th><th>Decimals</th><th>Label</th><th>Values</th><th>Missing</th><th>Measure</th></tr></thead><tbody>';
+    vars.forEach((v,i)=>{
+      const vl=Object.entries(v.valueLabels||{});const vals=vl.length?vl.map(([k,l])=>`{${esc(k)}, ${esc(l)}}`).join(' '):'None';
+      const m=v.missing||{};const miss=(m.range?esc(m.range[0])+' – '+esc(m.range[1])+(m.values.length?', ':''):'')+(m.values||[]).map(esc).join(', ')||'None';
+      h+=`<tr><td class="rn">${i+1}</td><td class="s"><b>${esc(v.name)}</b></td><td class="s">${v.type==='num'?'Numeric':'String'}</td><td>${v.width}</td><td>${v.type==='num'?v.decimals:0}</td><td class="s">${esc(v.label)}</td><td class="s">${vals}</td><td class="s">${miss}</td><td class="s">${esc(v.measure||'Unknown')}</td></tr>`;});
+    h+='</tbody></table></div>';
+  }else{
+    const n=Math.min(rows.length,MAXROWS);
+    h+=`<div class="grid"><table class="dv"><thead><tr><th></th>${vars.map(v=>`<th title="${esc(v.label||v.name)}">${esc(v.name)}</th>`).join('')}</tr></thead><tbody>`;
+    for(let r=0;r<n;r++){h+=`<tr><td class="rn">${r+1}</td>`;rows[r].forEach((c,j)=>{const v=vars[j];
+      if(c===null||c===''){h+='<td class="miss">.</td>';return;}
+      if(f.labels&&v.valueLabels&&v.valueLabels[String(c)]!==undefined){h+=`<td class="s">${esc(v.valueLabels[String(c)])}</td>`;return;}
+      h+=v.type==='num'?`<td>${fmtNum(c,v.decimals)}</td>`:`<td class="s">${esc(c)}</td>`;});h+='</tr>';}
+    h+='</tbody></table></div>';
+    if(rows.length>MAXROWS)h+=`<p class="note">Showing the first ${MAXROWS.toLocaleString()} of ${rows.length.toLocaleString()} cases.</p>`;
+    h+='<p class="note">A dot means a missing (system-missing) value, as in SPSS.</p>';
+  }
+  return h;
+}
+function syntaxHtml(f){return `<pre class="syn">${f.text.replace(/\r/g,'').split('\n').map(l=>'<span class="l">'+esc(l)+'</span>').join('')}</pre><p class="note">To run this syntax you need SPSS. This page only shows it.</p>`;}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-close]');if(c){const i=+c.dataset.close;files.splice(i,1);if(cur>=files.length)cur=files.length-1;render();return;}
+  const t=e.target.closest('.tab');if(t){cur=+t.dataset.i;render();return;}
+  const vw=e.target.closest('[data-view]');if(vw){files[cur].view=vw.dataset.view;render();return;}
+  const a=e.target.closest('[data-act]');if(a&&a.dataset.act==='print')window.print();
+});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.act==='labels'){files[cur].labels=e.target.checked;render();}});
+$('#pick').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{[...e.target.files].forEach(open);e.target.value='';};
+const drop=$('#drop');
+window.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over');});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.remove('over');});
+window.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');[...e.dataTransfer.files].forEach(open);});
+</script>
+</body>
+</html>
