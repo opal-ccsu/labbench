@@ -564,6 +564,14 @@ const VIZ=(function(){
     if(minInt===0)s=s.replace(/^(-?)0\./,'$1.');return s;}
   function nearNice(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<1.5?1:f<2.25?2:f<3.5?2.5:f<7.5?5:10)*p;}
   function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+  // SPSS axis rule (measured against SPSS 31 output): round the data range out to a tidy unit (about a sixth of the range),
+  // add the axis margins as a share of the whole axis, then place ticks at a tidy step (about a seventh of the range).
+  function upNice(raw,set){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;for(const m of set)if(f<=m*(1+1e-9))return m*p;return 10*p;}
+  function scaleOf(lo,hi,dim){if(!(hi>lo)){hi=lo+1;lo=lo-1;}const u=upNice((hi-lo)/6,[1,2,2.5,5]);
+    const nl=dim.getAttribute('niceLowerMapping')==='false'?lo:Math.floor(lo/u+1e-9)*u, nh=dim.getAttribute('niceUpperMapping')==='false'?hi:Math.ceil(hi/u-1e-9)*u;
+    const pc=a=>{const v=parseFloat(dim.getAttribute(a)||'0');return isNaN(v)?0:v/100};const lm=pc('lowerMargin'),um=pc('upperMargin');const L=(nh-nl)/Math.max(0.5,1-lm-um);
+    const st=upNice((nh-nl)/7,[1,2,5]);const t=[];for(let x=Math.ceil((nl-lm*L)/st-1e-9)*st;x<=nh+um*L+1e-9;x+=st)t.push(+x.toFixed(10));
+    return {lo:nl-lm*L,hi:nh+um*L,nl,nh,u,st,t};}
   function ticks(lo,hi,n){if(hi===lo){hi=lo+1;lo=lo-1;}const st=niceStep((hi-lo)/n);const a=Math.floor(lo/st+1e-9)*st,b=Math.ceil(hi/st-1e-9)*st;const t=[];for(let x=a;x<=b+st/2;x+=st)t.push(+x.toFixed(10));return {t,st};}
   function tickFmt(st){const d=Math.max(0,-Math.floor(Math.log10(st)+1e-9)+(niceStep(st)/Math.pow(10,Math.floor(Math.log10(st)))===2.5?1:0));return v=>{const s=v.toFixed(d);return s==='-0'?'0':s;};}
   const X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -573,7 +581,8 @@ const VIZ=(function(){
     const data=legacy(dataBuf);const V={};
     for(const sv of kids(root,'sourceVariable')){const src=data[sv.getAttribute('source')]||{};const vals=src[sv.getAttribute('sourceName')];if(!vals)continue;
       const rel={};const f=kid(sv,'format');if(f)for(const r of f.getElementsByTagNameNS('*','relabel'))rel[r.getAttribute('from')]=r.getAttribute('to');
-      V[sv.getAttribute('id')]={vals,label:sv.getAttribute('label')||sv.getAttribute('shortLabel')||'',cat:sv.getAttribute('categorical')==='true',weight:sv.getAttribute('weight')==='true',rel};}
+      const fmt=f&&f.hasAttribute('minimumFractionDigits')?{minF:+f.getAttribute('minimumFractionDigits'),minInt:f.getAttribute('minimumIntegerDigits')==='0'?0:1}:null;
+      V[sv.getAttribute('id')]={vals,label:sv.getAttribute('label')||sv.getAttribute('shortLabel')||'',cat:sv.getAttribute('categorical')==='true',weight:sv.getAttribute('weight')==='true',rel,fmt};}
     for(const ev of kids(root,'expressionVariable')){const m=(ev.getAttribute('expression')||'').match(/^\s*(\w+)\s*\+\s*(\w+)\s*$/);if(m&&V[m[1]]&&V[m[2]])V[ev.getAttribute('id')]={pair:[V[m[1]],V[m[2]]],label:''};}
     const graph=kid(root,'graph');if(!graph)return null;
     const coords=kid(graph,'coordinates');if(!coords)return null;
@@ -611,78 +620,83 @@ const VIZ=(function(){
       const txt=Array.from(lab.getElementsByTagNameNS('*','text')).map(t=>t.textContent).join('').trim();
       if(/footnote/i.test(st))foot=txt;else if(/title/i.test(st)&&!/sub/i.test(st))title=txt;else if(txt)foot=foot?foot+' · '+txt:txt;}
     const lg=root.getElementsByTagNameNS('*','legend')[0];if(lg){const t=lg.getElementsByTagNameNS('*','text')[0];legendTitle=t?t.textContent.trim():'';}
-    // categorical x?
     const xVar=els[0].x;if(!xVar)return null;const xCat=!!xVar.cat;
     let cats=[];if(xCat){for(const el of els){if(!el.x)continue;el.x.vals.forEach(v=>{if(v!==null&&!cats.includes(v))cats.push(v);});}}
-    // histogram
+    const guide=kid(graph,'lineGuide');
+    // histogram: SPSS does not save its bins. Measured rule: bins start at the tidy lower end of the axis, width = axis unit / 3.
     const hist=els.find(e=>e.ln==='interval'&&e.bin);let bins=null,hs=null;
     if(hist){if(xCat)return null;const w=Object.values(V).find(v=>v.weight&&v.vals.length===hist.x.vals.length);const xs=[],ws=[];
       hist.x.vals.forEach((v,i)=>{if(typeof v==='number'){xs.push(v);ws.push(w?(w.vals[i]||0):1);}});if(!xs.length)return null;
-      const n=ws.reduce((a,b)=>a+b,0),mean=xs.reduce((a,x,i)=>a+x*ws[i],0)/n,sd=Math.sqrt(xs.reduce((a,x,i)=>a+ws[i]*(x-mean)*(x-mean),0)/(n-1));
-      const lo=Math.min(...xs),hi=Math.max(...xs);const k=Math.ceil(Math.log2(n))+1;const width=hi>lo?nearNice((hi-lo)/k):1;
-      const start=Math.floor(lo/width+1e-9)*width;const nb=Math.max(1,Math.floor((hi-start)/width+1e-9)+1);
-      const cnt=new Array(nb).fill(0);xs.forEach((x,i)=>{let b=Math.floor((x-start)/width+1e-9);if(b>=nb)b=nb-1;cnt[b]+=ws[i];});
+      const n=ws.reduce((a,b)=>a+b,0),mean=xs.reduce((a,x,i)=>a+x*ws[i],0)/n,sd=n>1?Math.sqrt(xs.reduce((a,x,i)=>a+ws[i]*(x-mean)*(x-mean),0)/(n-1)):0;
+      const lo=Math.min(...xs),hi=Math.max(...xs);let width,start;
+      if(hi>lo){const u=upNice((hi-lo)/6,[1,2,2.5,5]);width=u/3;start=Math.floor(lo/u+1e-9)*u;}else{width=1;start=lo-0.5;}
+      const nb=Math.max(1,Math.floor((hi-start)/width+1e-9)+1);const cnt=new Array(nb).fill(0);
+      xs.forEach((x,i)=>{let b=Math.floor((x-start)/width+1e-9);if(b>=nb)b=nb-1;if(b<0)b=0;cnt[b]+=ws[i];});
       bins={start,width,cnt};hs={n,mean,sd};}
-    // y values
+    // y range
     const yAll=[];let zero=false;
     for(const el of els){
       if(el.ln==='interval'&&el.bin){bins.cnt.forEach(c=>yAll.push(c));zero=true;}
-      else if(el.dist){if(!hs)return null;const peak=hs.n*bins.width/(hs.sd*Math.sqrt(2*Math.PI));yAll.push(peak);}
+      else if(el.dist){if(!hs||!(hs.sd>0))return null;}
       else if(el.y&&el.y.pair){el.y.pair.forEach(p=>p.vals.forEach(v=>{if(typeof v==='number')yAll.push(v)}));}
       else if(el.y){el.y.vals.forEach(v=>{if(typeof v==='number')yAll.push(v)});if(el.ln==='interval')zero=true;}
       else return null;}
     if(!yAll.length)return null;
-    let ylo=Math.min(...yAll),yhi=Math.max(...yAll);if(zero){ylo=Math.min(0,ylo);yhi=Math.max(0,yhi);}
-    if(!zero){const pad=(yhi-ylo||1)*0.05;ylo-=pad;yhi+=pad;}else yhi+=(yhi-ylo)*0.05;
-    const yt=ticks(ylo,yhi,5);const yfmt=tickFmt(yt.st);const Y0=zero?Math.min(0,yt.t[0]):yt.t[0],Y1=yt.t[yt.t.length-1];
-    // x scale
-    let xlo,xhi,xt=null,xfmt;
-    if(!xCat){let xs=[];if(bins){xs=[bins.start,bins.start+bins.width*bins.cnt.length];}else els.forEach(el=>el.x.vals.forEach(v=>{if(typeof v==='number')xs.push(v)}));
-      xlo=Math.min(...xs);xhi=Math.max(...xs);if(!bins){const pad=(xhi-xlo||1)*0.05;xlo-=pad;xhi+=pad;}xt=ticks(xlo,xhi,5);xfmt=tickFmt(xt.st);
-      if(!bins){xlo=xt.t[0];xhi=xt.t[xt.t.length-1];}}
+    let ylo=Math.min(...yAll),yhi=Math.max(...yAll);if(zero||guide&&guide.getAttribute('y')==='0'){ylo=Math.min(0,ylo);yhi=Math.max(0,yhi);}
+    const ys=scaleOf(ylo,yhi,dims[1]);
+    let xs=null;if(!xCat){let a=[];if(bins)a=[bins.start,bins.start+bins.width*bins.cnt.length];else els.forEach(el=>el.x.vals.forEach(v=>{if(typeof v==='number')a.push(v)}));
+      if(!a.length)return null;xs=scaleOf(Math.min(...a),Math.max(...a),dims[0]);}
+    // number format on each axis follows the variable's own SPSS format (e.g. 50.00, .00)
+    const fmtFor=(v,st)=>{const auto=Math.max(0,-Math.floor(Math.log10(st)+1e-9)+(Math.round(st/Math.pow(10,Math.floor(Math.log10(st))))===2.5||/5$/.test(String(st))&&st<1?1:0));
+      return x=>{const d=v&&v.fmt?Math.max(v.fmt.minF,auto):auto;let s=x.toFixed(d);if(s==='-0'||/^-0\.0*$/.test(s))s=s.slice(1);if(v&&v.fmt&&v.fmt.minInt===0)s=s.replace(/^(-?)0\./,'$1.');return s;};};
+    const yVar=(els.find(e=>e.y&&!e.y.pair&&e.y.fmt)||{}).y;const yfmt=fmtFor(zero&&hist?null:yVar,ys.st);
+    const xfmt=xs?fmtFor(hist?hist.x:xVar,xs.st):null;
     // layout
-    const W=640,side=(stats||(legendTitle||els.some(e=>e.by)))?150:20;const top=title?44:18,bottom=foot?72:56,left=72,right=side;const H=420;
+    const W=660,H=430,side=(stats||(legendTitle||els.some(e=>e.by)))?150:24;const top=title?46:20,bottom=foot?84:66,left=78,right=side;
     const pw=W-left-right,ph=H-top-bottom;
-    const sy=v=>top+ph-(v-Y0)/(Y1-Y0)*ph;
-    const band=xCat?pw/Math.max(1,cats.length):0;
-    const sx=v=>xCat?left+band*(cats.indexOf(v)+0.5):left+(v-xlo)/(xhi-xlo)*pw;
+    const sy=v=>top+ph-(v-ys.lo)/(ys.hi-ys.lo)*ph;
+    const xm=(()=>{const pc=a=>{const v=parseFloat(dims[0].getAttribute(a)||'0');return isNaN(v)?0:v/100};return [pc('lowerMargin'),pc('upperMargin')]})();
+    const band=xCat?pw*(1-xm[0]-xm[1])/Math.max(1,cats.length):0;
+    const sx=v=>xCat?left+pw*xm[0]+band*(cats.indexOf(v)+0.5):left+(v-xs.lo)/(xs.hi-xs.lo)*pw;
+    const elW=(el,def)=>{const st=styleOf(el.style);const m=st&&(st.getAttribute('width')||'').match(/^([\d.]+)%/);return m?+m[1]/100:def;};
     let g='';
-    // grid + axes
-    yt.t.forEach(v=>{if(v<Y0-1e-9||v>Y1+1e-9)return;const y=sy(v).toFixed(1);g+=`<line x1="${left}" x2="${left+pw}" y1="${y}" y2="${y}" stroke="#E2E2E2" stroke-width="1"/><text x="${left-6}" y="${y}" dy="4" text-anchor="end" font-size="11">${X(yfmt(v))}</text>`;});
-    if(xCat)cats.forEach(c=>{g+=`<text x="${sx(c).toFixed(1)}" y="${top+ph+17}" text-anchor="middle" font-size="11">${X(catLabel(xVar,c))}</text>`;});
-    else xt.t.forEach(v=>{if(v<xlo-1e-9||v>xhi+1e-9)return;const x=sx(v).toFixed(1);g+=`<line x1="${x}" x2="${x}" y1="${top+ph}" y2="${top+ph+4}" stroke="#000"/><text x="${x}" y="${top+ph+17}" text-anchor="middle" font-size="11">${X(xfmt(v))}</text>`;});
-    // elements
+    ys.t.forEach(v=>{if(v<ys.lo-1e-9||v>ys.hi+1e-9)return;const y=sy(v).toFixed(1);g+=`<line x1="${left}" x2="${left+pw}" y1="${y}" y2="${y}" stroke="#AEAEAE" stroke-width="0.8"/><text x="${left-7}" y="${y}" dy="3.5" text-anchor="end" font-size="10">${X(yfmt(v))}</text>`;});
+    if(xCat)cats.forEach(c=>{g+=`<text x="${sx(c).toFixed(1)}" y="${top+ph+20}" text-anchor="middle" font-size="14">${X(catLabel(xVar,c))}</text>`;});
+    else xs.t.forEach(v=>{if(v<xs.lo-1e-9||v>xs.hi+1e-9)return;const x=sx(v).toFixed(1);g+=`<text x="${x}" y="${top+ph+16}" text-anchor="middle" font-size="10">${X(xfmt(v))}</text>`;});
     let legend=[];
-    for(const el of els){const col=colorOf(el);
-      if(el.ln==='interval'&&el.bin){bins.cnt.forEach((c,i)=>{if(!c)return;const x0=sx(bins.start+i*bins.width),x1=sx(bins.start+(i+1)*bins.width);g+=`<rect x="${x0.toFixed(1)}" y="${sy(c).toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(sy(Y0>0?Y0:0)-sy(c)).toFixed(1)}" fill="${col}" stroke="#000" stroke-width="0.6"/>`;});}
-      else if(el.dist){let d='';for(let i=0;i<=120;i++){const x=xlo+(xhi-xlo)*i/120;const yv=hs.n*bins.width*Math.exp(-0.5*Math.pow((x-hs.mean)/hs.sd,2))/(hs.sd*Math.sqrt(2*Math.PI));d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(yv).toFixed(1);}g+=`<path d="${d}" fill="none" stroke="#000" stroke-width="2"/>`;}
-      else if(el.y&&el.y.pair){el.x.vals.forEach((c,i)=>{const a=el.y.pair[0].vals[i],b=el.y.pair[1].vals[i];if(typeof a!=='number'||typeof b!=='number')return;const x=sx(c),cap=Math.min(14,band*0.12);
-          g+=`<path d="M${x.toFixed(1)} ${sy(a).toFixed(1)}V${sy(b).toFixed(1)}M${(x-cap).toFixed(1)} ${sy(a).toFixed(1)}H${(x+cap).toFixed(1)}M${(x-cap).toFixed(1)} ${sy(b).toFixed(1)}H${(x+cap).toFixed(1)}" stroke="#000" stroke-width="1.4" fill="none"/>`;});}
-      else if(el.ln==='interval'){el.x.vals.forEach((c,i)=>{const v=el.y.vals[i];if(typeof v!=='number')return;const x=sx(c),bw=band*0.6;const ya=sy(v),yb=sy(0);g+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Math.min(ya,yb).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(yb-ya).toFixed(1)}" fill="${col}" stroke="#000" stroke-width="0.6"/>`;});}
-      else{ // line or point, optionally split into groups
-        const groups=[];const key=i=>el.by?el.by.vals[i]:'_';
-        el.x.vals.forEach((c,i)=>{const k=key(i);let gp=groups.find(x=>x.k===k);if(!gp){gp={k,pts:[]};groups.push(gp);}const v=el.y.vals[i];if(typeof v==='number'&&c!==null)gp.pts.push([c,v]);});
-        const own=fillStroke(styleOf(el.style),col),cs=cycleOf(el.cyc);
-        groups.forEach((gp,gi)=>{const gc=el.by?groupColors[gi%groupColors.length]:(el.ln==='line'?'#000':col);
-          let mk=own;if(el.by){const st=cs.length>1?cs[(gi+1)%cs.length]:null;const f=st&&st.getAttribute('color'),f2=st&&st.getAttribute('color2');mk={fill:f||gc,stroke:f2&&f2!=='transparent'?f2:(f&&f!=='transparent'?f:gc)};}
-          if(el.by&&!legend.some(l=>l.k===gp.k))legend.push({k:gp.k,label:catLabel(el.by,gp.k),col:gc});
+    for(const el of els){const col=colorOf(el),own=fillStroke(styleOf(el.style),col);
+      if(el.ln==='interval'&&el.bin){const f=0.92;bins.cnt.forEach((c,i)=>{if(!c)return;const a=sx(bins.start+i*bins.width),b=sx(bins.start+(i+1)*bins.width),w=(b-a)*f;
+          g+=`<rect x="${(a+(b-a-w)/2).toFixed(1)}" y="${sy(c).toFixed(1)}" width="${w.toFixed(1)}" height="${(sy(0)-sy(c)).toFixed(1)}" fill="${own.fill}" stroke="${own.stroke}" stroke-width="0.8"/>`;});}
+      else if(el.dist){let d='';for(let i=0;i<=160;i++){const x=xs.lo+(xs.hi-xs.lo)*i/160;const yv=hs.n*bins.width*Math.exp(-0.5*Math.pow((x-hs.mean)/hs.sd,2))/(hs.sd*Math.sqrt(2*Math.PI));d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(yv).toFixed(1);}
+          g+=`<path d="${d}" fill="none" stroke="${col==='#ED4B4B'?'#000':col}" stroke-width="2.6"/>`;}
+      else if(el.y&&el.y.pair){const barEl=els.find(e=>e.ln==='interval'&&!e.bin&&!(e.y&&e.y.pair));const bw=band*(barEl?elW(barEl,0.9):0.9);const cap=Math.min(bw*0.25,38)/2;
+          el.x.vals.forEach((c,i)=>{const a=el.y.pair[0].vals[i],b=el.y.pair[1].vals[i];if(typeof a!=='number'||typeof b!=='number')return;const x=sx(c);
+          g+=`<path d="M${x.toFixed(1)} ${sy(a).toFixed(1)}V${sy(b).toFixed(1)}M${(x-cap).toFixed(1)} ${sy(a).toFixed(1)}H${(x+cap).toFixed(1)}M${(x-cap).toFixed(1)} ${sy(b).toFixed(1)}H${(x+cap).toFixed(1)}" stroke="#000" stroke-width="1.3" fill="none"/>`;});}
+      else if(el.ln==='interval'){const bw=band*elW(el,0.9);el.x.vals.forEach((c,i)=>{const v=el.y.vals[i];if(typeof v!=='number')return;const x=sx(c);const ya=sy(v),yb=sy(0);
+          g+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Math.min(ya,yb).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(yb-ya).toFixed(1)}" fill="${own.fill}" stroke="${own.stroke}" stroke-width="0.8"/>`;});}
+      else{const groups=[];el.x.vals.forEach((c,i)=>{const k=el.by?el.by.vals[i]:'_';let gp=groups.find(x=>x.k===k);if(!gp){gp={k,pts:[]};groups.push(gp);}const v=el.y.vals[i];if(typeof v==='number'&&c!==null)gp.pts.push([c,v]);});
+        const cs=cycleOf(el.cyc);
+        groups.forEach((gp,gi)=>{let fill=own.fill,stroke=own.stroke;
+          if(el.by){const st=cs.length?cs[gi%cs.length]:null;const f=st&&st.getAttribute('color'),f2=st&&st.getAttribute('color2');fill=f||groupColors[gi%groupColors.length];stroke=f2||fill;}
+          else if(el.ln==='line'){stroke=own.fill;}
           const pts=xCat?gp.pts.slice().sort((a,b)=>cats.indexOf(a[0])-cats.indexOf(b[0])):gp.pts;
-          if(el.ln==='line'){g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${gc}" stroke-width="2.5"/>`;}
-          else{const r=xCat?4:3.4;pts.forEach(p=>{g+=`<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="${r}" fill="${mk.fill==='transparent'?'#fff':mk.fill}" stroke="${mk.stroke==='transparent'?mk.fill:mk.stroke}" stroke-width="${el.by?1.6:0.7}"/>`;});}});}}
-    // axis lines (drawn last so bars sit on them)
-    g+=`<line x1="${left}" x2="${left}" y1="${top}" y2="${top+ph}" stroke="#000"/><line x1="${left}" x2="${left+pw}" y1="${sy(zero?0:Y0).toFixed(1)}" y2="${sy(zero?0:Y0).toFixed(1)}" stroke="#000"/>`;
-    // labels
-    let t='';if(title)t+=`<text x="${W/2}" y="24" text-anchor="middle" font-size="14" font-weight="bold">${X(title)}</text>`;
-    t+=`<text x="${left+pw/2}" y="${top+ph+42}" text-anchor="middle" font-size="12.5" font-weight="bold">${X(xTitle)}</text>`;
-    t+=`<text transform="translate(18 ${top+ph/2}) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="bold">${X(yTitle)}</text>`;
-    if(foot)t+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="11">${X(foot)}</text>`;
+          if(el.ln==='line'){const lc=fill==='transparent'?stroke:fill;g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${lc}" stroke-width="${el.by?1.2:2.4}"/>`;
+            if(el.by&&!legend.some(l=>l.k===gp.k))legend.push({k:gp.k,label:catLabel(el.by,gp.k),col:lc});}
+          else{const r=xCat?3.6:3.6;pts.forEach(p=>{g+=`<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="${r}" fill="${fill==='transparent'?'none':fill}" stroke="${stroke==='transparent'?fill:stroke}" stroke-width="${el.by?1:0.8}"/>`;});}});}}
+    const baseY=sy(zero||guide?Math.max(ys.lo,Math.min(0,ys.hi)):ys.lo);
+    g+=`<line x1="${left}" x2="${left}" y1="${top}" y2="${top+ph}" stroke="#3C3C3C" stroke-width="0.8"/><line x1="${left}" x2="${left+pw}" y1="${top+ph}" y2="${top+ph}" stroke="#3C3C3C" stroke-width="0.8"/>`;
+    if(guide&&ys.lo<0.0000001&&ys.hi>0)g+=`<line x1="${left}" x2="${left+pw}" y1="${baseY.toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="#000" stroke-width="2.2"/>`;
+    let t='';if(title)t+=`<text x="${left+pw/2}" y="26" text-anchor="middle" font-size="14.5" font-weight="bold">${X(title)}</text>`;
+    t+=`<text x="${left+pw/2}" y="${top+ph+(xCat?50:44)}" text-anchor="middle" font-size="14" font-weight="bold">${X(xTitle)}</text>`;
+    t+=`<text transform="translate(22 ${top+ph/2}) rotate(-90)" text-anchor="middle" font-size="14" font-weight="bold">${X(yTitle)}</text>`;
+    if(foot)t+=`<text x="${left+pw/2}" y="${H-14}" text-anchor="middle" font-size="12">${X(foot)}</text>`;
     if(stats&&hs){const parts=[];let pending='';
       for(const c of Array.from(stats.children)){if(c.localName==='text')pending=c.textContent.trim();else if(c.localName==='description'){const nm=c.getAttribute('name');const f=kid(c,'format');
           const mn=f?+(f.getAttribute('minimumFractionDigits')||0):0,mx=f?+(f.getAttribute('maximumFractionDigits')||(nm==='count'?0:2)):(nm==='count'?0:2),mi=f&&f.getAttribute('minimumIntegerDigits')==='0'?0:1;
           const v=nm==='mean'?hs.mean:nm==='stdev'?hs.sd:nm==='count'?hs.n:null;if(v!==null&&pending)parts.push(pending+' '+fmtNum(v,mn,Math.max(mn,mx),mi));pending='';}}
-      parts.forEach((p,i)=>{t+=`<text x="${W-side+14}" y="${top+16+i*20}" font-size="11.5">${X(p)}</text>`;});}
-    if(legend.length){t+=`<text x="${W-side+14}" y="${top+16}" font-size="12" font-weight="bold">${X(legendTitle)}</text>`;
-      legend.forEach((l,i)=>{const y=top+38+i*20;t+=`<line x1="${W-side+14}" x2="${W-side+36}" y1="${y-4}" y2="${y-4}" stroke="${l.col}" stroke-width="2.5"/><circle cx="${W-side+25}" cy="${y-4}" r="3.5" fill="#fff" stroke="${l.col}" stroke-width="1.6"/><text x="${W-side+42}" y="${y}" font-size="11.5">${X(l.label)}</text>`;});}
+      parts.forEach((p,i)=>{t+=`<text x="${W-side+8}" y="${top+10+i*14}" font-size="10.5">${X(p)}</text>`;});}
+    if(legend.length){t+=`<text x="${W-side+10}" y="${top+16}" font-size="14" font-weight="bold">${X(legendTitle)}</text>`;
+      legend.forEach((l,i)=>{const y=top+36+i*18;t+=`<line x1="${W-side+10}" x2="${W-side+34}" y1="${y-4}" y2="${y-4}" stroke="${l.col}" stroke-width="1.2"/><text x="${W-side+38}" y="${y}" font-size="12">${X(l.label)}</text>`;});}
     const desc=title||root.getAttribute('description')||'Chart';
     return {svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif" fill="#000"><title>${X(desc)}</title><rect width="${W}" height="${H}" fill="#fff"/>${g}${t}</svg>`,desc};
   }
