@@ -350,6 +350,7 @@ html.zzz body>*:not(#zzz){display:none!important}
 #zzz h1{margin:0;font-weight:800;font-size:clamp(2.5rem,9.5vw,6.4rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;outline:none}
 #zzz h1 span{display:inline-block;animation:zzbob 2.6s ease-in-out infinite;text-shadow:0 5px 0 rgba(0,0,0,.30),0 0 22px rgba(255,255,255,.12)}
 #zzz h1 .sp{width:.28em}
+#zzz .w{display:inline-block;white-space:nowrap;animation:none!important;text-shadow:none}
 #zzz .zz-lede{margin:6px 0 0;font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:600;color:#F1ECFF;max-width:34ch;line-height:1.4}
 #zzz .zz-sub{margin:0;font-size:clamp(.98rem,2.2vw,1.1rem);color:#D9D0FF;max-width:44ch;line-height:1.5}
 #zzz .zz-pill{margin:6px 0 0;display:inline-block;background:#FFC94D;color:#2B215A;font-weight:700;border-radius:999px;padding:9px 18px;font-size:1rem;box-shadow:0 4px 0 rgba(0,0,0,.22)}
@@ -378,9 +379,10 @@ html.zzz body>*:not(#zzz){display:none!important}
     return {on:!!st.testing||!!win, msg:(st.message||'').toString().slice(0,200), until:win?win.end:null} }
   function isPreview(){ return location.hash==='#testing-preview' }
   if(isPreview()||judge(read()).on) root.classList.add('zzz');
-  function letters(text, cls){ var out='', c=0; for(var k=0;k<text.length;k++){ var ch=text[k];
-      if(ch===' '){ out+='<span class="sp"> </span>'; continue }
-      out+='<span style="color:'+COLORS[c%COLORS.length]+';animation-delay:'+(c*0.09).toFixed(2)+'s">'+ch.replace('&','&amp;').replace('<','&lt;')+'</span>'; c++ }
+  function letters(text, cls){ var out='', w='', c=0; for(var k=0;k<text.length;k++){ var ch=text[k];
+      if(ch===' '){ if(w){ out+='<span class="w">'+w+'</span>'; w='' } out+='<span class="sp"> </span>'; continue }
+      w+='<span style="color:'+COLORS[c%COLORS.length]+';animation-delay:'+(c*0.09).toFixed(2)+'s">'+ch.replace('&','&amp;').replace('<','&lt;')+'</span>'; c++ }
+    if(w) out+='<span class="w">'+w+'</span>';   // each word stays whole, so a line can only break between words
     return out }
   function build(info){
     var o=document.getElementById('zzz');
