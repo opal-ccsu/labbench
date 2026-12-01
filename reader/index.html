@@ -58,6 +58,11 @@ table.spv td{text-align:right}
 .spv-log{font-family:Consolas,Menlo,monospace;font-size:11.5px;white-space:pre-wrap;margin:4px 0 10px;color:#5A6178}
 .spv-chart{font-size:12px;border:1px dashed #CBD3E3;border-radius:8px;padding:10px;margin:0 0 14px;color:#5A6178}
 img.shot{max-width:100%;border:1px solid var(--rule);margin:0 0 14px}
+.spv-viz{margin:0 0 16px}
+.spv-viz img{display:block;width:100%;max-width:640px;height:auto;border:1px solid var(--rule);background:#fff}
+.spv-viz figcaption{font-size:.78rem;color:var(--mute);margin-top:4px}
+.linkbtn{border:0;background:none;color:var(--mid);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0 .2rem}
+@media print{.spv-viz{break-inside:avoid}}
 .grid{overflow:auto;max-height:70vh;border:1px solid #AEB4C2}
 table.dv{border-collapse:collapse;font-size:12px}
 table.dv th,table.dv td{border:1px solid #d3d8e0;padding:2px 8px;white-space:nowrap}
@@ -189,7 +194,7 @@ html.zzz body>*:not(#zzz){display:none!important}
  <div id="tabs" class="tabs" role="tablist" aria-label="Open files"></div>
  <div id="view"></div>
  <footer>
-  <p>Some things only SPSS can show: charts are not drawn here, and tables saved in the old SPSS table format (from very old versions of SPSS) cannot be read. If a table is missing, open the file in SPSS when you can.</p>
+  <p>Charts are redrawn from the numbers saved in the file: histograms, bar charts, means plots with or without error bars, line plots and scatterplots. Other kinds of chart (pie charts, boxplots, clustered bars) and tables saved in the old SPSS table format (from very old versions of SPSS) cannot be shown here. If something is missing, open the file in SPSS when you can.</p>
   <p>Built for Psy 210 at CCSU by OPAL. The file formats are read with code based on the published description of SPSS files by the GNU PSPP project.</p>
  </footer>
 </main>
@@ -519,9 +524,12 @@ async function readSpv(buf){
             if(dp&&!legacy)S.html+=await table(dp.textContent.trim(),label,hidden,c.getAttribute('commandName'),c.getAttribute('subType'));
             else if(!hidden){S.unread++;S.html+='<p class="note">Table “'+esc(label)+'” was saved in the older SPSS table format, which this page cannot read. Open the file in SPSS when you can.</p>';}}
           else if(c.localName==='graph'||c.localName==='object'||c.localName==='image'||c.localName==='model'||c.localName==='tree'){if(hidden)continue;S.charts++;
+            if(c.localName==='graph'){const dp=(c.getElementsByTagNameNS('*','dataPath')[0]||{}).textContent,xp=(c.getElementsByTagNameNS('*','path')[0]||{}).textContent;
+              let drawn=null;try{const dz=dp&&zip.file(dp.trim()),xz=xp&&zip.file(xp.trim());if(dz&&xz)drawn=VIZ.render(await xz.async('string'),await dz.async('arraybuffer'));}catch(e){drawn=null;}
+              if(drawn){S.drawn=(S.drawn||0)+1;S.html+='<figure class="spv-viz"><img alt="'+esc(drawn.desc)+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(drawn.svg)+'"><figcaption class="noprint">Redrawn from the numbers saved in the file, so it can look a little different from SPSS. <button type="button" class="linkbtn" data-act="copychart">Copy chart</button> <button type="button" class="linkbtn" data-act="savechart" data-name="'+esc((label||'chart').replace(/[^\w -]+/g,'').trim()||'chart')+'">Save as picture</button></figcaption></figure>';continue;}}
             const uri=c.getAttribute('uri')||((c.getElementsByTagNameNS('*','dataPath')[0]||{}).textContent||'').trim();const zf=uri&&/\.(png|jpe?g|gif)$/i.test(uri)?zip.file(uri):null;
             if(zf){const blob=new Blob([await zf.async('arraybuffer')],{type:'image/'+(/png$/i.test(uri)?'png':/gif$/i.test(uri)?'gif':'jpeg')});S.html+='<img class="shot" alt="'+esc(label)+'" src="'+URL.createObjectURL(blob)+'">';}
-            else S.html+='<p class="spv-chart">Chart: '+esc(label||'(untitled)')+'. Charts are not drawn here. Charts can only be seen in SPSS itself.</p>';}
+            else S.html+='<p class="spv-chart">Chart: '+esc(label||'(untitled)')+'. This kind of chart cannot be drawn here. Open the file in SPSS to see it.</p>';}
         }
       }
     }
@@ -532,7 +540,162 @@ async function readSpv(buf){
   return S;
 }
 
+// ---- SPSS chart redrawer: reads a chart's stored numbers (_chartData.bin) and its recipe (_chart.xml) and draws it as a picture.
+// Handles the chart kinds Psy 210 makes: histogram (with or without a normal curve), simple bar chart, means plot with
+// error bars, profile/means line plot (with groups), scatterplot. Anything else returns null and the page says to open SPSS.
+const VIZ=(function(){
+  function legacy(buf){
+    const dv=new DataView(buf),u8=new Uint8Array(buf),ver=u8[1],ns=dv.getInt16(2,true);let p=8;const srcs=[];
+    const cstr=(a,n)=>{let e=a;while(e<a+n&&u8[e])e++;return new TextDecoder('latin1').decode(u8.subarray(a,e));};
+    for(let i=0;i<ns;i++){const nv=dv.getInt32(p,true),nvar=dv.getInt32(p+4,true),off=dv.getInt32(p+8,true);p+=12;
+      let name;if(ver===0xaf){name=cstr(p,28);p+=28;}else{name=cstr(p,64);p+=68;}srcs.push({name,nv,nvar,off,vars:{}});}
+    let end=p;
+    for(const s of srcs){let q=s.off;for(let v=0;v<s.nvar;v++){const vn=cstr(q,288);q+=288;const a=[];
+        for(let k=0;k<s.nv;k++){const x=dv.getFloat64(q,true);q+=8;a.push(x<-1e300||isNaN(x)?null:x);}s.vars[vn]=a;}end=Math.max(end,q);}
+    try{if(end+4<=u8.length){p=end;const i32=()=>{const x=dv.getInt32(p,true);p+=4;return x};const str=()=>{const n=i32();const r=new TextDecoder().decode(u8.subarray(p,p+n));p+=n;return r};
+      const maps=[];const nm=i32();for(let i=0;i<nm;i++){const sn=str();const nvar=i32();for(let j=0;j<nvar;j++){const vn=str();const nd=i32();for(let k=0;k<nd;k++){maps.push([sn,vn,i32(),i32()]);}}}
+      const labels=[];const nl=i32();for(let i=0;i<nl;i++){i32();labels.push(str());}
+      for(const [sn,vn,vi,li] of maps){const s=srcs.find(x=>x.name===sn);if(s&&s.vars[vn])s.vars[vn][vi]=labels[li];}}}catch(e){}
+    const out={};srcs.forEach(s=>out[s.name]=s.vars);return out;
+  }
+  const kids=(el,name)=>Array.from(el.children).filter(c=>c.localName===name);
+  const kid=(el,name)=>kids(el,name)[0];
+  function fmtNum(v,minF,maxF,minInt){let s=v.toFixed(maxF);if(s.indexOf('.')>=0){while(s.endsWith('0')&&s.split('.')[1].length>minF)s=s.slice(0,-1);if(s.endsWith('.'))s=s.slice(0,-1);}
+    if(minInt===0)s=s.replace(/^(-?)0\./,'$1.');return s;}
+  function nearNice(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<1.5?1:f<2.25?2:f<3.5?2.5:f<7.5?5:10)*p;}
+  function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const f=raw/p;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;}
+  function ticks(lo,hi,n){if(hi===lo){hi=lo+1;lo=lo-1;}const st=niceStep((hi-lo)/n);const a=Math.floor(lo/st+1e-9)*st,b=Math.ceil(hi/st-1e-9)*st;const t=[];for(let x=a;x<=b+st/2;x+=st)t.push(+x.toFixed(10));return {t,st};}
+  function tickFmt(st){const d=Math.max(0,-Math.floor(Math.log10(st)+1e-9)+(niceStep(st)/Math.pow(10,Math.floor(Math.log10(st)))===2.5?1:0));return v=>{const s=v.toFixed(d);return s==='-0'?'0':s;};}
+  const X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(xmlText,dataBuf){
+    const doc=new DOMParser().parseFromString(xmlText,'application/xml');const root=doc.documentElement;
+    if(!root||root.localName!=='visualization')return null;
+    const data=legacy(dataBuf);const V={};
+    for(const sv of kids(root,'sourceVariable')){const src=data[sv.getAttribute('source')]||{};const vals=src[sv.getAttribute('sourceName')];if(!vals)continue;
+      const rel={};const f=kid(sv,'format');if(f)for(const r of f.getElementsByTagNameNS('*','relabel'))rel[r.getAttribute('from')]=r.getAttribute('to');
+      V[sv.getAttribute('id')]={vals,label:sv.getAttribute('label')||sv.getAttribute('shortLabel')||'',cat:sv.getAttribute('categorical')==='true',weight:sv.getAttribute('weight')==='true',rel};}
+    for(const ev of kids(root,'expressionVariable')){const m=(ev.getAttribute('expression')||'').match(/^\s*(\w+)\s*\+\s*(\w+)\s*$/);if(m&&V[m[1]]&&V[m[2]])V[ev.getAttribute('id')]={pair:[V[m[1]],V[m[2]]],label:''};}
+    const graph=kid(root,'graph');if(!graph)return null;
+    const coords=kid(graph,'coordinates');if(!coords)return null;
+    if(Array.from(coords.children).some(c=>c.localName!=='dimension'))return null;   // polar (pie) and other layouts
+    const dims=kids(coords,'dimension');if(dims.length!==2)return null;
+    if(kids(graph,'faceting').length)return null;
+    const axisText=d=>{const t=d.getElementsByTagNameNS('*','text')[0];return t?t.textContent.trim():''};
+    const xTitle=axisText(dims[0]),yTitle=axisText(dims[1]);
+    const els=[];
+    for(const e of Array.from(graph.children)){const ln=e.localName;
+      if(['coordinates','facetLayout','location','lineGuide','labelFrame'].includes(ln))continue;
+      if(!['interval','line','point'].includes(ln))return null;
+      const xv=kid(e,'x'),yv=kid(e,'y'),sb=kid(e,'styleBy');
+      const el={ln,cyc:sb&&sb.getAttribute('styleCycle'),name:e.getAttribute('name')||'',x:xv&&V[xv.getAttribute('variable')],y:yv&&V[yv.getAttribute('variable')],by:sb&&V[sb.getAttribute('variable')],
+        bin:!!kid(e,'binStatistic'),dist:kid(e,'distributionStatistic'),sum:kid(e,'summaryStatistic'),style:e.getAttribute('style')};
+      if(xv&&!el.x||yv&&!el.y||sb&&!el.by)return null;
+      if(el.dist&&el.dist.getAttribute('distribution')!=='normal')return null;
+      if(el.ln==='interval'&&el.by)return null;           // clustered or stacked bars: not handled
+      if(el.pos=e.getAttribute('positionModifier'),el.pos&&el.pos!=='none')return null;
+      els.push(el);}
+    if(!els.length)return null;
+    const styleOf=id=>{const s=id&&Array.from(root.getElementsByTagNameNS('*','style')).find(x=>x.getAttribute('id')===id);return s};
+    const fillStroke=(st,fb)=>{const c=st&&st.getAttribute('color'),c2=st&&st.getAttribute('color2');return {fill:c||fb,stroke:c2||'#000'};};
+    const cycleOf=id=>{const sc=id&&Array.from(root.getElementsByTagNameNS('*','styleCycle')).find(x=>x.getAttribute('id')===id);const cy=sc&&kid(sc,'cycle');return cy?kids(cy,'style'):[];};
+    const colorOf=el=>{const s=styleOf(el.style);const c=s&&s.getAttribute('color');return c&&c!=='transparent'?c:'#ED4B4B';};
+    const cyc=[];const rep=Array.from(root.getElementsByTagNameNS('*','styleCycle')).find(s=>s.getAttribute('id')==='styleCycleRepository')||Array.from(root.getElementsByTagNameNS('*','styleCycle'))[0];
+    if(rep){const c=kid(rep,'cycle');if(c)kids(c,'style').forEach(s=>{const v=s.getAttribute('color')||s.getAttribute('color2');if(v&&v!=='transparent')cyc.push(v);});}
+    const groupColors=cyc.length>2?cyc.slice(1):['#ED4B4B','#5596E6','#298626','#0072C3','#A970FF','#FA75A6'];
+    const catLabel=(v,x)=>{if(x===null||x===undefined)return '';const k=typeof x==='number'?String(+x.toFixed(10)):String(x);return v.rel[k]!==undefined?v.rel[k]:k;};
+    // frames: title, subtitle, footnote, histogram statistics
+    let title='',foot='',stats=null,legendTitle='';
+    for(const lf of kids(root,'labelFrame')){const st=lf.getAttribute('style')||'';const lab=kid(lf,'label');if(!lab)continue;
+      const dg=kid(lab,'descriptionGroup');
+      if(dg){stats=dg;continue;}
+      const txt=Array.from(lab.getElementsByTagNameNS('*','text')).map(t=>t.textContent).join('').trim();
+      if(/footnote/i.test(st))foot=txt;else if(/title/i.test(st)&&!/sub/i.test(st))title=txt;else if(txt)foot=foot?foot+' · '+txt:txt;}
+    const lg=root.getElementsByTagNameNS('*','legend')[0];if(lg){const t=lg.getElementsByTagNameNS('*','text')[0];legendTitle=t?t.textContent.trim():'';}
+    // categorical x?
+    const xVar=els[0].x;if(!xVar)return null;const xCat=!!xVar.cat;
+    let cats=[];if(xCat){for(const el of els){if(!el.x)continue;el.x.vals.forEach(v=>{if(v!==null&&!cats.includes(v))cats.push(v);});}}
+    // histogram
+    const hist=els.find(e=>e.ln==='interval'&&e.bin);let bins=null,hs=null;
+    if(hist){if(xCat)return null;const w=Object.values(V).find(v=>v.weight&&v.vals.length===hist.x.vals.length);const xs=[],ws=[];
+      hist.x.vals.forEach((v,i)=>{if(typeof v==='number'){xs.push(v);ws.push(w?(w.vals[i]||0):1);}});if(!xs.length)return null;
+      const n=ws.reduce((a,b)=>a+b,0),mean=xs.reduce((a,x,i)=>a+x*ws[i],0)/n,sd=Math.sqrt(xs.reduce((a,x,i)=>a+ws[i]*(x-mean)*(x-mean),0)/(n-1));
+      const lo=Math.min(...xs),hi=Math.max(...xs);const k=Math.ceil(Math.log2(n))+1;const width=hi>lo?nearNice((hi-lo)/k):1;
+      const start=Math.floor(lo/width+1e-9)*width;const nb=Math.max(1,Math.floor((hi-start)/width+1e-9)+1);
+      const cnt=new Array(nb).fill(0);xs.forEach((x,i)=>{let b=Math.floor((x-start)/width+1e-9);if(b>=nb)b=nb-1;cnt[b]+=ws[i];});
+      bins={start,width,cnt};hs={n,mean,sd};}
+    // y values
+    const yAll=[];let zero=false;
+    for(const el of els){
+      if(el.ln==='interval'&&el.bin){bins.cnt.forEach(c=>yAll.push(c));zero=true;}
+      else if(el.dist){if(!hs)return null;const peak=hs.n*bins.width/(hs.sd*Math.sqrt(2*Math.PI));yAll.push(peak);}
+      else if(el.y&&el.y.pair){el.y.pair.forEach(p=>p.vals.forEach(v=>{if(typeof v==='number')yAll.push(v)}));}
+      else if(el.y){el.y.vals.forEach(v=>{if(typeof v==='number')yAll.push(v)});if(el.ln==='interval')zero=true;}
+      else return null;}
+    if(!yAll.length)return null;
+    let ylo=Math.min(...yAll),yhi=Math.max(...yAll);if(zero){ylo=Math.min(0,ylo);yhi=Math.max(0,yhi);}
+    if(!zero){const pad=(yhi-ylo||1)*0.05;ylo-=pad;yhi+=pad;}else yhi+=(yhi-ylo)*0.05;
+    const yt=ticks(ylo,yhi,5);const yfmt=tickFmt(yt.st);const Y0=zero?Math.min(0,yt.t[0]):yt.t[0],Y1=yt.t[yt.t.length-1];
+    // x scale
+    let xlo,xhi,xt=null,xfmt;
+    if(!xCat){let xs=[];if(bins){xs=[bins.start,bins.start+bins.width*bins.cnt.length];}else els.forEach(el=>el.x.vals.forEach(v=>{if(typeof v==='number')xs.push(v)}));
+      xlo=Math.min(...xs);xhi=Math.max(...xs);if(!bins){const pad=(xhi-xlo||1)*0.05;xlo-=pad;xhi+=pad;}xt=ticks(xlo,xhi,5);xfmt=tickFmt(xt.st);
+      if(!bins){xlo=xt.t[0];xhi=xt.t[xt.t.length-1];}}
+    // layout
+    const W=640,side=(stats||(legendTitle||els.some(e=>e.by)))?150:20;const top=title?44:18,bottom=foot?72:56,left=72,right=side;const H=420;
+    const pw=W-left-right,ph=H-top-bottom;
+    const sy=v=>top+ph-(v-Y0)/(Y1-Y0)*ph;
+    const band=xCat?pw/Math.max(1,cats.length):0;
+    const sx=v=>xCat?left+band*(cats.indexOf(v)+0.5):left+(v-xlo)/(xhi-xlo)*pw;
+    let g='';
+    // grid + axes
+    yt.t.forEach(v=>{if(v<Y0-1e-9||v>Y1+1e-9)return;const y=sy(v).toFixed(1);g+=`<line x1="${left}" x2="${left+pw}" y1="${y}" y2="${y}" stroke="#E2E2E2" stroke-width="1"/><text x="${left-6}" y="${y}" dy="4" text-anchor="end" font-size="11">${X(yfmt(v))}</text>`;});
+    if(xCat)cats.forEach(c=>{g+=`<text x="${sx(c).toFixed(1)}" y="${top+ph+17}" text-anchor="middle" font-size="11">${X(catLabel(xVar,c))}</text>`;});
+    else xt.t.forEach(v=>{if(v<xlo-1e-9||v>xhi+1e-9)return;const x=sx(v).toFixed(1);g+=`<line x1="${x}" x2="${x}" y1="${top+ph}" y2="${top+ph+4}" stroke="#000"/><text x="${x}" y="${top+ph+17}" text-anchor="middle" font-size="11">${X(xfmt(v))}</text>`;});
+    // elements
+    let legend=[];
+    for(const el of els){const col=colorOf(el);
+      if(el.ln==='interval'&&el.bin){bins.cnt.forEach((c,i)=>{if(!c)return;const x0=sx(bins.start+i*bins.width),x1=sx(bins.start+(i+1)*bins.width);g+=`<rect x="${x0.toFixed(1)}" y="${sy(c).toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="${(sy(Y0>0?Y0:0)-sy(c)).toFixed(1)}" fill="${col}" stroke="#000" stroke-width="0.6"/>`;});}
+      else if(el.dist){let d='';for(let i=0;i<=120;i++){const x=xlo+(xhi-xlo)*i/120;const yv=hs.n*bins.width*Math.exp(-0.5*Math.pow((x-hs.mean)/hs.sd,2))/(hs.sd*Math.sqrt(2*Math.PI));d+=(i?'L':'M')+sx(x).toFixed(1)+' '+sy(yv).toFixed(1);}g+=`<path d="${d}" fill="none" stroke="#000" stroke-width="2"/>`;}
+      else if(el.y&&el.y.pair){el.x.vals.forEach((c,i)=>{const a=el.y.pair[0].vals[i],b=el.y.pair[1].vals[i];if(typeof a!=='number'||typeof b!=='number')return;const x=sx(c),cap=Math.min(14,band*0.12);
+          g+=`<path d="M${x.toFixed(1)} ${sy(a).toFixed(1)}V${sy(b).toFixed(1)}M${(x-cap).toFixed(1)} ${sy(a).toFixed(1)}H${(x+cap).toFixed(1)}M${(x-cap).toFixed(1)} ${sy(b).toFixed(1)}H${(x+cap).toFixed(1)}" stroke="#000" stroke-width="1.4" fill="none"/>`;});}
+      else if(el.ln==='interval'){el.x.vals.forEach((c,i)=>{const v=el.y.vals[i];if(typeof v!=='number')return;const x=sx(c),bw=band*0.6;const ya=sy(v),yb=sy(0);g+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Math.min(ya,yb).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(yb-ya).toFixed(1)}" fill="${col}" stroke="#000" stroke-width="0.6"/>`;});}
+      else{ // line or point, optionally split into groups
+        const groups=[];const key=i=>el.by?el.by.vals[i]:'_';
+        el.x.vals.forEach((c,i)=>{const k=key(i);let gp=groups.find(x=>x.k===k);if(!gp){gp={k,pts:[]};groups.push(gp);}const v=el.y.vals[i];if(typeof v==='number'&&c!==null)gp.pts.push([c,v]);});
+        const own=fillStroke(styleOf(el.style),col),cs=cycleOf(el.cyc);
+        groups.forEach((gp,gi)=>{const gc=el.by?groupColors[gi%groupColors.length]:(el.ln==='line'?'#000':col);
+          let mk=own;if(el.by){const st=cs.length>1?cs[(gi+1)%cs.length]:null;const f=st&&st.getAttribute('color'),f2=st&&st.getAttribute('color2');mk={fill:f||gc,stroke:f2&&f2!=='transparent'?f2:(f&&f!=='transparent'?f:gc)};}
+          if(el.by&&!legend.some(l=>l.k===gp.k))legend.push({k:gp.k,label:catLabel(el.by,gp.k),col:gc});
+          const pts=xCat?gp.pts.slice().sort((a,b)=>cats.indexOf(a[0])-cats.indexOf(b[0])):gp.pts;
+          if(el.ln==='line'){g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${gc}" stroke-width="2.5"/>`;}
+          else{const r=xCat?4:3.4;pts.forEach(p=>{g+=`<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="${r}" fill="${mk.fill==='transparent'?'#fff':mk.fill}" stroke="${mk.stroke==='transparent'?mk.fill:mk.stroke}" stroke-width="${el.by?1.6:0.7}"/>`;});}});}}
+    // axis lines (drawn last so bars sit on them)
+    g+=`<line x1="${left}" x2="${left}" y1="${top}" y2="${top+ph}" stroke="#000"/><line x1="${left}" x2="${left+pw}" y1="${sy(zero?0:Y0).toFixed(1)}" y2="${sy(zero?0:Y0).toFixed(1)}" stroke="#000"/>`;
+    // labels
+    let t='';if(title)t+=`<text x="${W/2}" y="24" text-anchor="middle" font-size="14" font-weight="bold">${X(title)}</text>`;
+    t+=`<text x="${left+pw/2}" y="${top+ph+42}" text-anchor="middle" font-size="12.5" font-weight="bold">${X(xTitle)}</text>`;
+    t+=`<text transform="translate(18 ${top+ph/2}) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="bold">${X(yTitle)}</text>`;
+    if(foot)t+=`<text x="${W/2}" y="${H-12}" text-anchor="middle" font-size="11">${X(foot)}</text>`;
+    if(stats&&hs){const parts=[];let pending='';
+      for(const c of Array.from(stats.children)){if(c.localName==='text')pending=c.textContent.trim();else if(c.localName==='description'){const nm=c.getAttribute('name');const f=kid(c,'format');
+          const mn=f?+(f.getAttribute('minimumFractionDigits')||0):0,mx=f?+(f.getAttribute('maximumFractionDigits')||(nm==='count'?0:2)):(nm==='count'?0:2),mi=f&&f.getAttribute('minimumIntegerDigits')==='0'?0:1;
+          const v=nm==='mean'?hs.mean:nm==='stdev'?hs.sd:nm==='count'?hs.n:null;if(v!==null&&pending)parts.push(pending+' '+fmtNum(v,mn,Math.max(mn,mx),mi));pending='';}}
+      parts.forEach((p,i)=>{t+=`<text x="${W-side+14}" y="${top+16+i*20}" font-size="11.5">${X(p)}</text>`;});}
+    if(legend.length){t+=`<text x="${W-side+14}" y="${top+16}" font-size="12" font-weight="bold">${X(legendTitle)}</text>`;
+      legend.forEach((l,i)=>{const y=top+38+i*20;t+=`<line x1="${W-side+14}" x2="${W-side+36}" y1="${y-4}" y2="${y-4}" stroke="${l.col}" stroke-width="2.5"/><circle cx="${W-side+25}" cy="${y-4}" r="3.5" fill="#fff" stroke="${l.col}" stroke-width="1.6"/><text x="${W-side+42}" y="${y}" font-size="11.5">${X(l.label)}</text>`;});}
+    const desc=title||root.getAttribute('description')||'Chart';
+    return {svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif" fill="#000"><title>${X(desc)}</title><rect width="${W}" height="${H}" fill="#fff"/>${g}${t}</svg>`,desc};
+  }
+  return {render,legacy};
+})();
+
 /* ---- the page ---- */
+function chartOut(btn){const img=btn.closest('figure').querySelector('img');const c=document.createElement('canvas');c.width=1280;c.height=Math.round(1280*img.naturalHeight/img.naturalWidth);
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+  c.toBlob(async b=>{const old=btn.textContent;
+    if(btn.dataset.act==='copychart'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);btn.textContent='Copied';}catch(e){btn.textContent='Copy not allowed here; use Save as picture';}}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(btn.dataset.name||'chart')+'.png';document.body.appendChild(a);a.click();a.remove();btn.textContent='Saved';}
+    setTimeout(()=>btn.textContent=old,2500);},'image/png');}
 const $=s=>document.querySelector(s);
 const files=[];let cur=-1;
 const MAXROWS=1000;
@@ -605,6 +768,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('.tab');if(t){cur=+t.dataset.i;render();return;}
   const vw=e.target.closest('[data-view]');if(vw){files[cur].view=vw.dataset.view;render();return;}
   const a=e.target.closest('[data-act]');if(a&&a.dataset.act==='print')window.print();
+  if(a&&(a.dataset.act==='copychart'||a.dataset.act==='savechart'))chartOut(a);
 });
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.act==='labels'){files[cur].labels=e.target.checked;render();}});
 $('#pick').onclick=()=>$('#file').click();
