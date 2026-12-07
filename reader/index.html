@@ -194,7 +194,7 @@ html.zzz body>*:not(#zzz){display:none!important}
  <div id="tabs" class="tabs" role="tablist" aria-label="Open files"></div>
  <div id="view"></div>
  <footer>
-  <p>Charts are redrawn from the numbers saved in the file: histograms, bar charts, means plots with or without error bars, line plots and scatterplots. Other kinds of chart (pie charts, boxplots, clustered bars) and tables saved in the old SPSS table format (from very old versions of SPSS) cannot be shown here. If something is missing, open the file in SPSS when you can.</p>
+  <p>Charts are redrawn from the numbers saved in the file: histograms, bar charts, means plots with or without error bars, line plots, scatterplots and boxplots. Other kinds of chart (pie charts, clustered bars) and tables saved in the old SPSS table format (from very old versions of SPSS) cannot be shown here. If something is missing, open the file in SPSS when you can.</p>
   <p>Built for Psy 210 at CCSU by OPAL. The file formats are read with code based on the published description of SPSS files by the GNU PSPP project.</p>
  </footer>
 </main>
@@ -575,6 +575,48 @@ const VIZ=(function(){
   function ticks(lo,hi,n){if(hi===lo){hi=lo+1;lo=lo-1;}const st=niceStep((hi-lo)/n);const a=Math.floor(lo/st+1e-9)*st,b=Math.ceil(hi/st-1e-9)*st;const t=[];for(let x=a;x<=b+st/2;x+=st)t.push(+x.toFixed(10));return {t,st};}
   function tickFmt(st){const d=Math.max(0,-Math.floor(Math.log10(st)+1e-9)+(niceStep(st)/Math.pow(10,Math.floor(Math.log10(st)))===2.5?1:0));return v=>{const s=v.toFixed(d);return s==='-0'?'0':s;};}
   const X=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // boxplot (EXAMINE /PLOT=BOXPLOT, or a chart builder boxplot): the file keeps every score, so the boxes are
+  // recomputed the SPSS way: Tukey's hinges, whiskers to the last score within 1.5 box-lengths, o for outliers
+  // (1.5 to 3 box-lengths out) and * for extremes (beyond 3), each labeled with its case number.
+  function tukey(a){const v=a.slice().sort((x,y)=>x-y),n=v.length;const at=d=>{const i=Math.floor(d)-1;return d%1?(v[i]+v[i+1])/2:v[i];};
+    const med=at((n+1)/2),dh=(Math.floor((n+1)/2)+1)/2;return {n,med,q1:at(dh),q3:at(n+1-dh),v};}
+  function boxplot(root,sch,dims,V,xTitle,yTitle){
+    const xv=kid(sch,'x'),yv=kid(sch,'y'),lb=kid(sch,'labeling');const x=xv&&V[xv.getAttribute('variable')],y=yv&&V[yv.getAttribute('variable')],lab=lb&&V[lb.getAttribute('variable')];
+    if(!y||xv&&!x)return null;
+    const styleOf=id=>id&&Array.from(root.getElementsByTagNameNS('*','style')).find(t=>t.getAttribute('id')===id);
+    const col=(id,a,fb)=>{const st=styleOf(id);const c=st&&st.getAttribute(a);return c&&c!=='transparent'?c:fb;};
+    const fill=col(sch.getAttribute('hingeStyle'),'color','#D3CE97');
+    const sz=(()=>{const st=styleOf(sch.getAttribute('style'));const m=st&&(st.getAttribute('size')||'').match(/^([\d.]+)%/);return m?+m[1]/100:0.25;})();
+    const groups=[];y.vals.forEach((v,i)=>{if(typeof v!=='number')return;const k=x?x.vals[i]:'_';if(k===null||k===undefined)return;let g=groups.find(g=>g.k===k);if(!g)groups.push(g={k,ys:[],ids:[]});g.ys.push(v);g.ids.push(lab?lab.vals[i]:i+1);});
+    if(!groups.length)return null;
+    groups.sort((a,b)=>typeof a.k==='number'&&typeof b.k==='number'?a.k-b.k:String(a.k).localeCompare(String(b.k)));
+    const all=[];groups.forEach(g=>{const t=tukey(g.ys);const h=t.q3-t.q1;const lo1=t.q1-1.5*h,hi1=t.q3+1.5*h,lo3=t.q1-3*h,hi3=t.q3+3*h;
+      const inn=g.ys.filter(v=>v>=lo1-1e-9&&v<=hi1+1e-9);g.t=t;g.wlo=Math.min(...inn);g.whi=Math.max(...inn);
+      g.out=g.ys.map((v,i)=>({v,id:g.ids[i]})).filter(o=>o.v<lo1-1e-9||o.v>hi1+1e-9).map(o=>Object.assign(o,{ext:o.v<lo3-1e-9||o.v>hi3+1e-9}));all.push(...g.ys);});
+    const ys=scaleOf(Math.min(...all),Math.max(...all),dims[1]);
+    const catLabel=k=>{if(!x)return '';const s=typeof k==='number'?String(+k.toFixed(10)):String(k);return x.rel[s]!==undefined?x.rel[s]:s;};
+    const fd=y.fmt?y.fmt.minF:Math.max(0,-Math.floor(Math.log10(ys.st)+1e-9));const yfmt=v=>{let s=v.toFixed(Math.min(fd,4));if(/^-0(\.0*)?$/.test(s))s=s.slice(1);return s;};
+    const W=660,H=430,top=20,bottom=x?74:40,left=78,right=24,pw=W-left-right,ph=H-top-bottom;
+    const sy=v=>top+ph-(v-ys.lo)/(ys.hi-ys.lo)*ph;
+    const xm=(()=>{const pc=a=>{const v=parseFloat(dims[0].getAttribute(a)||'0');return isNaN(v)?0:v/100};return [pc('lowerMargin'),pc('upperMargin')]})();
+    const band=pw*(1-xm[0]-xm[1])/groups.length,cx=i=>left+pw*xm[0]+band*(i+0.5),bw=Math.max(14,Math.min(band*Math.max(sz,0.25)*1.6,band*0.7));
+    let g='';
+    ys.t.forEach(v=>{if(v<ys.lo-1e-9||v>ys.hi+1e-9)return;const yy=sy(v).toFixed(1);g+=`<text x="${left-7}" y="${yy}" dy="3.5" text-anchor="end" font-size="10">${X(yfmt(v))}</text><line x1="${left-4}" x2="${left}" y1="${yy}" y2="${yy}" stroke="#3C3C3C" stroke-width="0.8"/>`;});
+    groups.forEach((gp,i)=>{const c=cx(i),t=gp.t,a=(c-bw/2).toFixed(1),cap=bw*0.5;
+      g+=`<path d="M${c.toFixed(1)} ${sy(t.q3).toFixed(1)}V${sy(gp.whi).toFixed(1)}M${c.toFixed(1)} ${sy(t.q1).toFixed(1)}V${sy(gp.wlo).toFixed(1)}M${(c-cap/2).toFixed(1)} ${sy(gp.whi).toFixed(1)}H${(c+cap/2).toFixed(1)}M${(c-cap/2).toFixed(1)} ${sy(gp.wlo).toFixed(1)}H${(c+cap/2).toFixed(1)}" stroke="#000" stroke-width="1" fill="none"/>`;
+      g+=`<rect x="${a}" y="${sy(t.q3).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0.5,sy(t.q1)-sy(t.q3)).toFixed(1)}" fill="${fill}" stroke="#000" stroke-width="1"/>`;
+      g+=`<line x1="${a}" x2="${(c+bw/2).toFixed(1)}" y1="${sy(t.med).toFixed(1)}" y2="${sy(t.med).toFixed(1)}" stroke="#000" stroke-width="2"/>`;
+      gp.out.forEach(o=>{const yy=sy(o.v);g+=o.ext?`<text x="${c.toFixed(1)}" y="${yy.toFixed(1)}" dy="5" text-anchor="middle" font-size="15">*</text>`:`<circle cx="${c.toFixed(1)}" cy="${yy.toFixed(1)}" r="3.4" fill="none" stroke="#000" stroke-width="0.9"/>`;
+        if(o.id!==null&&o.id!==undefined)g+=`<text x="${(c+7).toFixed(1)}" y="${yy.toFixed(1)}" dy="3.5" font-size="9.5">${X(typeof o.id==='number'?String(+o.id.toFixed(10)):o.id)}</text>`;});
+      if(x)g+=`<text x="${c.toFixed(1)}" y="${top+ph+20}" text-anchor="middle" font-size="13">${X(catLabel(gp.k))}</text>`;});
+    g+=`<rect x="${left}" y="${top}" width="${pw}" height="${ph}" fill="none" stroke="#3C3C3C" stroke-width="0.8"/>`;
+    let t='';if(x)t+=`<text x="${left+pw/2}" y="${top+ph+50}" text-anchor="middle" font-size="14" font-weight="bold">${X(xTitle)}</text>`;
+    t+=`<text transform="translate(22 ${top+ph/2}) rotate(-90)" text-anchor="middle" font-size="14" font-weight="bold">${X(yTitle)}</text>`;
+    const desc='Boxplot of '+(yTitle||y.label)+(x?' by '+(xTitle||x.label):'');
+    return {svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif" fill="#000"><title>${X(desc)}</title><rect width="${W}" height="${H}" fill="#fff"/>${g}${t}</svg>`,desc,kind:'boxplot',
+      summary:groups.map(gp=>({label:catLabel(gp.k),n:gp.t.n,median:gp.t.med,q1:gp.t.q1,q3:gp.t.q3,out:gp.out.length}))};
+  }
   function render(xmlText,dataBuf){
     const doc=new DOMParser().parseFromString(xmlText,'application/xml');const root=doc.documentElement;
     if(!root||root.localName!=='visualization')return null;
@@ -591,6 +633,7 @@ const VIZ=(function(){
     if(kids(graph,'faceting').length)return null;
     const axisText=d=>{const t=d.getElementsByTagNameNS('*','text')[0];return t?t.textContent.trim():''};
     const xTitle=axisText(dims[0]),yTitle=axisText(dims[1]);
+    {const sch=kid(graph,'schema');if(sch)return boxplot(root,sch,dims,V,xTitle,yTitle);}
     const els=[];
     for(const e of Array.from(graph.children)){const ln=e.localName;
       if(['coordinates','facetLayout','location','lineGuide','labelFrame'].includes(ln))continue;
