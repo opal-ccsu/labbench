@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Typed practice for the vocabulary and concepts of Psy 215 and Psy 210 at CCSU: define terms, name them, fill blanks, work the numbers, choose the test and say why, find the error, and fill the map from memory.">
 <link rel="manifest" href="manifest.webmanifest">
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#372B6A">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -124,6 +125,12 @@ input.blank.no{border-bottom-color:var(--bad);background:var(--bad-soft)}
 .numrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 .numrow label{display:grid;gap:4px;font-size:.84rem;color:var(--fg-2);font-weight:700}
 .numrow input{width:100%;border:1px solid var(--line-2);border-radius:var(--r);padding:9px 12px;background:var(--bg);font-family:var(--mono)}
+/* 2026-12-17: typed answers get their own ink. They used to take the colour, size and weight of the small grey label
+   above them, and a student reported text the same colour as the background (most likely a browser that forces its own
+   dark mode). The colour is now set outright, at full size, so a phone does not zoom in to type either. */
+textarea.ans,input.ans{color:var(--fg);caret-color:var(--accent);font-size:1rem;font-weight:400}
+input.blank,.numrow input,.mapbox input{color:var(--fg);caret-color:var(--accent)}
+textarea.ans::placeholder,input.ans::placeholder,.numrow input::placeholder{color:var(--mute);opacity:1}
 label.lbl{display:grid;gap:4px;font-size:.84rem;color:var(--fg-2);font-weight:700}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .btn{border:1px solid var(--line-2);background:var(--surface);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700;font-size:.9rem;line-height:1.2;display:inline-flex;gap:8px;align-items:center}

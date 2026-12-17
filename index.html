@@ -209,6 +209,40 @@ html.zzz body>*:not(#zzz){display:none!important}
 @keyframes zzbreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 @keyframes zzrise{0%{opacity:0;transform:translate(0,30px)}15%{opacity:1}80%{opacity:.85}100%{opacity:0;transform:translate(28px,-46px)}}
 @media (prefers-reduced-motion:reduce){#zzz *{animation:none!important}#zzz .zz-float i{opacity:1;position:static;margin-left:4px}}
+
+/* ---- First time here: a short tour for students and one for instructors (2026-12-17) ---- */
+.firsttime{margin-top:22px;border:1.5px solid var(--line-2);border-left:5px solid var(--gold);border-radius:10px;background:var(--paper);padding:14px 16px;display:grid;gap:10px;max-width:56ch;box-shadow:var(--shadow)}
+.mastnav a.navtour{color:var(--gold-ink);border-bottom-color:var(--gold)}
+.firsttime{scroll-margin-top:20vh}
+.firsttime b{font-family:var(--display);font-size:1.05rem;color:var(--navy)}
+.firsttime p{font-size:.95rem;color:var(--ink-2)}
+.firsttime .go{display:flex;gap:10px;flex-wrap:wrap}
+.firsttime button{font:inherit;cursor:pointer;background:transparent}
+.firsttime button.solid{background:var(--navy)}
+.firsttime.seen{border-left-color:var(--line-2);box-shadow:none;padding:10px 14px}
+.firsttime.seen p{display:none}
+#tour{position:fixed;inset:0;z-index:900;pointer-events:none}
+#tour .spot{position:fixed;border-radius:12px;box-shadow:0 0 0 200vmax rgba(6,10,18,.72);outline:3px solid var(--gold);outline-offset:2px;transition:top .25s,left .25s,width .25s,height .25s;pointer-events:none}
+#tour .spot.none{outline:0;top:50%!important;left:50%!important;width:0!important;height:0!important}
+#tour .card{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(600px,calc(100vw - 24px));max-height:min(62vh,460px);overflow:auto;background:var(--paper);color:var(--ink);border:1.5px solid var(--line-2);border-top:5px solid var(--gold);border-radius:12px;box-shadow:0 18px 50px -12px rgba(0,0,0,.6);padding:16px 18px 14px;pointer-events:auto;display:grid;gap:10px}
+#tour .card.top{bottom:auto;top:max(14px,env(safe-area-inset-top))}
+#tour .count{font-family:var(--mono);font-size:.76rem;color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
+#tour h2{font-size:1.3rem}
+#tour p{font-size:1rem;color:var(--ink-2)}
+#tour p b{color:var(--ink)}
+#tour .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+#tour .row2 .sp{margin-left:auto}
+#tour button,#tour a.btn{font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;border:1.5px solid var(--navy);border-radius:6px;padding:8px 14px;background:transparent;color:var(--navy);text-decoration:none}
+#tour button.solid,#tour a.btn.solid{background:var(--navy);color:var(--paper)}
+#tour button:hover,#tour a.btn:hover{background:var(--navy-2);border-color:var(--navy-2);color:var(--paper)}
+#tour button.quiet{border-color:transparent;color:var(--ink-2);font-weight:400;padding-inline:6px}
+#tour button.quiet:hover{background:transparent;color:var(--ink);text-decoration:underline}
+#tour .pick{display:grid;gap:8px}
+#tour .pick button{text-align:left;padding:10px 14px}
+#tour .pick button small{display:block;font-weight:400;color:var(--ink-2);font-size:.86rem}
+#tour .pick button:hover small{color:inherit}
+@media (prefers-reduced-motion:reduce){#tour .spot{transition:none}}
+@media print{#tour,.firsttime{display:none!important}}
 </style>
 <script>
 /* Testing time: when status.json says so (or a scheduled window is open), every page shows the napping screen instead of the bench.
@@ -274,7 +308,7 @@ html.zzz body>*:not(#zzz){display:none!important}
       <span class="who"><b>Organizational Psychology Answers Lab</b><span>Central Connecticut State University</span></span>
     </a>
     <nav class="mastnav" aria-label="On this page">
-      <a href="#need">Start here</a><a href="#benches">The benches</a><a href="#teach">For instructors</a><a href="#wall">The wall</a><a href="#rules">House rules</a><a href="#license">License</a>
+      <a href="#firsttime" class="navtour">First time here?</a><a href="#need">Start here</a><a href="#benches">The benches</a><a href="#teach">For instructors</a><a href="#wall">The wall</a><a href="#rules">House rules</a><a href="#license">License</a>
     </nav>
   </div>
 </header>
@@ -284,6 +318,14 @@ html.zzz body>*:not(#zzz){display:none!important}
     <div class="eyebrow">Practice benches for Psy 215 and Psy 210 · Dr. Caleb Bragg</div>
     <h1 style="margin-top:12px">Choosing is the skill. <em>Clicking</em> is the follow-through.</h1>
     <p class="lede">Software will run whatever you tell it, including the wrong thing, without complaint. These four benches exist so you can rehearse the choosing: which test, why, what the output should look like, and what sentence to write about it. <b>They run in your browser on data they make up.</b> Nothing you type is sent anywhere, and nothing here is submitted or graded.</p>
+    <div class="firsttime" id="firsttime">
+      <b>First time here?</b>
+      <p>Take the one-minute tour. It shows what each part is for and where to start.</p>
+      <div class="go">
+        <button type="button" class="btn solid" data-tour="student">I'm a student</button>
+        <button type="button" class="btn" data-tour="instructor">I'm an instructor</button>
+      </div>
+    </div>
     <div class="courses">
       <a class="chip" href="psy215/"><span class="k">PSY 215</span> Statistics in Excel</a>
       <a class="chip" href="psy210/"><span class="k">PSY 210</span> Statistics Laboratory, SPSS</a>
@@ -561,5 +603,144 @@ function pinCards(course,n){ const ids=(PINS[course]||{})[String(n)]||[]; return
 document.getElementById('strip').innerHTML=['counts-vs-scores','not-normal','dragon-slope'].map(id=>comicCard(id)).join('');
 </script>
 
+<script>
+/* ---- First time here: the tour (2026-12-17) ----
+   Two short step-throughs on this page, one for students and one for instructors. Each step puts a spotlight on a
+   part of the page and says what it is for. The student tour first asks which course the student is in; the answer is
+   remembered in this browser, and the Concept Bench starts on that course (its own setting, cb:course).
+   Nothing is sent anywhere. Esc or "Skip the tour" closes it; the block under the opening text reopens it. */
+(function(){
+  var KEY='lb:tour', box=document.getElementById('firsttime'); if(!box) return;
+  function read(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null')||{} }catch(e){ return {} } }
+  function save(v){ try{ localStorage.setItem(KEY,JSON.stringify(v)) }catch(e){} }
+  var mem=read(), el=null, steps=[], at=0, who='student', lastFocus=null;
+  var COURSE={ '215':{name:'Psy 215', bench:'Psy 215 Lab Bench', href:'psy215/', what:'ten Excel activities'},
+               '210':{name:'Psy 210', bench:'Psy 210 Lab Bench', href:'psy210/', what:'thirteen SPSS labs'} };
+  function benchCard(n){ return document.querySelectorAll('#benches .bench')[n]||document.getElementById('benches') }
+  function studentSteps(){
+    var c=COURSE[mem.course], out=[];
+    out.push({ ask:true, h:'Which course are you in?', p:'The tour points you to your own Lab Bench, and the Concept Bench will start on your course.' });
+    out.push({ t:function(){ return document.querySelector('#need .sechead') }, h:'Stuck? Start here.',
+      p:'Each line in this list is something students say in office hours, such as <b>"I cannot tell which test this is."</b> Find yours, and the right-hand side tells you which bench to open and what to do there.' });
+    if(c) out.push({ t:function(){ return benchCard(mem.course==='215'?0:1) }, h:'Your Lab Bench: '+c.name,
+      p:'One page with '+c.what+', each on made-up data. You order the data, run the test and <b>write your own sentence first</b>. Then the bench shows you a worked answer to compare with.' });
+    else out.push({ t:function(){ return document.querySelector('#benches .benches') }, h:'The Lab Benches',
+      p:'Psy 215 has ten Excel activities and Psy 210 has thirteen SPSS labs, each on made-up data. You order the data, run the test and <b>write your own sentence first</b>. Then the bench shows you a worked answer to compare with.' });
+    out.push({ t:function(){ return benchCard(2) }, h:'Concept Bench: practice for exams',
+      p:'Typed practice on the vocabulary and ideas: define a term, name the test for a scenario, find the error in a results sentence. It remembers what you missed'+(c?', and it will start on '+c.name+' for you':'')+'. It also works as an app on your phone.' });
+    out.push({ t:function(){ return benchCard(3) }, h:'The glossary',
+      p:'Every term from both courses, each with a definition, an example and the mistake students usually make with it. Use it when you just need the word.' });
+    out.push({ t:function(){ return document.querySelector('.hero .courses') }, h:'Shortcuts, and two breaks',
+      p:'These buttons open each part directly. The <b>SPSS file reader</b> opens your output, data and syntax files without SPSS. The symbols chart says what each symbol means. The swim break and the cat café are for when you need a minute.' });
+    out.push({ t:function(){ return document.querySelector('#rules .notice') }, h:'One rule to know',
+      p:'<b>The benches are practice.</b> Their numbers are made up and never match your own data, so nothing from a bench goes into the work you turn in. The handouts are the assignment.' });
+    out.push({ end:true, h:'That is the tour.', p:c?'Open your Lab Bench, or go to "Start here" and pick the line that sounds like you.':'Go to "Start here" and pick the line that sounds like you.' });
+    return out;
+  }
+  function instructorSteps(){ return [
+    { t:function(){ return document.querySelector('.hero > div') }, h:'What this is',
+      p:'Four practice benches for statistics students. They run in the student\'s own browser on data the bench makes up. <b>Nothing a student types is sent anywhere, and nothing here is submitted or graded.</b>' },
+    { t:function(){ return document.querySelector('#benches .benches') }, h:'What students do here',
+      p:'The two Lab Benches rehearse each lab or activity: the student writes first, then compares with a worked answer. The Concept Bench is typed practice on terms and test choice. The glossary sits behind both.' },
+    { t:function(){ return document.querySelector('#teach .teach') }, h:'Assign the Concept Bench',
+      p:'Make a link for your class with an optional goal, such as "master 25 items in Seeing." Each student sends you a practice report with a check code that shows if it was edited. It is set up for Psy 215, 210, 301 and 302, or any class you name, and there are no accounts.' },
+    { t:function(){ return document.querySelector('#rules .notice') }, h:'Practice only',
+      p:'Bench numbers never match a student\'s own data, so a bench answer cannot stand in for graded work. The notice here tells students the same thing.' },
+    { t:function(){ return document.getElementById('license') }, h:'Free to use and adapt',
+      p:'Everything is shared under CC BY-NC 4.0: share and adapt it with credit, not for commercial use. Every tool is a single HTML file.' },
+    { end:true, h:'That is the tour.', p:'The instructor page makes the class link and checks a student\'s report.' }
+  ] }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;') }
+  function build(){
+    el=document.createElement('div'); el.id='tour';
+    el.innerHTML='<div class="spot none"></div><div class="card" role="dialog" aria-modal="false" aria-labelledby="tourH" tabindex="-1"></div>';
+    document.body.appendChild(el);
+    el.querySelector('.card').addEventListener('click',onClick);
+    document.addEventListener('keydown',onKey);
+    window.addEventListener('resize',place); window.addEventListener('scroll',place,{passive:true});
+  }
+  function start(kind){
+    who=kind; mem=read(); lastFocus=document.activeElement;
+    steps = kind==='instructor' ? instructorSteps() : studentSteps();
+    at=0; if(!el) build(); show();
+  }
+  function target(){ var s=steps[at]; if(!s||!s.t) return null; try{ return s.t() }catch(e){ return null } }
+  var plan={top:false};       // where the caption sits for this step: decided once, before the page scrolls, so it never jumps
+  function place(){
+    if(!el) return; var spot=el.querySelector('.spot'), card=el.querySelector('.card'), t=target();
+    if(!t){ spot.classList.add('none'); return }
+    var r=t.getBoundingClientRect(), vh=window.innerHeight, ch=card.offsetHeight+26, pad=8;
+    var top=Math.max(r.top-pad, plan.top?ch:6), bottom=Math.min(r.bottom+pad, plan.top?vh-6:vh-ch);
+    if(bottom-top<24){ spot.classList.add('none'); return }
+    spot.classList.remove('none');
+    spot.style.top=top+'px'; spot.style.left=Math.max(6,r.left-pad)+'px';
+    spot.style.width=Math.min(window.innerWidth-12,r.width+pad*2)+'px'; spot.style.height=(bottom-top)+'px';
+  }
+  /* Scroll the step's target to just under the top of the window, with the caption at the bottom. A target near the
+     end of the page cannot scroll that high and would sit behind the caption, so the caption goes to the top instead. */
+  function settle(){
+    var card=el.querySelector('.card'), t=target(); plan.top=false; card.classList.remove('top');
+    if(!t) return;
+    var vh=window.innerHeight, ch=card.offsetHeight+26, docTop=t.getBoundingClientRect().top+window.pageYOffset;
+    var maxY=Math.max(0,document.documentElement.scrollHeight-vh), lead=Math.max(70,vh*0.1);
+    var y=Math.min(maxY,Math.max(0,docTop-lead)), finalTop=docTop-y;
+    if(finalTop>vh-ch-60){ plan.top=true; card.classList.add('top'); y=Math.min(maxY,Math.max(0,docTop-ch-16)) }
+    var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:y,behavior:calm?'auto':'smooth'});
+  }
+  function show(){
+    var s=steps[at], card=el.querySelector('.card'), n=steps.length, h='';
+    h+='<div class="count">'+(who==='instructor'?'Instructor tour':'Student tour')+' · '+(at+1)+' of '+n+'</div>';
+    h+='<h2 id="tourH">'+esc(s.h)+'</h2><p>'+s.p+'</p>';
+    if(s.ask){
+      h+='<div class="pick">'+
+        '<button type="button" data-course="215">Psy 215<small>Introduction to Psychological Statistics, in Excel</small></button>'+
+        '<button type="button" data-course="210">Psy 210<small>Statistics Laboratory, in SPSS</small></button>'+
+        '<button type="button" data-course="all">Both, or I am not sure</button></div>'+
+        '<div class="row2"><button type="button" class="quiet" data-go="close">Skip the tour</button></div>';
+    } else if(s.end){
+      var c=COURSE[mem.course];
+      h+='<div class="row2">'+(who==='instructor' ? '<a class="btn solid" href="instructors/">Set it up for your class</a>'
+            : (c?'<a class="btn solid" href="'+c.href+'">Open the '+c.bench+'</a>':'')+'<button type="button" class="'+(c?'':'solid')+'" data-go="need">Go to Start here</button>')+
+         '<button type="button" class="quiet sp" data-go="back">Back</button><button type="button" class="quiet" data-go="close">Close</button></div>';
+    } else {
+      h+='<div class="row2"><button type="button" class="solid" data-go="next">Next</button>'+(at>0?'<button type="button" data-go="back">Back</button>':'')+
+         '<button type="button" class="quiet sp" data-go="close">Skip the tour</button></div>';
+    }
+    card.innerHTML=h;
+    settle(); place(); setTimeout(place,350); setTimeout(place,800);
+    var f=card.querySelector('.pick button, button.solid, a.btn.solid, button'); if(f) try{ f.focus({preventScroll:true}) }catch(e){}
+  }
+  function close(done){
+    if(!el) return; el.parentNode.removeChild(el); el=null;
+    document.removeEventListener('keydown',onKey); window.removeEventListener('resize',place); window.removeEventListener('scroll',place);
+    mem.seen=who; if(done) mem.done=true; save(mem); mark();
+    if(lastFocus&&lastFocus.focus) try{ lastFocus.focus({preventScroll:true}) }catch(e){}
+  }
+  function onClick(e){
+    var b=e.target.closest('button,a'); if(!b) return;
+    if(b.dataset.course){ mem.course=b.dataset.course; save(mem);
+      try{ localStorage.setItem('cb:course',JSON.stringify(mem.course)) }catch(err){}   // the Concept Bench starts on this course
+      steps=studentSteps(); at=1; show(); return }
+    var go=b.dataset.go;
+    if(go==='next'){ at=Math.min(steps.length-1,at+1); show() }
+    else if(go==='back'){ at=Math.max(0,at-1); show() }
+    else if(go==='close'){ close(at===steps.length-1) }
+    else if(go==='need'){ close(true); var n=document.getElementById('need'); if(n) n.scrollIntoView({behavior:'smooth'}) }
+    else if(b.tagName==='A'){ mem.seen=who; mem.done=true; save(mem) }
+  }
+  function onKey(e){
+    if(!el) return;
+    if(e.key==='Escape'){ close(false) }
+    else if(e.key==='ArrowRight'&&!steps[at].ask&&!steps[at].end){ at++; show() }
+    else if(e.key==='ArrowLeft'&&at>0){ at--; show() }
+  }
+  function mark(){ var seen=!!read().seen; box.classList.toggle('seen',seen);
+    box.querySelector('b').textContent = seen ? 'Take the tour again' : 'First time here?' }
+  box.addEventListener('click',function(e){ var b=e.target.closest('[data-tour]'); if(b) start(b.dataset.tour) });
+  mark();
+  if(/[?&]tour=(student|instructor)/.test(location.search)) start(RegExp.$1);     // a link can open a tour directly
+})();
+</script>
 </body>
 </html>
